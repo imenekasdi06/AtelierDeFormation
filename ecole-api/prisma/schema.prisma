@@ -1,0 +1,282 @@
+// prisma/schema.prisma
+// École Platform — Database Schema
+// Managed via Prisma ORM. Never modify the database manually.
+// Always use: prisma migrate dev (development) or prisma migrate deploy (production)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────
+
+enum Locale {
+  fr
+  ar
+  kab
+  en
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWED
+  ACCEPTED
+  REJECTED
+}
+
+enum UserRole {
+  ADMIN
+  TRAINER
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+// ─── Users ───────────────────────────────────────────────────
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(TRAINER)
+  firstName    String
+  lastName     String
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  trainer       Trainer?
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+  @@map("users")
+}
+
+// ─── Refresh Tokens ──────────────────────────────────────────
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// ─── Trainers ────────────────────────────────────────────────
+
+model Trainer {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  photoUrl    String?
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  user         User                 @relation(fields: [userId], references: [id])
+  translations TrainerTranslation[]
+  sessions     Session[]
+
+  @@map("trainers")
+}
+
+model TrainerTranslation {
+  id          String  @id @default(cuid())
+  trainerId   String
+  locale      Locale
+  displayName String
+  title       String
+  bio         String? @db.Text
+
+  trainer Trainer @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+
+  @@unique([trainerId, locale])
+  @@index([trainerId])
+  @@map("trainer_translations")
+}
+
+// ─── Categories ──────────────────────────────────────────────
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  translations CategoryTranslation[]
+  courses      Course[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+model CategoryTranslation {
+  id         String @id @default(cuid())
+  categoryId String
+  locale     Locale
+  name       String
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@index([categoryId])
+  @@map("category_translations")
+}
+
+// ─── Courses ─────────────────────────────────────────────────
+
+model Course {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  categoryId    String?
+  durationHours Int?
+  level         CourseLevel?
+  isPublished   Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  deletedAt     DateTime?
+
+  category     Category?          @relation(fields: [categoryId], references: [id])
+  translations CourseTranslation[]
+  sessions     Session[]
+  applications Application[]
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([isPublished])
+  @@index([deletedAt])
+  @@map("courses")
+}
+
+model CourseTranslation {
+  id            String  @id @default(cuid())
+  courseId      String
+  locale        Locale
+  title         String
+  description   String  @db.Text
+  objectives    String? @db.Text
+  prerequisites String? @db.Text
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, locale])
+  @@index([courseId])
+  @@map("course_translations")
+}
+
+// ─── Sessions ────────────────────────────────────────────────
+
+model Session {
+  id          String    @id @default(cuid())
+  courseId    String
+  trainerId   String?
+  startDate   DateTime
+  endDate     DateTime
+  capacity    Int
+  location    String?
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  course  Course   @relation(fields: [courseId], references: [id])
+  trainer Trainer? @relation(fields: [trainerId], references: [id])
+  groups  Group[]
+
+  @@index([courseId])
+  @@index([trainerId])
+  @@index([startDate])
+  @@index([deletedAt])
+  @@map("sessions")
+}
+
+// ─── Groups ──────────────────────────────────────────────────
+
+model Group {
+  id        String    @id @default(cuid())
+  sessionId String
+  name      String
+  capacity  Int
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  session     Session      @relation(fields: [sessionId], references: [id])
+  enrollments Enrollment[]
+
+  @@index([sessionId])
+  @@map("groups")
+}
+
+// ─── Applications ────────────────────────────────────────────
+
+model Application {
+  id         String            @id @default(cuid())
+  courseId   String
+  firstName  String
+  lastName   String
+  email      String
+  phone      String?
+  message    String?           @db.Text
+  status     ApplicationStatus @default(PENDING)
+  reviewedAt DateTime?
+  reviewNote String?           @db.Text
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  course     Course      @relation(fields: [courseId], references: [id])
+  enrollment Enrollment?
+
+  @@index([courseId])
+  @@index([status])
+  @@index([email])
+  @@index([createdAt])
+  @@map("applications")
+}
+
+// ─── Enrollments ─────────────────────────────────────────────
+
+model Enrollment {
+  id            String   @id @default(cuid())
+  applicationId String   @unique
+  groupId       String
+  enrolledAt    DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id])
+  group       Group       @relation(fields: [groupId], references: [id])
+
+  @@index([groupId])
+  @@map("enrollments")
+}
+
+// ─── Contact Messages ────────────────────────────────────────
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("contact_messages")
+}

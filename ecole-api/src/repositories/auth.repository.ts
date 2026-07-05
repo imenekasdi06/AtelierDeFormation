@@ -1,0 +1,72 @@
+import type { PrismaClient } from '@prisma/client';
+import type { PrismaTransaction } from '../types/index.js';
+
+/**
+ * Data access layer for User and RefreshToken entities.
+ * All Prisma queries for auth live exclusively here.
+ */
+export class AuthRepository {
+  constructor(private readonly prisma: PrismaClient) {}
+
+  async findUserByEmail(email: string) {
+    return this.prisma.user.findFirst({
+      where: { email: email.toLowerCase(), deletedAt: null },
+      select: {
+        id: true,
+        email: true,
+        passwordHash: true,
+        role: true,
+        firstName: true,
+        lastName: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async findUserById(id: string) {
+    return this.prisma.user.findFirst({
+      where: { id, deletedAt: null },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        firstName: true,
+        lastName: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async createRefreshToken(
+    data: { token: string; userId: string; expiresAt: Date },
+    tx?: PrismaTransaction,
+  ) {
+    return (tx ?? this.prisma).refreshToken.create({ data });
+  }
+
+  async findRefreshToken(token: string) {
+    return this.prisma.refreshToken.findUnique({
+      where: { token },
+      select: {
+        id: true,
+        token: true,
+        userId: true,
+        expiresAt: true,
+      },
+    });
+  }
+
+  async deleteRefreshToken(token: string, tx?: PrismaTransaction): Promise<void> {
+    await (tx ?? this.prisma).refreshToken.delete({ where: { token } });
+  }
+
+  async deleteAllUserRefreshTokens(userId: string, tx?: PrismaTransaction): Promise<void> {
+    await (tx ?? this.prisma).refreshToken.deleteMany({ where: { userId } });
+  }
+
+  async deleteExpiredRefreshTokens(): Promise<void> {
+    await this.prisma.refreshToken.deleteMany({
+      where: { expiresAt: { lt: new Date() } },
+    });
+  }
+}

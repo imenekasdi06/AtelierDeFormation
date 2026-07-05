@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidature reçue — {{ appName }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1a1a1a; background: #f5f5f5; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: #1e40af; color: #ffffff; padding: 32px 40px; }
+    .header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    .content { padding: 40px; }
+    .content p { line-height: 1.7; margin: 0 0 16px; font-size: 15px; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .footer { padding: 24px 40px; background: #f9fafb; border-top: 1px solid #e5e7eb; font-size: 13px; color: #6b7280; text-align: center; }
+    .footer a { color: #1e40af; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>{{ appName }}</h1>
+    </div>
+    <div class="content">
+      <span class="badge">Candidature reçue</span>
+      <p>Bonjour <strong>{{ firstName }}</strong>,</p>
+      <p>
+        Nous avons bien reçu votre candidature pour l'une de nos formations.
+        Notre équipe va l'examiner dans les meilleurs délais.
+      </p>
+      <p>
+        Vous recevrez une notification par email dès que votre candidature aura été traitée.
+      </p>
+      <p>
+        Si vous avez des questions, n'hésitez pas à nous contacter via notre site web.
+      </p>
+      <p>Cordialement,<br><strong>L'équipe {{ appName }}</strong></p>
+    </div>
+    <div class="footer">
+      <a href="{{ appUrl }}">{{ appUrl }}</a>
+    </div>
+  </div>
+</body>
+</html>
