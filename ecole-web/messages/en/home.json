@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "École — Plateforme de Formation Professionnelle",
+    "description": "Découvrez nos formations professionnelles et inscrivez-vous en ligne."
+  },
+  "hero": {
+    "badge": "Formations professionnelles certifiantes",
+    "title": "Investissez dans votre avenir professionnel",
+    "subtitle": "Des formations de qualité dispensées par des experts du secteur. Développez vos compétences et accédez à de nouvelles opportunités.",
+    "cta": {
+      "courses": "Voir les formations",
+      "contact": "Nous contacter"
+    }
+  },
+  "stats": {
+    "ariaLabel": "Statistiques de la plateforme",
+    "courses": { "value": "50+", "label": "Formations disponibles" },
+    "students": { "value": "2000+", "label": "Étudiants formés" },
+    "trainers": { "value": "15+", "label": "Formateurs experts" },
+    "satisfaction": { "value": "97%", "label": "Taux de satisfaction" }
+  },
+  "featured": {
+    "title": "Formations à la une",
+    "subtitle": "Découvrez nos formations les plus populaires",
+    "viewAll": "Voir toutes les formations"
+  },
+  "cta": {
+    "title": "Prêt à lancer votre carrière ?",
+    "subtitle": "Rejoignez des milliers d'apprenants qui ont transformé leur avenir avec nos formations.",
+    "button": "Découvrir nos formations"
+  }
+}

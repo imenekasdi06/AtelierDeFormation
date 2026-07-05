@@ -1,0 +1,28 @@
+{
+  "list": {
+    "meta": { "title": "كل التدريبات", "description": "تصفح كتالوج تدريباتنا المهنية." },
+    "title": "تدريباتنا",
+    "subtitle": "اكتشف كتالوج تدريباتنا المهنية وطوّر مهاراتك.",
+    "search": { "placeholder": "البحث عن تدريب…", "ariaLabel": "البحث في التدريبات" },
+    "filters": { "category": "الفئة", "allCategories": "كل الفئات", "level": "المستوى", "allLevels": "كل المستويات", "reset": "إعادة تعيين" },
+    "results": "{count, plural, =0 {لا توجد تدريبات} one {تدريب واحد} other {# تدريب}}",
+    "viewDetails": "عرض التفاصيل",
+    "empty": { "title": "لم يتم العثور على تدريبات", "description": "جرّب تعديل الفلاتر أو البحث بكلمات أخرى." },
+    "error": "تعذّر تحميل التدريبات. يرجى المحاولة مجدداً."
+  },
+  "detail": {
+    "meta": { "title": "تفاصيل التدريب" },
+    "duration": "{hours} ساعة",
+    "sessions": "{count, plural, =0 {لا دورات} one {دورة واحدة} other {# دورات}}",
+    "objectives": "الأهداف",
+    "prerequisites": "المتطلبات السابقة",
+    "apply": "التقديم على هذا التدريب",
+    "upcomingSessions": "الدورات المتاحة",
+    "noSessions": "لا توجد دورات مجدولة حالياً.",
+    "sessionEnd": "حتى {date}",
+    "capacity": "{count} مقعد",
+    "error": "تعذّر تحميل هذا التدريب.",
+    "notFound": "التدريب غير موجود."
+  },
+  "levels": { "beginner": "مبتدئ", "intermediate": "متوسط", "advanced": "متقدم" }
+}

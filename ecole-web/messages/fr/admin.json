@@ -1,0 +1,113 @@
+{
+  "nav": {
+    "ariaLabel": "Barre latérale d'administration",
+    "mainNav": "Navigation principale admin",
+    "openSidebar": "Ouvrir la barre latérale",
+    "closeSidebar": "Fermer la barre latérale",
+    "dashboard": "Tableau de bord",
+    "courses": "Formations",
+    "sessions": "Sessions",
+    "groups": "Groupes",
+    "trainers": "Formateurs",
+    "applications": "Candidatures",
+    "contact": "Messages",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "dashboard": {
+    "meta": { "title": "Tableau de bord" },
+    "title": "Tableau de bord",
+    "subtitle": "Vue d'ensemble de la plateforme",
+    "kpi": {
+      "ariaLabel": "Indicateurs clés de performance",
+      "applications": "Candidatures",
+      "courses": "Formations",
+      "upcomingSessions": "Sessions à venir",
+      "trainers": "Formateurs"
+    },
+    "recentApplications": {
+      "title": "Candidatures récentes",
+      "viewAll": "Voir tout",
+      "empty": "Aucune candidature reçue.",
+      "error": "Impossible de charger les candidatures."
+    },
+    "status": {
+      "pending": "En attente",
+      "reviewed": "Examinée",
+      "accepted": "Acceptée",
+      "rejected": "Refusée"
+    }
+  },
+  "courses": {
+    "meta": { "title": "Gestion des formations" },
+    "title": "Formations",
+    "subtitle": "Gérez le catalogue de formations",
+    "create": "Nouvelle formation",
+    "search": {
+      "placeholder": "Rechercher…",
+      "ariaLabel": "Rechercher des formations"
+    },
+    "columns": {
+      "title": "Titre",
+      "sessions": "Sessions",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "published": "Publiée",
+      "draft": "Brouillon"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "publish": "Publier",
+      "unpublish": "Dépublier"
+    },
+    "published": "Formation \"{title}\" publiée.",
+    "unpublished": "Formation \"{title}\" dépubliée.",
+    "deleted": "Formation supprimée.",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette formation ? Cette action est irréversible.",
+    "tableAriaLabel": "Tableau des formations",
+    "empty": {
+      "title": "Aucune formation",
+      "description": "Créez votre première formation pour commencer."
+    },
+    "error": "Impossible de charger les formations."
+  },
+  "applications": {
+    "meta": { "title": "Candidatures" },
+    "title": "Candidatures",
+    "subtitle": "Gérez les demandes d'inscription",
+    "search": { "placeholder": "Rechercher par nom ou email…" },
+    "filters": {
+      "status": "Statut",
+      "allStatuses": "Tous les statuts"
+    },
+    "columns": {
+      "applicant": "Candidat",
+      "course": "Formation",
+      "status": "Statut",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "status": {
+      "pending": "En attente",
+      "reviewed": "Examinée",
+      "accepted": "Acceptée",
+      "rejected": "Refusée"
+    },
+    "actions": {
+      "reviewed": "Examiner",
+      "accepted": "Accepter",
+      "rejected": "Refuser",
+      "final": "Terminée"
+    },
+    "statusUpdated": "Statut mis à jour : {status}",
+    "tableAriaLabel": "Tableau des candidatures",
+    "empty": {
+      "title": "Aucune candidature",
+      "description": "Les candidatures apparaîtront ici."
+    },
+    "error": "Impossible de charger les candidatures."
+  }
+}

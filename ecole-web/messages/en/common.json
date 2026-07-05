@@ -1,0 +1,32 @@
+{
+  "pagination": {
+    "ariaLabel": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page}"
+  },
+  "errors": {
+    "unexpected": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "unauthorized": "Authentification requise.",
+    "forbidden": "Vous n'avez pas les permissions nécessaires.",
+    "notFound": "La ressource demandée est introuvable.",
+    "rateLimit": "Trop de requêtes. Veuillez réessayer dans quelques minutes.",
+    "conflict": "Un conflit a été détecté. Vérifiez vos données.",
+    "serverError": "Erreur serveur. Veuillez réessayer ultérieurement."
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "back": "Retour",
+    "confirm": "Confirmer",
+    "close": "Fermer"
+  },
+  "status": {
+    "loading": "Chargement…",
+    "saving": "Enregistrement…",
+    "deleting": "Suppression…"
+  }
+}

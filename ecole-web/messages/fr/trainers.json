@@ -1,0 +1,15 @@
+{
+  "list": {
+    "meta": {
+      "title": "Nos Formateurs",
+      "description": "Rencontrez notre équipe de formateurs experts."
+    },
+    "title": "Nos Formateurs",
+    "subtitle": "Des experts du secteur passionnés par la transmission du savoir.",
+    "empty": {
+      "title": "Aucun formateur disponible",
+      "description": "Revenez bientôt pour découvrir notre équipe."
+    },
+    "error": "Impossible de charger les formateurs."
+  }
+}

@@ -1,0 +1,23 @@
+import common from './common.json';
+import navigation from './navigation.json';
+import home from './home.json';
+import courses from './courses.json';
+import trainers from './trainers.json';
+import applications from './applications.json';
+import contact from './contact.json';
+import admin from './admin.json';
+import validation from './validation.json';
+import footer from './footer.json';
+
+export default {
+  common,
+  navigation,
+  home,
+  courses,
+  trainers,
+  applications,
+  contact,
+  admin,
+  validation,
+  footer,
+};

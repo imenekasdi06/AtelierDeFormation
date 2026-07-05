@@ -1,0 +1,44 @@
+{
+  "courseId": {
+    "required": "Veuillez sélectionner une formation."
+  },
+  "firstName": {
+    "min": "Le prénom doit contenir au moins 2 caractères."
+  },
+  "lastName": {
+    "min": "Le nom doit contenir au moins 2 caractères."
+  },
+  "email": {
+    "invalid": "Veuillez saisir une adresse e-mail valide."
+  },
+  "phone": {
+    "min": "Le numéro de téléphone est trop court.",
+    "pattern": "Format de numéro de téléphone invalide."
+  },
+  "message": {
+    "min": "Le message doit contenir au moins 10 caractères."
+  },
+  "name": {
+    "min": "Le nom doit contenir au moins 2 caractères."
+  },
+  "subject": {
+    "min": "Le sujet doit contenir au moins 3 caractères."
+  },
+  "slug": {
+    "min": "Le slug doit contenir au moins 3 caractères.",
+    "max": "Le slug est trop long.",
+    "pattern": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets."
+  },
+  "title": {
+    "min": "Le titre doit contenir au moins 2 caractères."
+  },
+  "description": {
+    "min": "La description doit contenir au moins 10 caractères."
+  },
+  "translations": {
+    "required": "Au moins une traduction est requise."
+  },
+  "password": {
+    "required": "Le mot de passe est requis."
+  }
+}
