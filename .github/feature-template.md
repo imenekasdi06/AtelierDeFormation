@@ -56,24 +56,30 @@ export interface {Feature}ResponseDto {
 }
 ```
 
-### 2b. Joi Schemas (`api/src/schemas/{feature}.schema.ts`)
+### 2b. Zod Schemas (`ecole-api/src/schemas/{feature}.schema.ts`)
 
 ```typescript
-import Joi from 'joi';
+import * as z from 'zod';
 
-export const create{Feature}Schema = Joi.object({
-  // field: Joi.type().rules().messages({ ... })
+export const create{Feature}Schema = z.object({
+  // field: z.type().refinements()
 });
 
-export const update{Feature}Schema = create{Feature}Schema.fork([...], f => f.optional());
+export type Create{Feature}Dto = z.infer<typeof create{Feature}Schema>;
 
-export const {feature}FiltersSchema = Joi.object({
-  page: Joi.number().integer().min(1).default(1),
-  limit: Joi.number().integer().min(1).max(100).default(20),
-  locale: Joi.string().valid('fr', 'ar', 'kab', 'en').default('fr'),
+export const update{Feature}Schema = create{Feature}Schema.partial();
+export type Update{Feature}Dto = z.infer<typeof update{Feature}Schema>;
+
+export const {feature}FiltersSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  locale: z.enum(['fr', 'ar', 'kab', 'en']).default('fr'),
   // other filters...
 });
+export type {Feature}Filters = z.infer<typeof {feature}FiltersSchema>;
 ```
+
+> **These schemas are in `ecole-api/` only.** Frontend defines its own Zod schemas independently.
 
 ### 2c. Repository (`api/src/repositories/{feature}.repository.ts`)
 
@@ -184,7 +190,7 @@ export const {feature}Controller = {
 };
 ```
 
-### 2f. Routes (`api/src/routes/{feature}.routes.ts`)
+### 2f. Routes (`ecole-api/src/routes/{feature}.routes.ts`)
 
 ```typescript
 export const {feature}Routes: FastifyPluginAsync = async (fastify) => {
@@ -212,7 +218,7 @@ export const {feature}Routes: FastifyPluginAsync = async (fastify) => {
 
 ### 2g. Register Error Code
 
-In `api/src/config/error-codes.ts`:
+In `ecole-api/src/config/error-codes.ts`:
 ```typescript
 {FEATURE}_NOT_FOUND: { code: '{FEATURE}_NOT_FOUND', status: 404 },
 ```
@@ -237,7 +243,7 @@ export interface {Feature}Filters {
 }
 ```
 
-### 3b. RTK Query Slice (`store/api/{feature}s-api.ts`)
+### 3b. RTK Query Slice (`ecole-web/store/api/{feature}s-api.ts`)
 
 ```typescript
 export const {feature}sApi = createApi({
@@ -269,12 +275,16 @@ export const {feature}sApi = createApi({
 });
 ```
 
-### 3c. Zod Schema (`features/{feature}/schemas/{feature}.schema.ts`)
+### 3c. Zod Schema (`ecole-web/features/{feature}/schemas/{feature}.schema.ts`)
 
 ```typescript
+import * as z from 'zod';  // Zod v4
+
 export const create{Feature}Schema = z.object({ /* ... */ });
 export type Create{Feature}FormValues = z.infer<typeof create{Feature}Schema>;
 ```
+
+> **This schema is in `ecole-web/` only**, independent from the backend Zod schema.
 
 ### 3d. Hooks (`features/{feature}/hooks/`)
 

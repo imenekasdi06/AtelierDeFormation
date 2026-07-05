@@ -1,116 +1,128 @@
-# Deployment Guide
+# Deployment Guide — Shared Hosting
 
-## Environments
+## Architecture
 
-| Environment | Purpose | Branch |
-|---|---|---|
-| Development | Local dev | any |
-| Staging | QA, UAT, integration testing | `develop` |
-| Production | Live platform | `main` |
+Two completely independent applications deployed on shared hosting:
 
----
+| App | Domain | Stack | Deployment |
+|---|---|---|---|
+| `ecole-web/` | `ecole.dz` | Next.js 16.2.10 | Node.js via Passenger |
+| `ecole-api/` | `api.ecole.dz` | Fastify 5.10.0 | Node.js via Passenger |
 
-## Prerequisites
-
-- Docker & Docker Compose
-- MySQL 8.0+ (managed or self-hosted)
-- Node.js 20+ (for build)
-- A domain with SSL certificate
+**No Docker. No background workers. No Redis. No queues.** Shared hosting only supports persistent Node.js processes via Phusion Passenger (cPanel/Plesk).
 
 ---
 
-## Environment Variables (Production)
+## Prerequisites (Shared Hosting Panel)
 
-All production secrets must be stored in a secrets manager (AWS Secrets Manager, HashiCorp Vault, or equivalent). Never store secrets in `.env` files in production.
+1. **Node.js 20 LTS** enabled on the hosting account
+2. **MySQL 8.0+** database created via hosting panel
+3. **Two subdomains** configured: `ecole.dz` and `api.ecole.dz`
+4. **SSL certificates** via Let's Encrypt (from hosting panel)
+5. **SSH access** to upload files and run npm commands
 
-### Required Variables
+---
 
-**API:**
+## Deploying `ecole-api/`
+
+### 1. Build & Upload
+
+```bash
+cd ecole-api
+npm ci
+npx prisma generate
+npm run build   # TypeScript → dist/
+
+# Upload (excluding secrets and node_modules)
+rsync -avz --exclude 'node_modules' --exclude '.git' --exclude 'logs' --exclude '.env' \
+  ./ user@host:~/api.ecole.dz/
+
+ssh user@host "cd ~/api.ecole.dz && npm ci --omit=dev && npx prisma generate"
+```
+
+### 2. Environment Variables on Server
+
+Create `~/api.ecole.dz/.env` (SSH, never committed):
 ```env
-DATABASE_URL=mysql://user:pass@host:3306/ecole_prod
-JWT_SECRET=<64-char random>
-JWT_REFRESH_SECRET=<64-char random>
+DATABASE_URL=mysql://dbuser:dbpass@localhost:3306/ecole_prod?connection_limit=5
+JWT_SECRET=<openssl rand -base64 64>
+JWT_REFRESH_SECRET=<openssl rand -base64 64>
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=7d
 PORT=3001
 NODE_ENV=production
 LOG_LEVEL=info
 ALLOWED_ORIGINS=https://ecole.dz
-SMTP_HOST=smtp.provider.com
+SMTP_HOST=mail.ecole.dz
 SMTP_PORT=587
 SMTP_USER=noreply@ecole.dz
 SMTP_PASSWORD=<secret>
-SMTP_FROM=noreply@ecole.dz
+SMTP_FROM="École <noreply@ecole.dz>"
 ```
 
-**Web:**
-```env
-NEXT_PUBLIC_API_URL=https://api.ecole.dz/api/v1
-NEXT_PUBLIC_SITE_URL=https://ecole.dz
-NODE_ENV=production
-```
-
----
-
-## Docker Build
-
-```dockerfile
-# apps/api/Dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-RUN npx prisma generate
-RUN npm run build
-
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/prisma ./prisma
-EXPOSE 3001
-CMD ["node", "dist/server.js"]
-```
-
----
-
-## Database Migrations (Production)
-
-Run migrations before deploying new code:
+### 3. Database Migration
 
 ```bash
-# Apply pending migrations (safe, non-destructive)
-npx prisma migrate deploy
+ssh user@host "cd ~/api.ecole.dz && npx prisma migrate deploy"
 ```
 
-**Never** run `prisma migrate dev` or `prisma migrate reset` in production.
+### 4. Passenger Configuration (cPanel > Setup Node.js App)
+
+| Setting | Value |
+|---|---|
+| Node.js version | 20.x |
+| Application mode | Production |
+| Application root | `/home/user/api.ecole.dz` |
+| Application URL | `api.ecole.dz` |
+| Application startup file | `dist/server.js` |
+
+---
+
+## Deploying `ecole-web/`
+
+```bash
+cd ecole-web
+# Build with production env
+NEXT_PUBLIC_API_URL=https://api.ecole.dz/api/v1 NEXT_PUBLIC_SITE_URL=https://ecole.dz npm run build
+
+rsync -avz --exclude 'node_modules' --exclude '.git' --exclude '.next/cache' \
+  ./ user@host:~/ecole.dz/
+
+ssh user@host "cd ~/ecole.dz && npm ci --omit=dev"
+```
+
+**Startup file** `~/ecole.dz/server.js`:
+```javascript
+const { createServer } = require('http');
+const { parse } = require('url');
+const next = require('next');
+
+const port = parseInt(process.env.PORT, 10) || 3000;
+const app = next({ dev: false, dir: __dirname });
+const handle = app.getRequestHandler();
+
+app.prepare().then(() => {
+  createServer((req, res) => handle(req, res, parse(req.url, true))).listen(port);
+});
+```
+
+Passenger startup file: `server.js`
 
 ---
 
 ## Deployment Checklist
 
-### Before Deploy
-- [ ] All CI checks pass on `main` branch
+### Before Every Deploy
+- [ ] Tests pass: `npm test` (both projects)
+- [ ] Type check passes: `npm run typecheck`
+- [ ] Local build succeeds: `npm run build`
 - [ ] Migration reviewed (no destructive changes)
-- [ ] `prisma migrate deploy` tested on staging
-- [ ] Environment variables configured in production
-- [ ] SSL certificate valid
-- [ ] DNS records correct
-
-### Deploy Steps
-1. Run DB migrations: `npx prisma migrate deploy`
-2. Deploy API container
-3. Health check: `GET /health` returns 200
-4. Deploy Web container
-5. Smoke test: visit homepage in all 4 locales
-6. Verify admin login works
-7. Verify application form submits
 
 ### After Deploy
+- [ ] Health check: `GET https://api.ecole.dz/health`
+- [ ] Smoke test all 4 locales
+- [ ] Test application form (triggers email)
 - [ ] Monitor error logs for 15 minutes
-- [ ] Check Core Web Vitals
 - [ ] Verify emails are sending (test application submission)
 
 ---

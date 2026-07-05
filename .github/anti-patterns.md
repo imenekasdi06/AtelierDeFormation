@@ -4,6 +4,47 @@ This document catalogs patterns that are **explicitly forbidden** in this codeba
 
 ---
 
+## Separation Anti-Patterns
+
+### ❌ Importing Across Projects
+```typescript
+// ❌ WRONG — ecole-web importing from ecole-api directory
+import type { Course } from '../../ecole-api/src/types';
+import { createCourseSchema } from '../../ecole-api/src/schemas/course.schema';
+
+// ✅ CORRECT — define types locally in each project
+// ecole-web/types/course.types.ts
+export interface Course {
+  id: string;
+  slug: string;
+  // ... mirrors the API response shape, defined independently
+}
+```
+
+### ❌ Using Joi in the Backend (use Zod v4)
+```typescript
+// ❌ WRONG — Joi is not in this stack
+import Joi from 'joi';
+const schema = Joi.object({ slug: Joi.string().required() });
+
+// ✅ CORRECT — Zod v4 everywhere
+import * as z from 'zod';
+const schema = z.object({ slug: z.string().min(3) });
+```
+
+### ❌ Using Winston in the Backend (use Pino)
+```typescript
+// ❌ WRONG
+import winston from 'winston';
+const logger = winston.createLogger({...});
+
+// ✅ CORRECT — use Fastify's built-in Pino
+request.log.info({ courseId }, 'Course created');
+fastify.log.error({ err }, 'Startup error');
+```
+
+---
+
 ## Architecture Anti-Patterns
 
 ### ❌ Prisma Outside Repositories
@@ -209,6 +250,36 @@ toast.success(t('courses.form.success'));
 
 // ✅ CORRECT — add to all 4 locale files
 // messages/fr/courses.json, messages/ar/courses.json, messages/kab/courses.json, messages/en/courses.json
+```
+
+### ❌ Missing Business Constraint Enforcement
+```typescript
+// ❌ WRONG — accepting any status transition
+export class ApplicationService {
+  async updateStatus(id: string, newStatus: ApplicationStatus) {
+    return this.repo.update(id, { status: newStatus }); // no transition validation!
+  }
+}
+
+// ✅ CORRECT — enforce constraint AC-03 from constraints.md
+export class ApplicationService {
+  private readonly VALID_TRANSITIONS: Record<ApplicationStatus, ApplicationStatus[]> = {
+    PENDING: ['REVIEWED'],
+    REVIEWED: ['ACCEPTED', 'REJECTED'],
+    ACCEPTED: [],
+    REJECTED: [],
+  };
+
+  async updateStatus(id: string, newStatus: ApplicationStatus) {
+    const application = await this.repo.findById(id);
+    if (!application) throw new AppError('APPLICATION_NOT_FOUND', 404);
+
+    if (!this.VALID_TRANSITIONS[application.status].includes(newStatus)) {
+      throw new AppError('INVALID_STATUS_TRANSITION', 422);
+    }
+    return this.repo.update(id, { status: newStatus });
+  }
+}
 ```
 
 ---

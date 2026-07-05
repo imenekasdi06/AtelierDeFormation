@@ -5,12 +5,15 @@ This template defines the canonical structure for a complete backend + frontend 
 Replace `{Feature}` with the module name (e.g., `Course`, `Trainer`, `Application`).
 Replace `{feature}` with the lowercase camelCase equivalent (e.g., `course`, `trainer`, `application`).
 
+> **Reminder**: `ecole-api/` and `ecole-web/` are separate projects.
+> All types, schemas, and constants are defined independently in each project.
+
 ---
 
-## Backend Module Structure
+## Backend Module Structure (`ecole-api/`)
 
 ```
-api/src/
+ecole-api/src/
 ├── routes/
 │   └── {feature}.routes.ts
 ├── controllers/
@@ -19,67 +22,43 @@ api/src/
 │   └── {feature}.service.ts
 ├── repositories/
 │   └── {feature}.repository.ts
-├── schemas/
-│   └── {feature}.schema.ts
-└── dtos/
-    └── {feature}.dto.ts
+└── schemas/
+    └── {feature}.schema.ts   ← Zod v4 schemas + inferred DTOs
 ```
 
-### `{feature}.dto.ts`
+### `{feature}.schema.ts` (Zod v4 — backend)
 
 ```typescript
 /**
- * Data Transfer Objects for the {Feature} module.
- * Used to define the shape of data flowing in and out of the API.
+ * Zod v4 schemas for the {Feature} module (ecole-api only).
+ * DTOs are inferred from these schemas — no separate dto file needed.
  */
+import * as z from 'zod';
+import { VALIDATION } from '../config/validation';
 
-export interface Create{Feature}Dto {
-  // Input fields for creation
-}
+export const create{Feature}Schema = z.object({
+  // Required fields
+}).strict();
 
-export interface Update{Feature}Dto {
-  // Partial update fields
-}
+export type Create{Feature}Dto = z.infer<typeof create{Feature}Schema>;
 
-export interface {Feature}ResponseDto {
-  id: string;
-  createdAt: Date;
-  updatedAt: Date;
-  // Response-safe fields only (no passwords, no internal fields)
-}
+export const update{Feature}Schema = create{Feature}Schema.partial();
+export type Update{Feature}Dto = z.infer<typeof update{Feature}Schema>;
 
-export interface {Feature}ListItemDto {
-  // Reduced set of fields for list views
-}
-
-export interface {Feature}FiltersDto {
-  page: number;
-  limit: number;
-  locale: 'fr' | 'ar' | 'kab' | 'en';
-  // other filter fields
-}
-```
-
-### `{feature}.schema.ts`
-
-```typescript
-import Joi from 'joi';
-import { VALIDATION } from '../config/constants';
-
-export const create{Feature}Schema = Joi.object({
-  // Required fields with messages
-}).options({ abortEarly: false });
-
-export const update{Feature}Schema = create{Feature}Schema.fork(
-  ['requiredField1', 'requiredField2'],
-  (f) => f.optional()
-);
-
-export const {feature}FiltersSchema = Joi.object({
-  page: Joi.number().integer().min(1).default(1),
-  limit: Joi.number().integer().min(1).max(VALIDATION.LIMIT.MAX).default(VALIDATION.LIMIT.DEFAULT),
-  locale: Joi.string().valid('fr', 'ar', 'kab', 'en').default('fr'),
+export const {feature}FiltersSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(VALIDATION.LIMIT.MAX).default(VALIDATION.LIMIT.DEFAULT),
+  locale: z.enum(['fr', 'ar', 'kab', 'en']).default('fr'),
 });
+export type {Feature}FiltersDto = z.infer<typeof {feature}FiltersSchema>;
+
+export const {feature}ResponseSchema = z.object({
+  id: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+  // response-safe fields only
+});
+export type {Feature}ResponseDto = z.infer<typeof {feature}ResponseSchema>;
 ```
 
 ### `{feature}.repository.ts`

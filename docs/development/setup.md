@@ -1,51 +1,50 @@
 # Development Setup Guide
 
+## Overview
+
+Two separate projects. Set up each independently.
+
+```
+ecole-web/   ← Next.js 16.2.10 frontend  (runs on :3000)
+ecole-api/   ← Fastify 5.10.0 backend    (runs on :3001)
+```
+
 ## Prerequisites
 
 | Tool | Version | Install |
 |---|---|---|
 | Node.js | 20+ LTS | https://nodejs.org |
-| pnpm | 8+ | `npm i -g pnpm` |
-| MySQL | 8.0+ | https://dev.mysql.com or Docker |
+| npm | 10+ | Included with Node.js |
+| MySQL | 8.0+ | https://dev.mysql.com or use Docker for local dev only |
 | Git | Latest | https://git-scm.com |
 
-## 1. Clone & Install
+---
+
+## 1. Backend Setup (`ecole-api/`)
 
 ```bash
-git clone <repo-url> ecole
-cd ecole
-pnpm install
+git clone <ecole-api-repo-url> ecole-api
+cd ecole-api
+npm install
 ```
 
-## 2. Environment Variables
+### Environment Variables
 
 ```bash
-# Copy example files
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env
+cp .env.example .env
 ```
 
-### `apps/api/.env`
-
+Edit `ecole-api/.env`:
 ```env
-# Database
 DATABASE_URL="mysql://root:password@localhost:3306/ecole_dev"
-
-# JWT
-JWT_SECRET="change-me-to-a-64-char-random-string"
-JWT_REFRESH_SECRET="change-me-to-another-64-char-random-string"
+JWT_SECRET="dev-secret-change-in-production-min-32-chars"
+JWT_REFRESH_SECRET="dev-refresh-secret-change-in-production"
 JWT_ACCESS_EXPIRES_IN="15m"
 JWT_REFRESH_EXPIRES_IN="7d"
-
-# Server
 PORT=3001
 NODE_ENV="development"
 LOG_LEVEL="debug"
-
-# CORS
 ALLOWED_ORIGINS="http://localhost:3000"
-
-# Email (dev: use Mailtrap or local SMTP)
 SMTP_HOST="localhost"
 SMTP_PORT=1025
 SMTP_USER=""
@@ -53,58 +52,117 @@ SMTP_PASSWORD=""
 SMTP_FROM="noreply@ecole.dz"
 ```
 
-### `apps/web/.env`
-
-```env
-NEXT_PUBLIC_API_URL="http://localhost:3001/api/v1"
-NEXT_PUBLIC_SITE_URL="http://localhost:3000"
-NODE_ENV="development"
-```
-
-## 3. Database Setup
+### Database Setup
 
 ```bash
-# Ensure MySQL is running
-# Create the database
-mysql -u root -p -e "CREATE DATABASE ecole_dev;"
+# Create DB (MySQL must be running)
+mysql -u root -p -e "CREATE DATABASE ecole_dev; CREATE DATABASE ecole_test;"
 
 # Run migrations
-cd apps/api
 npx prisma migrate dev
 
 # Seed sample data
 npx prisma db seed
+
+# Generate Prisma client (after any schema change)
+npx prisma generate
 ```
 
-## 4. Start Development Servers
+### Start API
 
 ```bash
-# From monorepo root — starts both apps in parallel
-pnpm dev
-
-# Or individually:
-pnpm --filter @ecole/api dev      # API on :3001
-pnpm --filter @ecole/web dev      # Web on :3000
+npm run dev    # Starts on http://localhost:3001
 ```
 
-## 5. Verify Setup
+### Verify
 
-- Web: http://localhost:3000
-- API: http://localhost:3001/health
-- Swagger: http://localhost:3001/documentation
+- Health: `GET http://localhost:3001/health`
+- Swagger: `http://localhost:3001/documentation`
 
-## 6. VS Code Setup
+---
 
-Recommended extensions:
-- Prisma (Prisma.prisma)
-- ESLint (dbaeumer.vscode-eslint)
-- Prettier (esbenp.prettier-vscode)
-- Tailwind CSS IntelliSense (bradlc.vscode-tailwindcss)
-- TypeScript Importer (pmneo.tsimporter)
+## 2. Frontend Setup (`ecole-web/`)
 
-Install recommended extensions from `.vscode/extensions.json` when prompted.
+```bash
+git clone <ecole-web-repo-url> ecole-web
+cd ecole-web
+npm install
+```
 
-Enable format-on-save in workspace settings (`.vscode/settings.json`):
+### Environment Variables
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `ecole-web/.env.local`:
+```env
+NEXT_PUBLIC_API_URL="http://localhost:3001/api/v1"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+```
+
+### Start Frontend
+
+```bash
+npm run dev    # Starts on http://localhost:3000
+```
+
+---
+
+## 3. Start Both (Two Terminals)
+
+```bash
+# Terminal 1
+cd ecole-api && npm run dev
+
+# Terminal 2
+cd ecole-web && npm run dev
+```
+
+---
+
+## Running Tests
+
+### Backend
+
+```bash
+cd ecole-api
+
+# Unit tests
+npm test
+
+# With coverage
+npm run test:coverage
+
+# Integration tests only (requires test DB)
+npm run test:integration
+```
+
+### Frontend
+
+```bash
+cd ecole-web
+
+# Unit + component tests
+npm test
+
+# E2E (requires both servers running)
+npm run test:e2e
+```
+
+---
+
+## VS Code Setup
+
+Recommended extensions (`.vscode/extensions.json`):
+- `prisma.prisma`
+- `dbaeumer.vscode-eslint`
+- `esbenp.prettier-vscode`
+- `bradlc.vscode-tailwindcss`
+- `vitest.explorer`
+- `ms-playwright.playwright`
+
+Format on save (`.vscode/settings.json`):
 ```json
 {
   "editor.formatOnSave": true,
@@ -112,50 +170,53 @@ Enable format-on-save in workspace settings (`.vscode/settings.json`):
 }
 ```
 
+---
+
 ## Useful Commands
 
 ```bash
-# Run all tests
-pnpm test
+# Backend
+npx prisma studio           # Visual DB browser
+npx prisma generate         # Re-generate client after schema change
+npx prisma migrate dev --name <description>   # New migration
+npx prisma migrate status   # Check migration state
 
-# Run tests for a specific app
-pnpm --filter @ecole/api test
+# Frontend
+npm run build               # Production build
+ANALYZE=true npm run build  # Bundle analysis
+npm run lint                # ESLint check
+npm run typecheck           # TypeScript check
 
-# Type check all packages
-pnpm typecheck
-
-# Lint all packages
-pnpm lint
-
-# Build all packages
-pnpm build
-
-# Prisma Studio (visual DB browser)
-cd apps/api && npx prisma studio
-
-# Generate Prisma client (after schema changes)
-cd apps/api && npx prisma generate
-
-# Analyze Next.js bundle
-cd apps/web && ANALYZE=true pnpm build
+# Both projects
+npm run typecheck           # tsc --noEmit
+npm run lint:fix            # Auto-fix lint issues
 ```
+
+---
 
 ## Common Issues
 
 ### MySQL Connection Refused
 ```bash
 # Check MySQL is running
-mysql.server status  # macOS
-sudo systemctl status mysql  # Linux
+# macOS: mysql.server start
+# Linux: sudo systemctl start mysql
+# Windows: net start MySQL80
 ```
 
 ### Prisma Client Out of Date
 ```bash
-cd apps/api && npx prisma generate
+cd ecole-api && npx prisma generate
 ```
 
 ### Port Already in Use
 ```bash
-# Kill process on port 3001
+# Kill port 3001
 npx kill-port 3001
+# Kill port 3000
+npx kill-port 3000
 ```
+
+### CORS Error in Browser
+Make sure `ALLOWED_ORIGINS` in `ecole-api/.env` includes `http://localhost:3000`.
+

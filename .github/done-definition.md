@@ -20,12 +20,22 @@ A feature or bug fix is considered **DONE** only when ALL of the following are t
 - [ ] No Prisma queries outside repositories
 - [ ] No API calls inside React components (RTK Query only)
 - [ ] No circular dependencies introduced
+- [ ] No code imported from the other project (`ecole-web` ↔ `ecole-api`)
+
+## Business Constraints (`.github/constraints.md`)
+
+- [ ] Relevant constraints from `constraints.md` are enforced in service layer
+- [ ] Status transition rules validated (if feature touches `ApplicationStatus`)
+- [ ] Capacity limits checked inside a DB transaction (if enrollment/session related)
+- [ ] Duplicate prevention enforced at application level AND verified at DB level
+- [ ] Unit tests cover every constraint boundary (happy path + rejection path)
 
 ## Type Safety
 
-- [ ] TypeScript compiles with `--noEmit` (zero errors)
+- [ ] TypeScript compiles with `--noEmit` (zero errors) in both projects
 - [ ] No `any` types introduced without explicit justification
-- [ ] All new interfaces and types properly defined
+- [ ] All new interfaces and types properly defined (locally in each project)
+- [ ] Zod v4 schemas use `import * as z from 'zod'`
 
 ## Validation
 
