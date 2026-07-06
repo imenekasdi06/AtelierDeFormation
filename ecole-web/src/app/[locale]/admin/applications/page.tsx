@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AdminCoursesFeature } from '@/features/admin/courses';
+import { AdminApplicationsFeature } from '@/features/admin/applications';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -8,10 +8,10 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'admin.courses' });
+  const t = await getTranslations({ locale, namespace: 'admin.applications' });
   return { title: t('meta.title') };
 }
 
-export default function AdminCoursesPage() {
-  return <AdminCoursesFeature />;
+export default function AdminApplicationsPage() {
+  return <AdminApplicationsFeature />;
 }

@@ -10,51 +10,42 @@ import type {
 export class CourseController {
   constructor(private readonly courseService: CourseService) {}
 
-  list = async (
-    request: FastifyRequest<{ Querystring: CourseFilters }>,
-    reply: FastifyReply,
-  ) => {
-    const result = await this.courseService.findAll(request.query);
+  list = async (request: FastifyRequest, reply: FastifyReply) => {
+    const query = request.query as CourseFilters;
+    const result = await this.courseService.findAll(query);
     return reply.send(ApiResponse.paginated(result));
   };
 
-  getById = async (
-    request: FastifyRequest<{ Params: { id: string }; Querystring: { locale?: string } }>,
-    reply: FastifyReply,
-  ) => {
-    const course = await this.courseService.findById(request.params.id, request.query.locale);
+  getById = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const query = request.query as { locale?: string };
+    const course = await this.courseService.findById(params.id, query.locale);
     return reply.send(ApiResponse.success(course));
   };
 
-  getBySlug = async (
-    request: FastifyRequest<{ Params: { slug: string }; Querystring: { locale?: string } }>,
-    reply: FastifyReply,
-  ) => {
-    const course = await this.courseService.findBySlug(request.params.slug, request.query.locale);
+  getBySlug = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { slug: string };
+    const query = request.query as { locale?: string };
+    const course = await this.courseService.findBySlug(params.slug, query.locale);
     return reply.send(ApiResponse.success(course));
   };
 
-  create = async (
-    request: FastifyRequest<{ Body: CreateCourseDto }>,
-    reply: FastifyReply,
-  ) => {
-    const course = await this.courseService.create(request.body);
+  create = async (request: FastifyRequest, reply: FastifyReply) => {
+    const body = request.body as CreateCourseDto;
+    const course = await this.courseService.create(body);
     return reply.status(201).send(ApiResponse.created(course));
   };
 
-  update = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: UpdateCourseDto }>,
-    reply: FastifyReply,
-  ) => {
-    const course = await this.courseService.update(request.params.id, request.body);
+  update = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const body = request.body as UpdateCourseDto;
+    const course = await this.courseService.update(params.id, body);
     return reply.send(ApiResponse.success(course));
   };
 
-  delete = async (
-    request: FastifyRequest<{ Params: { id: string } }>,
-    reply: FastifyReply,
-  ) => {
-    await this.courseService.delete(request.params.id);
+  delete = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    await this.courseService.delete(params.id);
     return reply.status(204).send();
   };
 }

@@ -44,7 +44,8 @@ export function registerErrorHandler(fastify: FastifyInstance): void {
 
         if (fastifyErr.validation) {
           for (const v of fastifyErr.validation) {
-            const field = v.instancePath?.replace(/^\//, '') || v.params?.missingProperty || 'unknown';
+            const params = v.params as { missingProperty?: string } | undefined;
+            const field = v.instancePath?.replace(/^\//, '') || params?.missingProperty || 'unknown';
             details[field] = v.message ?? 'Invalid value';
           }
         }

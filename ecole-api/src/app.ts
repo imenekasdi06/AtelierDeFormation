@@ -1,5 +1,7 @@
 import Fastify from 'fastify';
+import { z } from 'zod';
 import { env } from './config/env.js';
+import { createLoggerConfig } from './config/logger.js';
 
 // ─── Plugins ──────────────────────────────────────────────────
 import { prismaPlugin } from './plugins/prisma.plugin.js';
@@ -27,68 +29,65 @@ import { contactRoutes } from './routes/contact.routes.js';
  */
 export async function buildApp() {
   const fastify = Fastify({
-    logger:
-      env.IS_PRODUCTION
-        ? {
-            level: env.LOG_LEVEL,
-            // In production, output plain JSON
-          }
-        : {
-            level: env.LOG_LEVEL,
-            transport: {
-              target: 'pino-pretty',
-              options: {
-                colorize: true,
-                translateTime: 'HH:MM:ss',
-                ignore: 'pid,hostname',
-              },
-            },
-          },
+    logger: createLoggerConfig(),
     genReqId: () => crypto.randomUUID(),
     trustProxy: true, // Required behind shared hosting reverse proxy
   });
 
-  // ── 1. Core plugins ─────────────────────────────────────────
+  // Root endpoint — hello message
+  fastify.get('/', async (_request, reply) => {
+    return reply.send({
+      success: true,
+      data: {
+        name: 'École API',
+        version: '1.0.0',
+        description: 'Educational Management Platform API',
+        documentation: `${env.API_BASE_URL}/documentation`,
+        baseUrl: `${env.API_BASE_URL}/api/v1`,
+      },
+    });
+  });
+
+  // Health check endpoint
+  fastify.get(
+    '/health',
+    {
+      schema: {
+        response: {
+          200: z.object({
+            status: z.string(),
+            timestamp: z.string(),
+            environment: z.string(),
+          }),
+        },
+      },
+    },
+    async (_request, reply) => {
+      return reply.send({
+        status: 'ok',
+        timestamp: new Date().toISOString(),
+        environment: env.NODE_ENV,
+      });
+    }
+  );
+
+  // ── 2. Core plugins ─────────────────────────────────────────
   await fastify.register(zodTypeProviderPlugin);
   await fastify.register(prismaPlugin);
 
-  // ── 2. Security plugins ──────────────────────────────────────
+  // ── 3. Security plugins ──────────────────────────────────────
   await fastify.register(corsPlugin);
   await fastify.register(helmetPlugin);
   await fastify.register(rateLimitPlugin);
 
-  // ── 3. Auth plugin ───────────────────────────────────────────
+  // ── 4. Auth plugin ───────────────────────────────────────────
   await fastify.register(authPlugin);
 
-  // ── 4. Documentation (dev/staging only) ─────────────────────
+  // ── 5. Documentation (dev/staging only) ─────────────────────
   await fastify.register(swaggerPlugin);
 
-  // ── 5. Global error handler ──────────────────────────────────
+  // ── 6. Global error handler ──────────────────────────────────
   registerErrorHandler(fastify);
-
-  // ── 6. Health check ──────────────────────────────────────────
-  fastify.get('/health', {
-    schema: {
-      tags: ['Health'],
-      summary: 'API health check',
-      response: {
-        200: {
-          type: 'object',
-          properties: {
-            status: { type: 'string' },
-            timestamp: { type: 'string' },
-            environment: { type: 'string' },
-          },
-        },
-      },
-    },
-  }, async (_request, reply) => {
-    return reply.send({
-      status: 'ok',
-      timestamp: new Date().toISOString(),
-      environment: env.NODE_ENV,
-    });
-  });
 
   // ── 7. API Routes ────────────────────────────────────────────
   const API_PREFIX = '/api/v1';

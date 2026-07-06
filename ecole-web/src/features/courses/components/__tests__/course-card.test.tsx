@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { CourseCard } from '@/features/courses/components/course-card';
 import { mockCourseListItem } from '@/__tests__/factories';

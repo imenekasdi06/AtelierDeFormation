@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type { CreateTrainerDto, UpdateTrainerDto, TrainerFilters } from '../schemas/trainer.schema.js';
 import { toPrismaSkipTake, buildPaginatedResult } from '../utils/pagination.js';
 
@@ -99,7 +99,8 @@ export class TrainerRepository {
   }
 
   async create(data: CreateTrainerDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).trainer.create({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.trainer.create({
       data: {
         userId: data.userId,
         photoUrl: data.photoUrl ?? null,
@@ -118,7 +119,7 @@ export class TrainerRepository {
   }
 
   async update(id: string, data: UpdateTrainerDto, tx?: PrismaTransaction) {
-    const client = tx ?? this.prisma;
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
 
     const translationOps =
       data.translations?.map((t) =>
@@ -145,7 +146,8 @@ export class TrainerRepository {
   }
 
   async softDelete(id: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).trainer.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.trainer.update({
       where: { id },
       data: { deletedAt: new Date() },
     });

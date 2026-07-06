@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
               fr: `/fr/courses/${slug}`,
               ar: `/ar/courses/${slug}`,
               en: `/en/courses/${slug}`,
-              kab: `/kab/courses/${slug}`,
             },
           },
         };

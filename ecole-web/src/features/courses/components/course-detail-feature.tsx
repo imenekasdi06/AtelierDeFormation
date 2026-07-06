@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import type { CourseLevel } from '@/types';
 import { format } from 'date-fns';
-import { fr, ar } from 'date-fns/locale';
+import { fr, ar, type Locale } from 'date-fns/locale';
 
 interface CourseDetailFeatureProps {
   slug: string;

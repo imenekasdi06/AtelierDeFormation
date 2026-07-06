@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type { CreateGroupDto, UpdateGroupDto, GroupFilters } from '../schemas/group.schema.js';
 import { toPrismaSkipTake, buildPaginatedResult } from '../utils/pagination.js';
 
@@ -102,7 +102,8 @@ export class GroupRepository {
   }
 
   async create(data: CreateGroupDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).group.create({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.group.create({
       data: {
         sessionId: data.sessionId,
         name: data.name,
@@ -113,7 +114,8 @@ export class GroupRepository {
   }
 
   async update(id: string, data: UpdateGroupDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).group.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.group.update({
       where: { id },
       data: {
         ...(data.name !== undefined && { name: data.name }),
@@ -124,7 +126,8 @@ export class GroupRepository {
   }
 
   async softDelete(id: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).group.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.group.update({
       where: { id },
       data: { deletedAt: new Date() },
     });
@@ -134,7 +137,8 @@ export class GroupRepository {
     data: { applicationId: string; groupId: string },
     tx?: PrismaTransaction,
   ) {
-    return (tx ?? this.prisma).enrollment.create({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.enrollment.create({
       data,
       select: { id: true, enrolledAt: true },
     });

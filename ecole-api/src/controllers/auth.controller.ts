@@ -12,26 +12,29 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   login = async (
-    request: FastifyRequest<{ Body: LoginDto }>,
+    request: FastifyRequest,
     reply: FastifyReply,
   ) => {
-    const tokens = await this.authService.login(request.body, request.ip);
+    const body = request.body as LoginDto;
+    const tokens = await this.authService.login(body, request.ip);
     return reply.status(200).send(ApiResponse.success(tokens));
   };
 
   refresh = async (
-    request: FastifyRequest<{ Body: RefreshTokenDto }>,
+    request: FastifyRequest,
     reply: FastifyReply,
   ) => {
-    const tokens = await this.authService.refreshTokens(request.body.refreshToken);
+    const body = request.body as RefreshTokenDto;
+    const tokens = await this.authService.refreshTokens(body.refreshToken);
     return reply.status(200).send(ApiResponse.success(tokens));
   };
 
   logout = async (
-    request: FastifyRequest<{ Body: RefreshTokenDto }>,
+    request: FastifyRequest,
     reply: FastifyReply,
   ) => {
-    await this.authService.logout(request.body.refreshToken);
+    const body = request.body as RefreshTokenDto;
+    await this.authService.logout(body.refreshToken);
     return reply.status(204).send();
   };
 

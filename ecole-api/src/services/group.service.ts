@@ -9,6 +9,7 @@ import type {
   EnrollStudentDto,
 } from '../schemas/group.schema.js';
 import type { PrismaClient } from '@prisma/client';
+import type { PrismaTransaction } from '../types/index.js';
 
 /**
  * Business logic for Group.
@@ -75,7 +76,7 @@ export class GroupService {
     }
 
     // Use a transaction for atomic capacity checks + enrollment creation
-    return this.prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction(async (tx: PrismaTransaction) => {
       // SC-01: Session capacity check (atomic)
       const sessionEnrollmentCount = await this.groupRepo.countEnrollmentsBySession(
         group.session.id,

@@ -23,7 +23,9 @@ import { extractApiError } from '@/lib/api-error';
 import { useDebounce } from '@/hooks/use-debounce';
 import type { ApplicationStatus } from '@/types';
 
-const STATUS_TRANSITIONS: Record<ApplicationStatus, ApplicationStatus[]> = {
+type EditableApplicationStatus = Exclude<ApplicationStatus, 'PENDING'>;
+
+const STATUS_TRANSITIONS: Record<ApplicationStatus, readonly EditableApplicationStatus[]> = {
   PENDING: ['REVIEWED'],
   REVIEWED: ['ACCEPTED', 'REJECTED'],
   ACCEPTED: [],
@@ -52,7 +54,7 @@ export function AdminApplicationsFeature() {
   const applications = data?.data.items ?? [];
   const totalPages = data?.data.totalPages ?? 0;
 
-  const handleStatusChange = async (id: string, newStatus: ApplicationStatus) => {
+  const handleStatusChange = async (id: string, newStatus: EditableApplicationStatus) => {
     try {
       await updateStatus({ id, data: { status: newStatus } }).unwrap();
       toast.success(t('statusUpdated', { status: t(`status.${newStatus.toLowerCase()}`) }));
@@ -93,7 +95,7 @@ export function AdminApplicationsFeature() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">{t('filters.allStatuses')}</SelectItem>
-            {(['PENDING', 'REVIEWED', 'ACCEPTED', 'REJECTED'] as ApplicationStatus[]).map((s) => (
+            {(['PENDING', 'REVIEWED', 'ACCEPTED', 'REJECTED'] as const).map((s) => (
               <SelectItem key={s} value={s}>{t(`status.${s.toLowerCase()}`)}</SelectItem>
             ))}
           </SelectContent>

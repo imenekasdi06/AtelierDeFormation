@@ -1,5 +1,5 @@
 import type { PrismaClient, Prisma } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type { CreateCourseDto, UpdateCourseDto, CourseFilters } from '../schemas/course.schema.js';
 import { toPrismaSkipTake, buildPaginatedResult } from '../utils/pagination.js';
 import type { PaginatedResult } from '../types/index.js';
@@ -186,7 +186,7 @@ export class CourseRepository {
   }
 
   async create(data: CreateCourseDto, tx?: PrismaTransaction) {
-    const client = tx ?? this.prisma;
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
     return client.course.create({
       data: {
         slug: data.slug,
@@ -209,7 +209,7 @@ export class CourseRepository {
   }
 
   async update(id: string, data: UpdateCourseDto, tx?: PrismaTransaction) {
-    const client = tx ?? this.prisma;
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
 
     const translationOps =
       data.translations?.map((t) =>
@@ -251,7 +251,8 @@ export class CourseRepository {
   }
 
   async softDelete(id: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).course.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.course.update({
       where: { id },
       data: { deletedAt: new Date() },
     });

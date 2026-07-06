@@ -6,31 +6,34 @@ import type { SubmitContactDto, ContactFilters, MarkReadDto } from '../schemas/c
 export class ContactController {
   constructor(private readonly contactService: ContactService) {}
 
-  list = async (request: FastifyRequest<{ Querystring: ContactFilters }>, reply: FastifyReply) => {
-    const result = await this.contactService.findAll(request.query);
+  list = async (request: FastifyRequest, reply: FastifyReply) => {
+    const query = request.query as ContactFilters;
+    const result = await this.contactService.findAll(query);
     return reply.send(ApiResponse.paginated(result));
   };
 
-  getById = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    const message = await this.contactService.findById(request.params.id);
+  getById = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const message = await this.contactService.findById(params.id);
     return reply.send(ApiResponse.success(message));
   };
 
-  submit = async (request: FastifyRequest<{ Body: SubmitContactDto }>, reply: FastifyReply) => {
-    const message = await this.contactService.submit(request.body);
+  submit = async (request: FastifyRequest, reply: FastifyReply) => {
+    const body = request.body as SubmitContactDto;
+    const message = await this.contactService.submit(body);
     return reply.status(201).send(ApiResponse.created(message));
   };
 
-  markRead = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: MarkReadDto }>,
-    reply: FastifyReply,
-  ) => {
-    const message = await this.contactService.markRead(request.params.id, request.body);
+  markRead = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const body = request.body as MarkReadDto;
+    const message = await this.contactService.markRead(params.id, body);
     return reply.send(ApiResponse.success(message));
   };
 
-  delete = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    await this.contactService.delete(request.params.id);
+  delete = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    await this.contactService.delete(params.id);
     return reply.status(204).send();
   };
 }

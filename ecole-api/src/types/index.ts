@@ -1,11 +1,36 @@
-import type { Prisma } from '@prisma/client';
+import type { PrismaClient } from '@prisma/client';
 
 /**
  * Prisma transaction client type — used by repositories to support transactions.
  * Pass as optional parameter to allow both standalone and transactional operations.
  */
-export type PrismaTransaction = Prisma.TransactionClient;
+export type PrismaTransaction = PrismaClient extends {
+  $transaction<R>(fn: (prisma: infer T) => Promise<R>, ...args: never[]): unknown;
+}
+  ? T
+  : never;
 
+export interface PrismaDelegateClient {
+  application: PrismaClient['application'];
+  category: PrismaClient['category'];
+  categoryTranslation: PrismaClient['categoryTranslation'];
+  contactMessage: PrismaClient['contactMessage'];
+  course: PrismaClient['course'];
+  courseTranslation: PrismaClient['courseTranslation'];
+  enrollment: PrismaClient['enrollment'];
+  group: PrismaClient['group'];
+  refreshToken: PrismaClient['refreshToken'];
+  session: PrismaClient['session'];
+  trainer: PrismaClient['trainer'];
+  trainerTranslation: PrismaClient['trainerTranslation'];
+  user: PrismaClient['user'];
+}
+
+export function toPrismaDelegateClient(
+  client: PrismaClient | PrismaTransaction,
+): PrismaDelegateClient {
+  return client as PrismaDelegateClient;
+}
 /**
  * Paginated result wrapper returned by repositories.
  */
@@ -41,4 +66,11 @@ export interface JwtPayload {
 export interface AuthUser {
   id: string;
   role: 'ADMIN' | 'TRAINER';
+}
+
+/**
+ * JWT payload decoded by @fastify/jwt.
+ */
+export interface JwtDecodedPayload extends JwtPayload {
+  id: string;
 }

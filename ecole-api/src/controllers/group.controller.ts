@@ -6,39 +6,41 @@ import type { CreateGroupDto, UpdateGroupDto, GroupFilters, EnrollStudentDto } f
 export class GroupController {
   constructor(private readonly groupService: GroupService) {}
 
-  list = async (request: FastifyRequest<{ Querystring: GroupFilters }>, reply: FastifyReply) => {
-    const result = await this.groupService.findAll(request.query);
+  list = async (request: FastifyRequest, reply: FastifyReply) => {
+    const query = request.query as GroupFilters;
+    const result = await this.groupService.findAll(query);
     return reply.send(ApiResponse.paginated(result));
   };
 
-  getById = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    const group = await this.groupService.findById(request.params.id);
+  getById = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const group = await this.groupService.findById(params.id);
     return reply.send(ApiResponse.success(group));
   };
 
-  create = async (request: FastifyRequest<{ Body: CreateGroupDto }>, reply: FastifyReply) => {
-    const group = await this.groupService.create(request.body);
+  create = async (request: FastifyRequest, reply: FastifyReply) => {
+    const body = request.body as CreateGroupDto;
+    const group = await this.groupService.create(body);
     return reply.status(201).send(ApiResponse.created(group));
   };
 
-  update = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: UpdateGroupDto }>,
-    reply: FastifyReply,
-  ) => {
-    const group = await this.groupService.update(request.params.id, request.body);
+  update = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const body = request.body as UpdateGroupDto;
+    const group = await this.groupService.update(params.id, body);
     return reply.send(ApiResponse.success(group));
   };
 
-  delete = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    await this.groupService.delete(request.params.id);
+  delete = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    await this.groupService.delete(params.id);
     return reply.status(204).send();
   };
 
-  enroll = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: EnrollStudentDto }>,
-    reply: FastifyReply,
-  ) => {
-    const enrollment = await this.groupService.enrollStudent(request.params.id, request.body);
+  enroll = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const body = request.body as EnrollStudentDto;
+    const enrollment = await this.groupService.enrollStudent(params.id, body);
     return reply.status(201).send(ApiResponse.created(enrollment));
   };
 }

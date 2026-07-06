@@ -10,6 +10,10 @@ import { env } from '../config/env.js';
  * Shared hosting: keep limits conservative to avoid overloading the server.
  */
 export const rateLimitPlugin = fp(async (fastify: FastifyInstance) => {
+  if (env.IS_TEST) {
+    return;
+  }
+
   await fastify.register(fastifyRateLimit, {
     global: true,
     max: 200,
@@ -29,7 +33,5 @@ export const rateLimitPlugin = fp(async (fastify: FastifyInstance) => {
       'x-ratelimit-reset': true,
       'retry-after': true,
     },
-    // Disable in test environment
-    skip: () => env.IS_TEST,
   });
 });

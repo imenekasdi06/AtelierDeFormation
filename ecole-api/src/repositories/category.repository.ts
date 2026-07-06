@@ -1,8 +1,17 @@
 import type { PrismaClient } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type { CreateCategoryDto, UpdateCategoryDto, CategoryFilters } from '../schemas/category.schema.js';
 import { toPrismaSkipTake, buildPaginatedResult } from '../utils/pagination.js';
 import type { PaginatedResult } from '../types/index.js';
+
+type CategoryListItem = {
+  id: string;
+  slug: string;
+  sortOrder: number;
+  createdAt: Date;
+  translations: Array<{ name: string; locale: string }>;
+  _count: { courses: number };
+};
 /**
  * Data access layer for Category.
  * All Prisma queries for categories live exclusively here.
@@ -86,7 +95,7 @@ export class CategoryRepository {
   }
 
   async create(data: CreateCategoryDto, tx?: PrismaTransaction) {
-    const client = tx ?? this.prisma;
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
     return client.category.create({
       data: {
         slug: data.slug,
@@ -103,7 +112,7 @@ export class CategoryRepository {
   }
 
   async update(id: string, data: UpdateCategoryDto, tx?: PrismaTransaction) {
-    const client = tx ?? this.prisma;
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
 
     // Upsert translations
     const translationOps = data.translations?.map((t) =>
@@ -130,7 +139,8 @@ export class CategoryRepository {
   }
 
   async softDelete(id: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).category.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.category.update({
       where: { id },
       data: { deletedAt: new Date() },
     });

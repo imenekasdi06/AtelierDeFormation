@@ -1,9 +1,16 @@
-import type { AuthUser } from './index.js';
+import type { AuthUser, JwtPayload } from './index.js';
 
 /**
  * Augments the FastifyRequest interface to include the authenticated user.
  * This is populated by the auth middleware after JWT verification.
  */
+declare module '@fastify/jwt' {
+  interface FastifyJWT {
+    payload: JwtPayload;
+    user: AuthUser;
+  }
+}
+
 declare module 'fastify' {
   interface FastifyRequest {
     user: AuthUser;

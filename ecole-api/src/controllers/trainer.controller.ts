@@ -6,31 +6,34 @@ import type { CreateTrainerDto, UpdateTrainerDto, TrainerFilters } from '../sche
 export class TrainerController {
   constructor(private readonly trainerService: TrainerService) {}
 
-  list = async (request: FastifyRequest<{ Querystring: TrainerFilters }>, reply: FastifyReply) => {
-    const result = await this.trainerService.findAll(request.query);
+  list = async (request: FastifyRequest, reply: FastifyReply) => {
+    const query = request.query as TrainerFilters;
+    const result = await this.trainerService.findAll(query);
     return reply.send(ApiResponse.paginated(result));
   };
 
-  getById = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    const trainer = await this.trainerService.findById(request.params.id);
+  getById = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const trainer = await this.trainerService.findById(params.id);
     return reply.send(ApiResponse.success(trainer));
   };
 
-  create = async (request: FastifyRequest<{ Body: CreateTrainerDto }>, reply: FastifyReply) => {
-    const trainer = await this.trainerService.create(request.body);
+  create = async (request: FastifyRequest, reply: FastifyReply) => {
+    const body = request.body as CreateTrainerDto;
+    const trainer = await this.trainerService.create(body);
     return reply.status(201).send(ApiResponse.created(trainer));
   };
 
-  update = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: UpdateTrainerDto }>,
-    reply: FastifyReply,
-  ) => {
-    const trainer = await this.trainerService.update(request.params.id, request.body);
+  update = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const body = request.body as UpdateTrainerDto;
+    const trainer = await this.trainerService.update(params.id, body);
     return reply.send(ApiResponse.success(trainer));
   };
 
-  delete = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    await this.trainerService.delete(request.params.id);
+  delete = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    await this.trainerService.delete(params.id);
     return reply.status(204).send();
   };
 }

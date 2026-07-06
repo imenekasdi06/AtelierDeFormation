@@ -3,7 +3,7 @@ import fastifyJwt from '@fastify/jwt';
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { env } from '../config/env.js';
 import { AppError } from '../utils/app-error.js';
-import type { JwtPayload, AuthUser } from '../types/index.js';
+import type { AuthUser, JwtPayload } from '../types/index.js';
 
 /**
  * Registers JWT authentication.
@@ -37,9 +37,7 @@ export const authPlugin = fp(async (fastify: FastifyInstance) => {
   fastify.decorate('authenticate', async (request: FastifyRequest, _reply: FastifyReply) => {
     try {
       await request.jwtVerify();
-      const payload = request.user as JwtPayload;
-
-      // Attach normalized user to request
+      const payload = request.user as unknown as JwtPayload;
       (request as FastifyRequest & { user: AuthUser }).user = {
         id: payload.sub,
         role: payload.role,
@@ -62,7 +60,7 @@ export const authPlugin = fp(async (fastify: FastifyInstance) => {
     'requireRole',
     (...roles: Array<'ADMIN' | 'TRAINER'>) =>
       async (request: FastifyRequest, _reply: FastifyReply) => {
-        const user = (request as FastifyRequest & { user: AuthUser }).user;
+        const user = request.user;
         if (!user || !roles.includes(user.role)) {
           throw new AppError('FORBIDDEN');
         }

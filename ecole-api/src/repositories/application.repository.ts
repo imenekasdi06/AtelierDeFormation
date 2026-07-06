@@ -1,5 +1,5 @@
 import type { PrismaClient, Prisma } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type {
   SubmitApplicationDto,
   UpdateApplicationStatusDto,
@@ -116,7 +116,8 @@ export class ApplicationRepository {
   }
 
   async create(data: SubmitApplicationDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).application.create({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.application.create({
       data: {
         courseId: data.courseId,
         firstName: data.firstName,
@@ -135,7 +136,8 @@ export class ApplicationRepository {
     data: UpdateApplicationStatusDto & { reviewedAt: Date },
     tx?: PrismaTransaction,
   ) {
-    return (tx ?? this.prisma).application.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.application.update({
       where: { id },
       data: {
         status: data.status,

@@ -4,6 +4,8 @@
  * Never access process.env directly in application code; always import from this module.
  */
 
+import './bootstrap-env.js';
+
 function requireEnv(key: string): string {
   const value = process.env[key];
   if (!value) {

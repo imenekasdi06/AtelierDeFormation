@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 
 /**
  * Data access layer for User and RefreshToken entities.
@@ -41,7 +41,8 @@ export class AuthRepository {
     data: { token: string; userId: string; expiresAt: Date },
     tx?: PrismaTransaction,
   ) {
-    return (tx ?? this.prisma).refreshToken.create({ data });
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.refreshToken.create({ data });
   }
 
   async findRefreshToken(token: string) {
@@ -57,11 +58,13 @@ export class AuthRepository {
   }
 
   async deleteRefreshToken(token: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).refreshToken.delete({ where: { token } });
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.refreshToken.delete({ where: { token } });
   }
 
   async deleteAllUserRefreshTokens(userId: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).refreshToken.deleteMany({ where: { userId } });
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.refreshToken.deleteMany({ where: { userId } });
   }
 
   async deleteExpiredRefreshTokens(): Promise<void> {

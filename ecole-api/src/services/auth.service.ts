@@ -10,6 +10,7 @@ import type {
   MeResponse,
 } from '../schemas/auth.schema.js';
 import { env } from '../config/env.js';
+import type { AuthUser } from '../types/index.js';
 
 /**
  * Parses a duration string like "7d", "15m", "1h" into milliseconds.
@@ -143,7 +144,7 @@ export class AuthService {
    */
   private async generateTokens(
     userId: string,
-    role: string,
+    role: AuthUser['role'],
   ): Promise<AuthTokensResponse> {
     const accessToken = this.fastify.jwt.sign(
       { sub: userId, role },

@@ -1,19 +1,13 @@
+import { buildApp } from './app.js';
+import { env } from './config/env.js';
+
 /**
  * Server entry point.
- * Loads environment, builds the Fastify app, and starts listening.
+ * Builds the Fastify app, then starts listening.
  *
  * Shared hosting: always use process.env.PORT and HOST='0.0.0.0'
  * Phusion Passenger passes the port via environment.
  */
-
-// Load .env file (only in non-production; in production, set vars in hosting panel)
-if (process.env.NODE_ENV !== 'production') {
-  const { default: dotenv } = await import('dotenv');
-  dotenv.config();
-}
-
-import { buildApp } from './app.js';
-import { env } from './config/env.js';
 
 const fastify = await buildApp();
 

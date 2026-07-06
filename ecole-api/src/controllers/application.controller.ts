@@ -10,26 +10,31 @@ import type {
 export class ApplicationController {
   constructor(private readonly applicationService: ApplicationService) {}
 
-  list = async (request: FastifyRequest<{ Querystring: ApplicationFilters }>, reply: FastifyReply) => {
-    const result = await this.applicationService.findAll(request.query);
+  list = async (request: FastifyRequest, reply: FastifyReply) => {
+    const query = request.query as ApplicationFilters;
+    const result = await this.applicationService.findAll(query);
     return reply.send(ApiResponse.paginated(result));
   };
 
-  getById = async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
-    const application = await this.applicationService.findById(request.params.id);
+  getById = async (request: FastifyRequest, reply: FastifyReply) => {
+    const params = request.params as { id: string };
+    const application = await this.applicationService.findById(params.id);
     return reply.send(ApiResponse.success(application));
   };
 
-  submit = async (request: FastifyRequest<{ Body: SubmitApplicationDto }>, reply: FastifyReply) => {
-    const application = await this.applicationService.submit(request.body);
+  submit = async (request: FastifyRequest, reply: FastifyReply) => {
+    const body = request.body as SubmitApplicationDto;
+    const application = await this.applicationService.submit(body);
     return reply.status(201).send(ApiResponse.created(application));
   };
 
   updateStatus = async (
-    request: FastifyRequest<{ Params: { id: string }; Body: UpdateApplicationStatusDto }>,
+    request: FastifyRequest,
     reply: FastifyReply,
   ) => {
-    const updated = await this.applicationService.updateStatus(request.params.id, request.body);
+    const params = request.params as { id: string };
+    const body = request.body as UpdateApplicationStatusDto;
+    const updated = await this.applicationService.updateStatus(params.id, body);
     return reply.send(ApiResponse.success(updated));
   };
 }

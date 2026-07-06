@@ -1,5 +1,5 @@
 import type { PrismaClient, Prisma } from '@prisma/client';
-import type { PrismaTransaction } from '../types/index.js';
+import { toPrismaDelegateClient, type PrismaTransaction } from '../types/index.js';
 import type { CreateSessionDto, UpdateSessionDto, SessionFilters } from '../schemas/session.schema.js';
 import { toPrismaSkipTake, buildPaginatedResult } from '../utils/pagination.js';
 import type { PaginatedResult } from '../types/index.js';
@@ -112,7 +112,8 @@ export class SessionRepository {
   }
 
   async create(data: CreateSessionDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).session.create({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.session.create({
       data: {
         courseId: data.courseId,
         trainerId: data.trainerId ?? null,
@@ -127,7 +128,8 @@ export class SessionRepository {
   }
 
   async update(id: string, data: UpdateSessionDto, tx?: PrismaTransaction) {
-    return (tx ?? this.prisma).session.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.session.update({
       where: { id },
       data: {
         ...(data.trainerId !== undefined && { trainerId: data.trainerId }),
@@ -142,14 +144,16 @@ export class SessionRepository {
   }
 
   async softDelete(id: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).session.update({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.session.update({
       where: { id },
       data: { deletedAt: new Date() },
     });
   }
 
   async softDeleteByCourseId(courseId: string, tx?: PrismaTransaction): Promise<void> {
-    await (tx ?? this.prisma).session.updateMany({
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    await client.session.updateMany({
       where: { courseId, deletedAt: null },
       data: { deletedAt: new Date() },
     });

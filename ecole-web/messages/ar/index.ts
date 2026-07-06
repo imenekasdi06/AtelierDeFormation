@@ -6,6 +6,7 @@ import trainers from './trainers.json';
 import applications from './applications.json';
 import contact from './contact.json';
 import admin from './admin.json';
+import auth from './auth.json';
 import validation from './validation.json';
 import footer from './footer.json';
 
@@ -18,6 +19,7 @@ export default {
   applications,
   contact,
   admin,
+  auth,
   validation,
   footer,
 };
