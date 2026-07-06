@@ -12,6 +12,8 @@ import { swaggerPlugin } from './plugins/swagger.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
 import { zodTypeProviderPlugin } from './plugins/zod-type-provider.plugin.js';
 import { registerErrorHandler } from './plugins/error-handler.plugin.js';
+import { multipartPlugin } from './plugins/multipart.plugin.js';
+import { staticPlugin } from './plugins/static.plugin.js';
 
 // ─── Routes ──────────────────────────────────────────────────
 import { authRoutes } from './routes/auth.routes.js';
@@ -42,8 +44,8 @@ export async function buildApp() {
         name: 'École API',
         version: '1.0.0',
         description: 'Educational Management Platform API',
-        documentation: `${env.API_BASE_URL}/documentation`,
-        baseUrl: `${env.API_BASE_URL}/api/v1`,
+        documentation: `${env.API_URL}/documentation`,
+        baseUrl: `${env.API_URL}/api/v1`,
       },
     });
   });
@@ -74,6 +76,8 @@ export async function buildApp() {
   // ── 2. Core plugins ─────────────────────────────────────────
   await fastify.register(zodTypeProviderPlugin);
   await fastify.register(prismaPlugin);
+  await fastify.register(multipartPlugin);
+  await fastify.register(staticPlugin);
 
   // ── 3. Security plugins ──────────────────────────────────────
   await fastify.register(corsPlugin);

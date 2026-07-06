@@ -37,6 +37,23 @@ export class AuthRepository {
     });
   }
 
+  async createUser(
+    data: { email: string; firstName: string; lastName: string; passwordHash: string; role: 'ADMIN' | 'TRAINER' },
+    tx?: PrismaTransaction,
+  ) {
+    const client = toPrismaDelegateClient(tx ?? this.prisma);
+    return client.user.create({
+      data: {
+        email: data.email.toLowerCase(),
+        firstName: data.firstName,
+        lastName: data.lastName,
+        passwordHash: data.passwordHash,
+        role: data.role,
+      },
+      select: { id: true, email: true },
+    });
+  }
+
   async createRefreshToken(
     data: { token: string; userId: string; expiresAt: Date },
     tx?: PrismaTransaction,

@@ -7,6 +7,7 @@ import { authApi } from './api/auth-api';
 import { categoriesApi } from './api/categories-api';
 import { coursesApi } from './api/courses-api';
 import { sessionsApi } from './api/sessions-api';
+import { groupsApi } from './api/groups-api';
 import { trainersApi } from './api/trainers-api';
 import { applicationsApi } from './api/applications-api';
 import { contactApi } from './api/contact-api';
@@ -42,6 +43,7 @@ export const store = configureStore({
     [categoriesApi.reducerPath]: categoriesApi.reducer,
     [coursesApi.reducerPath]: coursesApi.reducer,
     [sessionsApi.reducerPath]: sessionsApi.reducer,
+    [groupsApi.reducerPath]: groupsApi.reducer,
     [trainersApi.reducerPath]: trainersApi.reducer,
     [applicationsApi.reducerPath]: applicationsApi.reducer,
     [contactApi.reducerPath]: contactApi.reducer,
@@ -52,6 +54,7 @@ export const store = configureStore({
       categoriesApi.middleware,
       coursesApi.middleware,
       sessionsApi.middleware,
+      groupsApi.middleware,
       trainersApi.middleware,
       applicationsApi.middleware,
       contactApi.middleware,

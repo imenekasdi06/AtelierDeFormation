@@ -6,6 +6,7 @@
     "closeSidebar": "Fermer la barre latérale",
     "dashboard": "Tableau de bord",
     "courses": "Formations",
+    "categories": "Catégories",
     "sessions": "Sessions",
     "groups": "Groupes",
     "trainers": "Formateurs",
@@ -43,9 +44,41 @@
     "title": "Formations",
     "subtitle": "Gérez le catalogue de formations",
     "create": "Nouvelle formation",
+    "editTitle": "Modifier la formation",
+    "formSubtitle": "Renseignez les informations générales et les traductions de la formation.",
+    "created": "Formation créée.",
+    "updated": "Formation mise à jour.",
     "search": {
       "placeholder": "Rechercher…",
       "ariaLabel": "Rechercher des formations"
+    },
+    "levels": {
+      "BEGINNER": "Débutant",
+      "INTERMEDIATE": "Intermédiaire",
+      "ADVANCED": "Avancé"
+    },
+    "form": {
+      "generalSection": "Informations générales",
+      "translationsSection": "Traductions",
+      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
+      "slug": "Slug",
+      "durationHours": "Durée (heures)",
+      "category": "Catégorie",
+      "categoryPlaceholder": "Sélectionnez une catégorie",
+      "noCategory": "Aucune catégorie",
+      "level": "Niveau",
+      "levelPlaceholder": "Sélectionnez un niveau",
+      "noLevel": "Non spécifié",
+      "isPublished": "Publiée",
+      "fields": {
+        "title": "Titre",
+        "description": "Description",
+        "objectives": "Objectifs",
+        "prerequisites": "Prérequis"
+      },
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
     },
     "columns": {
       "title": "Titre",
@@ -109,5 +142,183 @@
       "description": "Les candidatures apparaîtront ici."
     },
     "error": "Impossible de charger les candidatures."
+  },
+  "groups": {
+    "title": "Groupes",
+    "subtitle": "Gérez les groupes d'étudiants par session",
+    "create": "Nouveau groupe",
+    "createDescription": "Créez un groupe rattaché à une session existante.",
+    "created": "Groupe créé.",
+    "deleted": "Groupe supprimé.",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce groupe ? Cette action est irréversible.",
+    "enrolled": "Candidat inscrit avec succès.",
+    "tableAriaLabel": "Tableau des groupes",
+    "columns": {
+      "name": "Groupe",
+      "course": "Formation",
+      "session": "Session",
+      "capacity": "Effectif",
+      "actions": "Actions"
+    },
+    "actions": {
+      "enroll": "Inscrire un candidat",
+      "delete": "Supprimer"
+    },
+    "form": {
+      "session": "Session",
+      "sessionPlaceholder": "Sélectionnez une session",
+      "name": "Nom du groupe",
+      "capacity": "Capacité",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "enrollTitle": "Inscrire dans « {name} »",
+    "enrollDescription": "Seules les candidatures acceptées et non encore inscrites sont proposées.",
+    "noEligible": {
+      "title": "Aucune candidature éligible",
+      "description": "Aucune candidature acceptée en attente d'inscription pour cette formation."
+    },
+    "empty": {
+      "title": "Aucun groupe",
+      "description": "Créez votre premier groupe pour commencer."
+    },
+    "error": "Impossible de charger les groupes."
+  },
+  "categories": {
+    "title": "Catégories",
+    "subtitle": "Organisez les formations par catégorie",
+    "create": "Nouvelle catégorie",
+    "edit": "Modifier la catégorie",
+    "createDescription": "Une catégorie doit avoir un nom dans chacune des 4 langues.",
+    "created": "Catégorie créée.",
+    "updated": "Catégorie mise à jour.",
+    "deleted": "Catégorie supprimée.",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette catégorie ? Cette action est irréversible.",
+    "search": { "placeholder": "Rechercher…" },
+    "tableAriaLabel": "Tableau des catégories",
+    "columns": {
+      "name": "Nom",
+      "slug": "Slug",
+      "courses": "Formations",
+      "actions": "Actions"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "form": {
+      "slug": "Slug",
+      "sortOrder": "Ordre d'affichage",
+      "translations": "Traductions",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "empty": {
+      "title": "Aucune catégorie",
+      "description": "Créez votre première catégorie pour commencer."
+    },
+    "error": "Impossible de charger les catégories."
+  },
+  "sessions": {
+    "title": "Sessions",
+    "subtitle": "Planifiez les sessions des formations",
+    "create": "Nouvelle session",
+    "edit": "Modifier la session",
+    "createDescription": "Une session appartient à une formation et peut avoir un formateur assigné.",
+    "created": "Session créée.",
+    "updated": "Session mise à jour.",
+    "deleted": "Session supprimée.",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette session ? Cette action est irréversible.",
+    "noTrainer": "Aucun formateur",
+    "tableAriaLabel": "Tableau des sessions",
+    "columns": {
+      "course": "Formation",
+      "trainer": "Formateur",
+      "startDate": "Début",
+      "capacity": "Capacité",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "published": "Publiée",
+      "draft": "Brouillon"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "form": {
+      "course": "Formation",
+      "coursePlaceholder": "Sélectionnez une formation",
+      "trainer": "Formateur",
+      "trainerPlaceholder": "Sélectionnez un formateur",
+      "noTrainer": "Aucun formateur",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "capacity": "Capacité",
+      "location": "Lieu",
+      "isPublished": "Publiée",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "empty": {
+      "title": "Aucune session",
+      "description": "Créez votre première session pour commencer."
+    },
+    "error": "Impossible de charger les sessions."
+  },
+  "trainers": {
+    "title": "Formateurs",
+    "create": "Nouveau formateur",
+    "editTitle": "Modifier le formateur",
+    "formSubtitle": "Renseignez les informations du compte et les traductions du profil.",
+    "created": "Formateur créé.",
+    "updated": "Formateur mis à jour.",
+    "deleted": "Formateur supprimé.",
+    "deleteConfirm": "Confirmer la suppression du formateur ?",
+    "status": {
+      "published": "Publié",
+      "draft": "Brouillon"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "photo": {
+      "upload": "Changer la photo",
+      "hint": "JPEG, PNG ou WebP, 2 Mo maximum.",
+      "uploaded": "Photo mise à jour.",
+      "invalidType": "Seuls les formats JPEG, PNG et WebP sont autorisés.",
+      "tooLarge": "Le fichier dépasse la limite de 2 Mo."
+    },
+    "form": {
+      "accountSection": "Compte du formateur",
+      "accountHint": "Ces informations créent le compte de connexion du formateur et ne peuvent plus être modifiées après création.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "password": "Mot de passe",
+      "passwordHint": "Au moins 8 caractères, avec une majuscule et un chiffre.",
+      "profileSection": "Profil",
+      "isPublished": "Publié sur le site public",
+      "translationsSection": "Traductions",
+      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
+      "fields": {
+        "displayName": "Nom affiché",
+        "title": "Titre / spécialité",
+        "bio": "Biographie"
+      },
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "empty": {
+      "title": "Aucun formateur",
+      "description": "Créez votre premier formateur pour commencer."
+    },
+    "error": "Impossible de charger les formateurs."
   }
 }

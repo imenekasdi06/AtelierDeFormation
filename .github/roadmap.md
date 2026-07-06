@@ -10,9 +10,11 @@
 | 💡 | Under Consideration |
 | ❌ | Cancelled / Deferred |
 
+> Last verified against actual code state (not just intent) on 2026-07-06.
+
 ---
 
-## Phase 0 — Foundation (Current)
+## Phase 0 — Foundation
 
 > Establish governance, architecture, and project scaffolding.
 
@@ -20,12 +22,12 @@
 |---|---|---|
 | Engineering governance system | ✅ | `.github/` docs complete |
 | Project documentation | ✅ | `docs/` structure complete |
-| Monorepo setup (Turborepo) | 📋 | |
-| Shared packages structure | 📋 | `packages/shared/` |
-| TypeScript strict config | 📋 | Both apps |
-| ESLint + Prettier config | 📋 | Shared config |
+| Monorepo setup (Turborepo) | ❌ | Superseded by decision in `project-context.md`: two independent repos, no shared packages |
+| Shared packages structure | ❌ | Same as above — intentionally not shared; HTTP contract is the only coupling point |
+| TypeScript strict config | ✅ | `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride` on in both apps; `tsc --noEmit` passes clean in both |
+| ESLint + Prettier config | 📋 | No `eslint`/`prettier` devDependency installed in either app yet; `lint` scripts reference tooling that isn't there |
 | Git hooks (husky + lint-staged) | 📋 | |
-| CI/CD pipeline (GitHub Actions) | 📋 | Lint, typecheck, test |
+| CI/CD pipeline (GitHub Actions) | 📋 | No `.github/workflows/` yet |
 
 ---
 
@@ -35,16 +37,16 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| Fastify app setup | 📋 | Plugins, error handler |
-| Prisma schema (v1) | 📋 | Core entities |
-| Database migrations | 📋 | |
-| JWT authentication | 📋 | Login, refresh, logout |
-| Role-based authorization | 📋 | ADMIN, TRAINER |
-| Request logging (Winston) | 📋 | |
-| Swagger documentation | 📋 | Dev environment |
-| Rate limiting | 📋 | Per-route |
-| CORS + Helmet | 📋 | |
-| Health check endpoint | 📋 | `GET /health` |
+| Fastify app setup | ✅ | Plugins, error handler, 404 handler wired in `app.ts` |
+| Prisma schema (v1) | ✅ | All core entities modeled; note: no `prisma/migrations/` — schema is applied via `db push`, not tracked migrations |
+| Database migrations | 📋 | Schema exists but isn't migration-tracked; needed before first real deploy |
+| JWT authentication | ✅ | Login, refresh (rotation), logout, `/me` |
+| Role-based authorization | ✅ | `requireRole` preHandler, ADMIN/TRAINER |
+| Request logging | ✅ | Fastify's built-in Pino logger (not Winston as originally planned), rotating file stream in production |
+| Swagger documentation | ✅ | `@fastify/swagger` + UI |
+| Rate limiting | ✅ | Global + stricter per-route limits (auth, applications, contact) |
+| CORS + Helmet | ✅ | |
+| Health check endpoint | ✅ | `GET /health` |
 
 ---
 
@@ -54,13 +56,13 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| **Courses API** | 📋 | CRUD + multilingual |
-| Category management | 📋 | |
-| **Sessions API** | 📋 | Schedule management |
-| **Groups API** | 📋 | Student groups per session |
-| **Trainers API** | 📋 | Profiles + assignment |
-| File upload for trainer photos | 📋 | |
-| Multilingual content (all 4 locales) | 📋 | |
+| **Courses API** | ✅ | CRUD + multilingual, verified end-to-end |
+| Category management | ✅ | Backend + admin UI (list/create/edit/delete, 4-locale translations) |
+| **Sessions API** | ✅ | Backend + admin UI (create/edit dialog, course/trainer pickers) |
+| **Groups API** | ✅ | Backend + admin UI (list/create/delete + enroll-accepted-applicant flow, capacity-checked in a transaction) |
+| **Trainers API** | ✅ | Trainer creation now provisions the backing `User` account (email/password) in the same transaction — previously required a pre-existing `userId` with no way to create one |
+| File upload for trainer photos | ✅ | `@fastify/multipart` + magic-byte MIME sniffing (`file-type`) + dimension check (`image-size`) + UUID filenames, served via `@fastify/static` under `/uploads/` |
+| Multilingual content (all 4 locales) | ✅ | Courses/Categories/Trainers admin forms support fr/ar/kab/en tabs; only French is required, others optional |
 
 ---
 
@@ -70,11 +72,11 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| **Applications API** | 📋 | Submit, review, status change |
-| Application status transitions | 📋 | PENDING → ACCEPTED/REJECTED |
-| Email notifications | 📋 | Nodemailer + templates |
-| **Contact form API** | 📋 | |
-| Anti-spam (rate limit + honeypot) | 📋 | |
+| **Applications API** | ✅ | Submit, review, status change |
+| Application status transitions | ✅ | Strict state machine enforced in service layer (AC-03) |
+| Email notifications | ✅ | Nodemailer, synchronous (per SH-01) |
+| **Contact form API** | ✅ | |
+| Anti-spam (rate limit + honeypot) | ✅ | Rate limit in place; no honeypot field found — minor gap |
 
 ---
 
@@ -84,16 +86,16 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| Next.js App Router setup | 📋 | |
-| next-intl configuration | 📋 | 4 locales, RTL for Arabic |
-| Homepage | 📋 | Hero, courses, stats, CTA |
-| Course catalog | 📋 | Filtering, pagination |
-| Course detail page | 📋 | JSON-LD, Open Graph |
-| Trainer list + profiles | 📋 | |
-| Application form | 📋 | RHF + Zod |
-| Contact page | 📋 | |
-| Sitemap + robots.txt | 📋 | Auto-generated |
-| Core Web Vitals optimization | 📋 | LCP < 2.5s |
+| Next.js App Router setup | ✅ | |
+| next-intl configuration | ✅ | 4 locales; RTL for Arabic |
+| Homepage | ✅ | |
+| Course catalog | ✅ | Filtering, pagination |
+| Course detail page | ✅ | |
+| Trainer list + profiles | ✅ | |
+| Application form | ✅ | RHF + Zod |
+| Contact page | ✅ | |
+| Sitemap + robots.txt | ✅ | |
+| Core Web Vitals optimization | 📋 | Not audited |
 
 ---
 
@@ -103,16 +105,18 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| Admin layout (sidebar, header) | 📋 | |
-| Dashboard with KPIs | 📋 | Recharts |
-| Courses management table | 📋 | TanStack Table |
-| Sessions management | 📋 | |
-| Groups management | 📋 | |
-| Trainers management | 📋 | |
-| Applications review | 📋 | Status workflow |
-| RTK Query integration (all entities) | 📋 | |
-| Dark mode (next-themes) | 📋 | |
-| Responsive admin UI | 📋 | Mobile-friendly |
+| Admin layout (sidebar, header) | ✅ | |
+| Dashboard with KPIs | ✅ | |
+| Courses management table | ✅ | List + create/edit pages (`/admin/courses/new`, `/admin/courses/[id]/edit`) |
+| Categories management | ✅ | |
+| Sessions management | ✅ | |
+| Groups management | ✅ | Including enroll-accepted-applicant flow |
+| Trainers management | ✅ | Including account creation and photo upload |
+| Applications review | ✅ | Status workflow |
+| RTK Query integration (all entities) | ✅ | One API slice per domain, including Groups (added this session) |
+| Dark mode (next-themes) | 📋 | Not found |
+| Responsive admin UI | 🔄 | Works but not explicitly audited across breakpoints |
+| Settings module (platform config, language mgmt) | 📋 | Mentioned in `project-context.md`; no backend or frontend exists yet — needs scoping before building |
 
 ---
 
@@ -122,14 +126,15 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| Unit tests (services) — 80% coverage | 📋 | |
-| Integration tests (all routes) | 📋 | |
-| E2E tests (Playwright) | 📋 | Critical user flows |
-| Accessibility audit (WCAG 2.1 AA) | 📋 | |
-| Security audit (OWASP Top 10) | 📋 | |
+| Unit tests (services) — 80% coverage | 📋 | Far below target: ~5 backend test files for 65+ source files, 2 frontend test files total |
+| Integration tests (all routes) | 📋 | None found |
+| E2E tests (Playwright) | 📋 | Not set up |
+| Accessibility audit (WCAG 2.1 AA) | 📋 | Components use semantic HTML/ARIA by convention but no formal audit done |
+| Security audit (OWASP Top 10) | 📋 | Core mechanisms in place (JWT, argon2, rate limiting, Zod/Joi validation, magic-byte file checks) but no formal audit |
 | Performance audit (Lighthouse) | 📋 | |
 | SEO audit | 📋 | |
 | Load testing | 📋 | |
+| Known bug: `generateUniqueSlug` test | 🔄 | `slug.test.ts` has an off-by-one in its *expected value*, not in the implementation — worth a quick fix |
 
 ---
 
@@ -139,13 +144,13 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| Docker containerization | 📋 | API + Web |
-| Environment configuration | 📋 | Dev/Staging/Prod |
+| Docker containerization | ❌ | Explicitly out of scope — see SH-02 (shared hosting, no Docker) |
+| Environment configuration | ✅ | `.env`, `.env.development`, `.env.example` present |
 | Database backup strategy | 📋 | |
 | CDN for static assets | 📋 | |
-| SSL/TLS | 📋 | |
-| Monitoring & alerting | 📋 | Uptime, error rate |
-| Log aggregation | 📋 | |
+| SSL/TLS | 📋 | Hosting-panel responsibility, not yet documented |
+| Monitoring & alerting | 📋 | |
+| Log aggregation | 📋 | Rotating file logs exist locally; no central aggregation |
 | Production deploy checklist | 📋 | |
 
 ---

@@ -1,44 +1,73 @@
 {
   "courseId": {
-    "required": "Veuillez sélectionner une formation."
+    "required": "Please select a course."
   },
   "firstName": {
-    "min": "Le prénom doit contenir au moins 2 caractères."
+    "min": "The first name must be at least 2 characters."
   },
   "lastName": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "The last name must be at least 2 characters."
   },
   "email": {
-    "invalid": "Veuillez saisir une adresse e-mail valide."
+    "invalid": "Please enter a valid email address."
   },
   "phone": {
-    "min": "Le numéro de téléphone est trop court.",
-    "pattern": "Format de numéro de téléphone invalide."
+    "min": "The phone number is too short.",
+    "pattern": "Invalid phone number format."
   },
   "message": {
-    "min": "Le message doit contenir au moins 10 caractères."
+    "min": "The message must be at least 10 characters."
   },
   "name": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "The name must be at least 2 characters.",
+    "required": "The name is required.",
+    "max": "The name must not exceed 100 characters."
+  },
+  "sessionId": {
+    "required": "Please select a session."
+  },
+  "startDate": {
+    "required": "The start date is required."
+  },
+  "endDate": {
+    "required": "The end date is required.",
+    "afterStart": "The end date must be after the start date."
+  },
+  "location": {
+    "max": "The location is too long."
+  },
+  "capacity": {
+    "min": "Capacity must be at least 1.",
+    "max": "Capacity is too high."
+  },
+  "categoryName": {
+    "min": "The category name must be at least 2 characters.",
+    "max": "The category name is too long."
   },
   "subject": {
-    "min": "Le sujet doit contenir au moins 3 caractères."
+    "min": "The subject must be at least 3 characters."
   },
   "slug": {
-    "min": "Le slug doit contenir au moins 3 caractères.",
-    "max": "Le slug est trop long.",
-    "pattern": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets."
+    "min": "The slug must be at least 3 characters.",
+    "max": "The slug is too long.",
+    "pattern": "The slug can only contain lowercase letters, numbers, and hyphens."
   },
   "title": {
-    "min": "Le titre doit contenir au moins 2 caractères."
+    "min": "The title must be at least 2 characters.",
+    "max": "The title is too long."
   },
   "description": {
-    "min": "La description doit contenir au moins 10 caractères."
+    "min": "The description must be at least 10 characters.",
+    "max": "The description is too long."
   },
   "translations": {
-    "required": "Au moins une traduction est requise."
+    "required": "At least one translation is required."
   },
   "password": {
-    "required": "Le mot de passe est requis."
+    "required": "Password is required.",
+    "strength": "The password must be at least 8 characters, with one uppercase letter and one digit."
+  },
+  "bio": {
+    "max": "The biography is too long."
   }
 }

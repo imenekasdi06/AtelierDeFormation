@@ -98,11 +98,11 @@ export class TrainerRepository {
     });
   }
 
-  async create(data: CreateTrainerDto, tx?: PrismaTransaction) {
+  async create(userId: string, data: CreateTrainerDto, tx?: PrismaTransaction) {
     const client = toPrismaDelegateClient(tx ?? this.prisma);
     return client.trainer.create({
       data: {
-        userId: data.userId,
+        userId,
         photoUrl: data.photoUrl ?? null,
         isPublished: data.isPublished,
         translations: {

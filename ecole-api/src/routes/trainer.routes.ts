@@ -10,7 +10,7 @@ import * as z from 'zod';
 export async function trainerRoutes(fastify: FastifyInstance): Promise<void> {
   const trainerRepo = new TrainerRepository(fastify.prisma);
   const authRepo = new AuthRepository(fastify.prisma);
-  const service = new TrainerService(trainerRepo, authRepo);
+  const service = new TrainerService(trainerRepo, authRepo, fastify.prisma);
   const controller = new TrainerController(service);
 
   const f = fastify.withTypeProvider<ZodTypeProvider>();
@@ -32,4 +32,16 @@ export async function trainerRoutes(fastify: FastifyInstance): Promise<void> {
     preHandler: [fastify.authenticate, fastify.requireRole('ADMIN')],
     schema: { tags: ['Trainers'], summary: 'Delete a trainer profile', security: [{ BearerAuth: [] }], params: z.object({ id: z.string().cuid() }) },
   }, controller.delete);
+
+  // POST /:id/photo — upload trainer profile photo (admin only, multipart/form-data)
+  f.post('/:id/photo', {
+    preHandler: [fastify.authenticate, fastify.requireRole('ADMIN')],
+    schema: {
+      tags: ['Trainers'],
+      summary: 'Upload a trainer profile photo',
+      security: [{ BearerAuth: [] }],
+      params: z.object({ id: z.string().cuid() }),
+      consumes: ['multipart/form-data'],
+    },
+  }, controller.uploadPhoto);
 }

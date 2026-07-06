@@ -3,7 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStream } from 'rotating-file-stream';
 import { env } from './env.js';
-import type { FastifyLoggerInstance } from 'fastify';
 
 const currentFile = fileURLToPath(import.meta.url);
 const currentDir = path.dirname(currentFile);
@@ -34,7 +33,7 @@ export function createLoggerConfig() {
         maxFiles: 30,
         compress: 'gzip',
       }),
-    } as FastifyLoggerInstance;
+    };
   }
 
   return {

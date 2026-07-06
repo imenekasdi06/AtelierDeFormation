@@ -10,13 +10,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/common/empty-state';
 import { ErrorState } from '@/components/common/error-state';
 import { Pagination } from '@/components/common/pagination';
-import { Trash2, User } from 'lucide-react';
+import { Trash2, Pencil, User, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { extractApiError } from '@/lib/api-error';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 
 export function AdminTrainersFeature() {
-  const t = useTranslations('admin');
+  const t = useTranslations('admin.trainers');
   const locale = useLocale();
   const [page, setPage] = useState(1);
 
@@ -27,10 +28,10 @@ export function AdminTrainersFeature() {
   const totalPages = data?.data.totalPages ?? 0;
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Confirmer la suppression du formateur ?')) return;
+    if (!window.confirm(t('deleteConfirm'))) return;
     try {
       await deleteTrainer(id).unwrap();
-      toast.success('Formateur supprimé.');
+      toast.success(t('deleted'));
     } catch (err) {
       toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
     }
@@ -38,14 +39,32 @@ export function AdminTrainersFeature() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('nav.trainers')}</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <Button asChild>
+          <Link href="/admin/trainers/new">
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t('create')}
+          </Link>
+        </Button>
+      </div>
 
       {isLoading ? (
         <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-16 w-full" />)}</div>
       ) : isError ? (
         <ErrorState />
       ) : trainers.length === 0 ? (
-        <EmptyState title="Aucun formateur" description="Les formateurs apparaîtront ici." />
+        <EmptyState
+          title={t('empty.title')}
+          description={t('empty.description')}
+          action={
+            <Button asChild variant="outline">
+              <Link href="/admin/trainers/new">
+                <Plus className="h-4 w-4" /> {t('create')}
+              </Link>
+            </Button>
+          }
+        />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {trainers.map((trainer) => {
@@ -68,13 +87,19 @@ export function AdminTrainersFeature() {
                   </div>
                   <div className="flex items-center gap-1">
                     <Badge variant={trainer.isPublished ? 'success' : 'secondary'} className="text-xs">
-                      {trainer.isPublished ? 'Publié' : 'Brouillon'}
+                      {trainer.isPublished ? t('status.published') : t('status.draft')}
                     </Badge>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+                      <Link href={`/admin/trainers/${trainer.id}/edit`} aria-label={t('actions.edit')}>
+                        <Pencil className="h-4 w-4" />
+                      </Link>
+                    </Button>
                     <Button
                       variant="ghost"
                       size="icon"
                       onClick={() => handleDelete(trainer.id)}
                       className="text-destructive hover:text-destructive h-8 w-8"
+                      aria-label={t('actions.delete')}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

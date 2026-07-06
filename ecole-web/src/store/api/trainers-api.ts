@@ -18,7 +18,10 @@ interface TrainerTranslationInput {
 }
 
 interface CreateTrainerInput {
-  userId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  password: string;
   photoUrl?: string | null;
   isPublished?: boolean;
   translations: TrainerTranslationInput[];
@@ -62,13 +65,24 @@ export const trainersApi = createApi({
       query: (id) => ({ url: `/trainers/${id}`, method: 'DELETE' }),
       invalidatesTags: ['Trainer'],
     }),
+
+    uploadTrainerPhoto: builder.mutation<ApiSuccessResponse<{ id: string }>, { id: string; file: File }>({
+      query: ({ id, file }) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return { url: `/trainers/${id}/photo`, method: 'POST', body: formData };
+      },
+      invalidatesTags: (_, __, { id }) => [{ type: 'Trainer', id }, 'Trainer'],
+    }),
   }),
 });
 
 export const {
   useGetTrainersQuery,
   useGetTrainerByIdQuery,
+  useLazyGetTrainerByIdQuery,
   useCreateTrainerMutation,
   useUpdateTrainerMutation,
   useDeleteTrainerMutation,
+  useUploadTrainerPhotoMutation,
 } = trainersApi;

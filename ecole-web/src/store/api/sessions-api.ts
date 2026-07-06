@@ -62,6 +62,7 @@ export const sessionsApi = createApi({
 export const {
   useGetSessionsQuery,
   useGetSessionByIdQuery,
+  useLazyGetSessionByIdQuery,
   useCreateSessionMutation,
   useUpdateSessionMutation,
   useDeleteSessionMutation,

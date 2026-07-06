@@ -60,6 +60,12 @@ export const ERROR_CODES = {
 
   // ─── Contact ─────────────────────────────────────────────────────────────
   CONTACT_NOT_FOUND: { code: 'CONTACT_NOT_FOUND', status: 404 },
+
+  // ─── File Uploads ────────────────────────────────────────────────────────
+  NO_FILE_UPLOADED: { code: 'NO_FILE_UPLOADED', status: 400 },
+  INVALID_FILE_TYPE: { code: 'INVALID_FILE_TYPE', status: 422 },
+  FILE_TOO_LARGE: { code: 'FILE_TOO_LARGE', status: 422 },
+  IMAGE_DIMENSIONS_TOO_LARGE: { code: 'IMAGE_DIMENSIONS_TOO_LARGE', status: 422 },
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_CODES;

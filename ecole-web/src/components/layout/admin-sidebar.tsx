@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import {
   LayoutDashboard,
   BookOpen,
+  Tags,
   Calendar,
   Users,
   GraduationCap,
@@ -26,6 +27,7 @@ import { useAuthStore } from '@/store/slices/auth-store';
 const NAV_ITEMS = [
   { href: '/admin/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
   { href: '/admin/courses', icon: BookOpen, labelKey: 'courses' },
+  { href: '/admin/categories', icon: Tags, labelKey: 'categories' },
   { href: '/admin/sessions', icon: Calendar, labelKey: 'sessions' },
   { href: '/admin/groups', icon: Users, labelKey: 'groups' },
   { href: '/admin/trainers', icon: GraduationCap, labelKey: 'trainers' },

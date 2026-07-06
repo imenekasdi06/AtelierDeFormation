@@ -28,6 +28,15 @@ export const VALIDATION = {
   SORT_ORDER: { MIN: 0, MAX: 9999 },
 } as const;
 
+/** File upload constraints for trainer photos — see .github/constraints.md */
+export const UPLOAD = {
+  TRAINER_PHOTO: {
+    ALLOWED_MIME_TYPES: ['image/jpeg', 'image/png', 'image/webp'] as const,
+    MAX_SIZE_BYTES: 2 * 1024 * 1024,
+    MAX_DIMENSION_PX: 2000,
+  },
+} as const;
+
 export const SUPPORTED_LOCALES = ['fr', 'ar', 'kab', 'en'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 

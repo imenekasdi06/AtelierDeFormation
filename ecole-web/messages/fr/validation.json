@@ -19,7 +19,30 @@
     "min": "Le message doit contenir au moins 10 caractères."
   },
   "name": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "Le nom doit contenir au moins 2 caractères.",
+    "required": "Le nom est requis.",
+    "max": "Le nom ne doit pas dépasser 100 caractères."
+  },
+  "sessionId": {
+    "required": "Veuillez sélectionner une session."
+  },
+  "startDate": {
+    "required": "La date de début est requise."
+  },
+  "endDate": {
+    "required": "La date de fin est requise.",
+    "afterStart": "La date de fin doit être postérieure à la date de début."
+  },
+  "location": {
+    "max": "Le lieu est trop long."
+  },
+  "capacity": {
+    "min": "La capacité doit être d'au moins 1.",
+    "max": "La capacité est trop élevée."
+  },
+  "categoryName": {
+    "min": "Le nom de la catégorie doit contenir au moins 2 caractères.",
+    "max": "Le nom de la catégorie est trop long."
   },
   "subject": {
     "min": "Le sujet doit contenir au moins 3 caractères."
@@ -30,15 +53,21 @@
     "pattern": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets."
   },
   "title": {
-    "min": "Le titre doit contenir au moins 2 caractères."
+    "min": "Le titre doit contenir au moins 2 caractères.",
+    "max": "Le titre est trop long."
   },
   "description": {
-    "min": "La description doit contenir au moins 10 caractères."
+    "min": "La description doit contenir au moins 10 caractères.",
+    "max": "La description est trop longue."
   },
   "translations": {
     "required": "Au moins une traduction est requise."
   },
   "password": {
-    "required": "Le mot de passe est requis."
+    "required": "Le mot de passe est requis.",
+    "strength": "Le mot de passe doit contenir au moins 8 caractères, une majuscule et un chiffre."
+  },
+  "bio": {
+    "max": "La biographie est trop longue."
   }
 }

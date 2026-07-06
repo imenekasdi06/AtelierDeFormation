@@ -36,21 +36,46 @@ export const submitApplicationSchema = z.object({
 
 export type SubmitApplicationFormValues = z.infer<typeof submitApplicationSchema>;
 
+// ─── Category create/update (admin) ────────────────────────────
+
+const categoryTranslationSchema = z.object({
+  locale: z.enum(SUPPORTED_LOCALES),
+  name: z
+    .string()
+    .min(VALIDATION.NAME.MIN, { message: 'validation.categoryName.min' })
+    .max(VALIDATION.NAME.MAX, { message: 'validation.categoryName.max' }),
+});
+
+export const categoryFormSchema = z.object({
+  slug: z
+    .string()
+    .min(VALIDATION.SLUG.MIN, { message: 'validation.slug.min' })
+    .max(VALIDATION.SLUG.MAX, { message: 'validation.slug.max' })
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'validation.slug.pattern' }),
+  sortOrder: z.coerce.number().int().min(VALIDATION.SORT_ORDER.MIN).max(VALIDATION.SORT_ORDER.MAX).default(0),
+  translations: z.array(categoryTranslationSchema).length(SUPPORTED_LOCALES.length, {
+    message: 'validation.translations.required',
+  }),
+});
+
+export type CategoryFormValues = z.input<typeof categoryFormSchema>;
+export type CategoryFormOutput = z.output<typeof categoryFormSchema>;
+
 // ─── Course create/update (admin) ─────────────────────────────
 
-const courseTranslationSchema = z.object({
+// Every locale tab is always present in the form (so the UI can show fixed fr/ar/kab/en tabs),
+// but only tabs the admin actually fills in (non-empty title) are required to be well-formed
+// and sent to the API — matching the backend's "at least one translation" contract instead of
+// forcing all 4 locales to be filled before a course can be saved.
+const courseTranslationFormSchema = z.object({
   locale: z.enum(SUPPORTED_LOCALES),
-  title: z
-    .string()
-    .min(VALIDATION.TITLE.MIN, { message: 'validation.title.min' })
-    .max(VALIDATION.TITLE.MAX),
-  description: z
-    .string()
-    .min(VALIDATION.DESCRIPTION.MIN, { message: 'validation.description.min' })
-    .max(VALIDATION.DESCRIPTION.MAX),
+  title: z.string().max(VALIDATION.TITLE.MAX, { message: 'validation.title.max' }),
+  description: z.string().max(VALIDATION.DESCRIPTION.MAX, { message: 'validation.description.max' }),
   objectives: z.string().max(3000).optional(),
   prerequisites: z.string().max(3000).optional(),
 });
+
+const emptyToUndefined = (v: unknown) => (v === '' || v === null ? undefined : v);
 
 export const courseFormSchema = z.object({
   slug: z
@@ -59,15 +84,137 @@ export const courseFormSchema = z.object({
     .max(VALIDATION.SLUG.MAX)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'validation.slug.pattern' }),
   categoryId: z.string().optional(),
-  durationHours: z.coerce.number().int().min(1).max(10000).optional(),
-  level: z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']).optional(),
+  durationHours: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().min(VALIDATION.DURATION_HOURS.MIN).max(VALIDATION.DURATION_HOURS.MAX).optional(),
+  ),
+  level: z.preprocess(
+    emptyToUndefined,
+    z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']).optional(),
+  ),
   isPublished: z.boolean().default(false),
   translations: z
-    .array(courseTranslationSchema)
-    .min(1, { message: 'validation.translations.required' }),
+    .array(courseTranslationFormSchema)
+    .superRefine((translations, ctx) => {
+      translations.forEach((tr, index) => {
+        if (tr.title.trim().length === 0) return;
+        if (tr.title.trim().length < VALIDATION.TITLE.MIN) {
+          ctx.addIssue({ code: 'custom', message: 'validation.title.min', path: [index, 'title'] });
+        }
+        if (tr.description.trim().length < VALIDATION.DESCRIPTION.MIN) {
+          ctx.addIssue({ code: 'custom', message: 'validation.description.min', path: [index, 'description'] });
+        }
+      });
+      if (!translations.some((tr) => tr.title.trim().length > 0)) {
+        ctx.addIssue({ code: 'custom', message: 'validation.translations.required', path: [] });
+      }
+    })
+    .transform((translations) => translations.filter((tr) => tr.title.trim().length > 0)),
 });
 
-export type CourseFormValues = z.infer<typeof courseFormSchema>;
+export type CourseFormValues = z.input<typeof courseFormSchema>;
+export type CourseFormOutput = z.output<typeof courseFormSchema>;
+
+// ─── Group create (admin) ──────────────────────────────────────
+
+export const groupFormSchema = z.object({
+  sessionId: z.string().min(1, { message: 'validation.sessionId.required' }),
+  name: z
+    .string()
+    .min(1, { message: 'validation.name.required' })
+    .max(100, { message: 'validation.name.max' }),
+  capacity: z.coerce
+    .number()
+    .int()
+    .min(VALIDATION.CAPACITY.MIN, { message: 'validation.capacity.min' })
+    .max(VALIDATION.CAPACITY.MAX, { message: 'validation.capacity.max' }),
+});
+
+export type GroupFormValues = z.input<typeof groupFormSchema>;
+export type GroupFormOutput = z.output<typeof groupFormSchema>;
+
+// ─── Session create/update (admin) ─────────────────────────────
+
+export const sessionFormSchema = z
+  .object({
+    courseId: z.string().min(1, { message: 'validation.courseId.required' }),
+    trainerId: z.string().optional(),
+    startDate: z.string().min(1, { message: 'validation.startDate.required' }),
+    endDate: z.string().min(1, { message: 'validation.endDate.required' }),
+    capacity: z.coerce
+      .number()
+      .int()
+      .min(VALIDATION.CAPACITY.MIN, { message: 'validation.capacity.min' })
+      .max(VALIDATION.CAPACITY.MAX, { message: 'validation.capacity.max' }),
+    location: z.string().max(VALIDATION.LOCATION.MAX, { message: 'validation.location.max' }).optional(),
+    isPublished: z.boolean().default(false),
+  })
+  .refine((data) => new Date(data.endDate) > new Date(data.startDate), {
+    message: 'validation.endDate.afterStart',
+    path: ['endDate'],
+  });
+
+export type SessionFormValues = z.input<typeof sessionFormSchema>;
+export type SessionFormOutput = z.output<typeof sessionFormSchema>;
+
+// ─── Trainer create/update (admin) ─────────────────────────────
+// Trainer creation provisions the backing user account (email/password) in the
+// same request — there is no separate "create user" flow. Account fields are only
+// required in create mode; `buildTrainerFormSchema(isEdit)` toggles that requirement
+// so the same tabbed translations UI can serve both create and edit.
+
+const trainerTranslationFormSchema = z.object({
+  locale: z.enum(SUPPORTED_LOCALES),
+  displayName: z.string().max(VALIDATION.NAME.MAX, { message: 'validation.name.max' }),
+  title: z.string().max(200, { message: 'validation.title.max' }),
+  bio: z.string().max(VALIDATION.BIO.MAX, { message: 'validation.bio.max' }).optional(),
+});
+
+export function buildTrainerFormSchema(isEdit: boolean) {
+  return z
+    .object({
+      email: z.string().optional().or(z.literal('')),
+      firstName: z.string().optional().or(z.literal('')),
+      lastName: z.string().optional().or(z.literal('')),
+      password: z.string().optional().or(z.literal('')),
+      isPublished: z.boolean().default(false),
+      translations: z
+        .array(trainerTranslationFormSchema)
+        .superRefine((translations, ctx) => {
+          translations.forEach((tr, index) => {
+            if (tr.displayName.trim().length === 0) return;
+            if (tr.displayName.trim().length < VALIDATION.NAME.MIN) {
+              ctx.addIssue({ code: 'custom', message: 'validation.name.min', path: [index, 'displayName'] });
+            }
+            if (tr.title.trim().length < 2) {
+              ctx.addIssue({ code: 'custom', message: 'validation.title.min', path: [index, 'title'] });
+            }
+          });
+          if (!translations.some((tr) => tr.displayName.trim().length > 0)) {
+            ctx.addIssue({ code: 'custom', message: 'validation.translations.required', path: [] });
+          }
+        })
+        .transform((translations) => translations.filter((tr) => tr.displayName.trim().length > 0)),
+    })
+    .superRefine((data, ctx) => {
+      if (isEdit) return;
+      if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        ctx.addIssue({ code: 'custom', message: 'validation.email.invalid', path: ['email'] });
+      }
+      if (!data.firstName || data.firstName.trim().length < VALIDATION.NAME.MIN) {
+        ctx.addIssue({ code: 'custom', message: 'validation.firstName.min', path: ['firstName'] });
+      }
+      if (!data.lastName || data.lastName.trim().length < VALIDATION.NAME.MIN) {
+        ctx.addIssue({ code: 'custom', message: 'validation.lastName.min', path: ['lastName'] });
+      }
+      if (!data.password || data.password.length < VALIDATION.PASSWORD.MIN || !/(?=.*[A-Z])(?=.*\d)/.test(data.password)) {
+        ctx.addIssue({ code: 'custom', message: 'validation.password.strength', path: ['password'] });
+      }
+    });
+}
+
+export type TrainerFormValues = z.input<ReturnType<typeof buildTrainerFormSchema>>;
+export type TrainerFormOutput = z.output<ReturnType<typeof buildTrainerFormSchema>>;
 
 // ─── Contact form ─────────────────────────────────────────────
 

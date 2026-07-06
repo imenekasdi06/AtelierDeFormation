@@ -14,6 +14,11 @@ const config: NextConfig = {
         protocol: 'https',
         hostname: '**',
       },
+      // Local API dev server (trainer photo uploads etc.) — production API_URL is https.
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
   },

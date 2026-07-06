@@ -14,8 +14,19 @@ const trainerTranslationSchema = z.object({
   bio: z.string().max(VALIDATION.BIO.MAX).optional().nullable(),
 });
 
+// Trainer creation provisions the backing User account (role TRAINER) in the same
+// transaction — there is no separate "create user" endpoint, so this is the only
+// way to onboard a trainer.
 export const createTrainerSchema = z.object({
-  userId: z.string().cuid('Invalid user ID.'),
+  email: z.string().email('Must be a valid email address.').max(VALIDATION.EMAIL.MAX),
+  firstName: z.string().min(VALIDATION.NAME.MIN).max(VALIDATION.NAME.MAX),
+  lastName: z.string().min(VALIDATION.NAME.MIN).max(VALIDATION.NAME.MAX),
+  // UC-02: at least 8 characters, 1 uppercase, 1 digit
+  password: z
+    .string()
+    .min(VALIDATION.PASSWORD.MIN)
+    .max(VALIDATION.PASSWORD.MAX)
+    .regex(/^(?=.*[A-Z])(?=.*\d).+$/, 'Password must contain at least 1 uppercase letter and 1 digit.'),
   photoUrl: z.string().url().optional().nullable(),
   isPublished: z.boolean().default(false),
   translations: z.array(trainerTranslationSchema).min(1, 'At least one translation is required.'),

@@ -140,6 +140,30 @@ export interface Session {
 
 // ─── Group ────────────────────────────────────────────────────
 
+export interface GroupSessionSummary {
+  id: string;
+  startDate: string;
+  endDate: string;
+  capacity?: number;
+  course?: {
+    id: string;
+    slug: string;
+    translations: { title: string; locale: Locale }[];
+  };
+}
+
+export interface GroupEnrollment {
+  id: string;
+  enrolledAt: string;
+  application: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone?: string | null;
+  };
+}
+
 export interface Group {
   id: string;
   sessionId: string;
@@ -147,6 +171,8 @@ export interface Group {
   capacity: number;
   createdAt: string;
   updatedAt: string;
+  session?: GroupSessionSummary;
+  enrollments?: GroupEnrollment[];
   _count?: { enrollments: number };
 }
 
@@ -163,7 +189,7 @@ export interface TrainerTranslation {
 export interface TrainerSummary {
   id: string;
   photoUrl: string | null;
-  user: { id: string; firstName: string; lastName: string };
+  user: { id: string; firstName: string; lastName: string; email?: string; isActive?: boolean };
   translations: { displayName: string; title: string; locale: Locale }[];
 }
 
