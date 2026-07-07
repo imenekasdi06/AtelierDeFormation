@@ -1,32 +1,64 @@
 {
   "meta": {
-    "title": "École — Plateforme de Formation Professionnelle",
-    "description": "Découvrez nos formations professionnelles et inscrivez-vous en ligne."
+    "title": "École — Formation professionnelle en Algérie",
+    "description": "Des formations professionnelles pratiques, assurées par des praticiens du métier. Acquérez de vraies compétences, obtenez un certificat reconnu et inscrivez-vous en ligne."
   },
   "hero": {
-    "badge": "Formations professionnelles certifiantes",
-    "title": "Investissez dans votre avenir professionnel",
-    "subtitle": "Des formations de qualité dispensées par des experts du secteur. Développez vos compétences et accédez à de nouvelles opportunités.",
-    "cta": {
-      "courses": "Voir les formations",
-      "contact": "Nous contacter"
-    }
+    "badge": "Formation professionnelle certifiée",
+    "title": "Apprenez un métier qui construit une carrière",
+    "subtitle": "École est un institut de formation professionnelle en Algérie. Des formations concrètes, assurées par des gens qui exercent le métier — pas seulement qui l'enseignent.",
+    "cta": { "courses": "Voir les formations", "contact": "Parlez-nous" },
+    "trust": "La confiance de plus de 2 000 apprenants à travers l'Algérie"
   },
   "stats": {
-    "ariaLabel": "Statistiques de la plateforme",
-    "courses": { "value": "50+", "label": "Formations disponibles" },
-    "students": { "value": "2000+", "label": "Étudiants formés" },
-    "trainers": { "value": "15+", "label": "Formateurs experts" },
-    "satisfaction": { "value": "97%", "label": "Taux de satisfaction" }
+    "ariaLabel": "L'institut en un coup d'œil",
+    "courses": { "value": "50+", "label": "Formations, métiers & tech" },
+    "students": { "value": "2 000+", "label": "Apprenants formés" },
+    "trainers": { "value": "15+", "label": "Praticiens en activité" },
+    "satisfaction": { "value": "97%", "label": "Nous recommandent" }
+  },
+  "why": {
+    "title": "Pourquoi se former à École",
+    "subtitle": "On reste pratiques, ancrés localement et honnêtes sur les résultats.",
+    "items": {
+      "practitioners": { "title": "Enseigné par des praticiens", "description": "Chaque formateur exerce le métier qu'il enseigne. Vous apprenez comment le travail se fait vraiment, par celui qui le fait." },
+      "handsOn": { "title": "Du concret dès le premier jour", "description": "Des projets et de vrais outils plutôt que des diapositives. Vous repartez avec des réalisations à montrer." },
+      "recognized": { "title": "Un certificat qui compte", "description": "À la fin, obtenez un certificat reconnu, compris et apprécié des employeurs en Algérie." },
+      "multilingual": { "title": "Dans votre langue", "description": "Apprenez et soyez accompagné en arabe, français, kabyle ou anglais — comme vous êtes le plus à l'aise." }
+    }
+  },
+  "how": {
+    "title": "De curieux à inscrit en trois étapes",
+    "subtitle": "Pas de files d'attente ni de paperasse. Inscrivez-vous en ligne, on s'occupe du reste.",
+    "steps": {
+      "browse": { "title": "Trouvez votre formation", "description": "Filtrez le catalogue par domaine et niveau jusqu'à trouver ce qui vous convient." },
+      "apply": { "title": "Inscrivez-vous en ligne", "description": "Un court formulaire en quelques minutes. Sans compte ni frais pour commencer." },
+      "start": { "title": "Obtenez votre place et commencez", "description": "Notre équipe examine votre demande, confirme votre place et vous accueille." }
+    }
   },
   "featured": {
-    "title": "Formations à la une",
-    "subtitle": "Découvrez nos formations les plus populaires",
+    "title": "Formations en vedette",
+    "subtitle": "Quelques programmes que nos apprenants choisissent en ce moment.",
     "viewAll": "Voir toutes les formations"
   },
+  "trainers": {
+    "title": "Celles et ceux qui vont vous former",
+    "subtitle": "Praticiens d'abord, formateurs ensuite — l'ordre compte.",
+    "cta": "Voir tous les formateurs"
+  },
+  "testimonials": {
+    "title": "Ce que disent nos apprenants",
+    "subtitle": "De vraies personnes, de vrais résultats.",
+    "items": {
+      "one": { "quote": "Je suis arrivée sans rien connaître et repartie avec un portfolio et une offre d'emploi. Les formateurs sont vraiment impliqués.", "name": "Yasmine B.", "role": "Diplômée en développement web" },
+      "two": { "quote": "Tout était pratique. Dès la deuxième semaine, je travaillais sur de vrais équipements.", "name": "Karim A.", "role": "Diplômé en maintenance électrique" },
+      "three": { "quote": "Pouvoir étudier en kabyle a fait une vraie différence pour moi. Je ne me suis jamais senti perdu.", "name": "Lydia M.", "role": "Diplômée en comptabilité" }
+    }
+  },
   "cta": {
-    "title": "Prêt à lancer votre carrière ?",
-    "subtitle": "Rejoignez des milliers d'apprenants qui ont transformé leur avenir avec nos formations.",
-    "button": "Découvrir nos formations"
+    "title": "Votre prochaine compétence commence ici",
+    "subtitle": "Parcourez le catalogue et inscrivez-vous en quelques minutes. Une place est peut-être plus proche que vous ne le pensez.",
+    "button": "Découvrir nos formations",
+    "secondary": "Poser une question"
   }
 }

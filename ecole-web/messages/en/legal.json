@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "termsTitle": "Terms of Service — École",
+    "termsDescription": "The terms governing your use of the École website and enrolment in our courses.",
+    "privacyTitle": "Privacy Policy — École",
+    "privacyDescription": "How École collects, uses, and protects your personal data."
+  },
+  "common": {
+    "updated": "Last updated",
+    "updatedDate": "1 July 2026",
+    "disclaimer": "This is a general template and not legal advice. Have it reviewed by a qualified professional before relying on it."
+  },
+  "terms": {
+    "eyebrow": "Legal",
+    "title": "Terms of Service",
+    "intro": "These terms govern your use of the École website and your enrolment in our courses. By using the site or applying, you agree to them.",
+    "sections": {
+      "acceptance": { "heading": "Acceptance of terms", "body": "By accessing this website or submitting an application, you accept these terms and our Privacy Policy. If you do not agree, please do not use the site." },
+      "eligibility": { "heading": "Eligibility", "body": "You must provide accurate information when applying. Some courses require specific prerequisites, which are stated on the course page." },
+      "enrolment": { "heading": "Applications and enrolment", "body": "Submitting an application does not guarantee a place. We review applications and confirm enrolment separately. Places are subject to availability." },
+      "conduct": { "heading": "Acceptable use", "body": "You agree to use the site lawfully and not to disrupt it, misuse it, or infringe the rights of others or of École." },
+      "content": { "heading": "Intellectual property", "body": "Course materials, text, logos, and designs on this site belong to École or its partners and may not be reused without permission." },
+      "liability": { "heading": "Limitation of liability", "body": "The site and its content are provided as is. To the extent permitted by law, École is not liable for indirect or incidental damages arising from its use." },
+      "changes": { "heading": "Changes to these terms", "body": "We may update these terms from time to time. Continued use of the site after changes means you accept the updated terms." },
+      "contact": { "heading": "Contact", "body": "Questions about these terms? Reach us at contact@ecole.dz." }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "intro": "This policy explains what personal data we collect, why, and what rights you have over it.",
+    "sections": {
+      "collect": { "heading": "What we collect", "body": "When you apply or contact us, we collect the details you provide — such as your name, email, phone number, and any message or application information." },
+      "use": { "heading": "How we use it", "body": "We use your data to process applications, respond to enquiries, manage enrolment, and improve our services. We do not sell your data." },
+      "share": { "heading": "Who we share it with", "body": "We share data only with staff and service providers who help us run the institute, and only as needed. We do not share it for advertising." },
+      "retention": { "heading": "How long we keep it", "body": "We keep your data only as long as needed for the purposes above or as required by law, then delete or anonymise it." },
+      "rights": { "heading": "Your rights", "body": "You may request access to, correction of, or deletion of your personal data. Contact us and we will respond within a reasonable time." },
+      "cookies": { "heading": "Cookies", "body": "We use only the cookies needed to run the site and remember basic preferences such as your language. We do not use them for third-party advertising." },
+      "contact": { "heading": "Contact", "body": "For any privacy request, email contact@ecole.dz." }
+    }
+  }
+}

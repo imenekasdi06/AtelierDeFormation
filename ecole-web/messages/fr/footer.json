@@ -1,16 +1,31 @@
 {
-  "tagline": "Votre partenaire de formation professionnelle.",
+  "tagline": "Un institut de formation professionnelle ancré en Algérie — des compétences concrètes enseignées par des praticiens.",
   "linksLabel": "Liens utiles",
-  "links": {
-    "title": "Navigation",
+  "explore": {
+    "title": "Explorer",
     "courses": "Formations",
     "trainers": "Formateurs",
-    "contact": "Contact"
+    "about": "À propos",
+    "faq": "FAQ"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité"
   },
   "contact": {
-    "title": "Contact",
+    "title": "Nous contacter",
     "address": "Alger, Algérie",
-    "email": "contact@ecole.dz"
+    "email": "contact@ecole.dz",
+    "phone": "+213 21 00 00 00"
   },
-  "rights": "Tous droits réservés."
+  "newsletter": {
+    "title": "Restez informé",
+    "description": "Nouveaux programmes et dates d'inscription, quelques fois par an. Sans spam.",
+    "placeholder": "Votre e-mail",
+    "button": "S'abonner",
+    "success": "Merci — vous êtes inscrit."
+  },
+  "rights": "Tous droits réservés.",
+  "builtIn": "Conçu en Algérie"
 }

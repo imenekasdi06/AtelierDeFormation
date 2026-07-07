@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "termsTitle": "Conditions d'utilisation — École",
+    "termsDescription": "Les conditions régissant votre utilisation du site École et votre inscription à nos formations.",
+    "privacyTitle": "Politique de confidentialité — École",
+    "privacyDescription": "Comment École collecte, utilise et protège vos données personnelles."
+  },
+  "common": {
+    "updated": "Dernière mise à jour",
+    "updatedDate": "1 juillet 2026",
+    "disclaimer": "Ceci est un modèle général et ne constitue pas un conseil juridique. Faites-le vérifier par un professionnel qualifié avant de vous y fier."
+  },
+  "terms": {
+    "eyebrow": "Mentions légales",
+    "title": "Conditions d'utilisation",
+    "intro": "Ces conditions régissent votre utilisation du site École et votre inscription à nos formations. En utilisant le site ou en postulant, vous les acceptez.",
+    "sections": {
+      "acceptance": { "heading": "Acceptation des conditions", "body": "En accédant à ce site ou en soumettant une candidature, vous acceptez ces conditions et notre politique de confidentialité. Si vous n'êtes pas d'accord, n'utilisez pas le site." },
+      "eligibility": { "heading": "Admissibilité", "body": "Vous devez fournir des informations exactes lors de votre candidature. Certaines formations exigent des prérequis, indiqués sur leur page." },
+      "enrolment": { "heading": "Candidatures et inscription", "body": "Soumettre une candidature ne garantit pas une place. Nous examinons les candidatures et confirmons l'inscription séparément. Les places dépendent des disponibilités." },
+      "conduct": { "heading": "Utilisation acceptable", "body": "Vous vous engagez à utiliser le site de manière licite et à ne pas le perturber, en abuser, ni porter atteinte aux droits d'autrui ou d'École." },
+      "content": { "heading": "Propriété intellectuelle", "body": "Les supports de formation, textes, logos et créations de ce site appartiennent à École ou à ses partenaires et ne peuvent être réutilisés sans autorisation." },
+      "liability": { "heading": "Limitation de responsabilité", "body": "Le site et son contenu sont fournis en l'état. Dans les limites permises par la loi, École n'est pas responsable des dommages indirects liés à leur utilisation." },
+      "changes": { "heading": "Modification des conditions", "body": "Nous pouvons mettre à jour ces conditions. Continuer à utiliser le site après une modification vaut acceptation des conditions mises à jour." },
+      "contact": { "heading": "Contact", "body": "Des questions sur ces conditions ? Écrivez-nous à contact@ecole.dz." }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Mentions légales",
+    "title": "Politique de confidentialité",
+    "intro": "Cette politique explique quelles données personnelles nous collectons, pourquoi, et quels droits vous avez sur elles.",
+    "sections": {
+      "collect": { "heading": "Ce que nous collectons", "body": "Lorsque vous postulez ou nous contactez, nous collectons les informations que vous fournissez — nom, e-mail, téléphone, et tout message ou information de candidature." },
+      "use": { "heading": "Comment nous les utilisons", "body": "Nous utilisons vos données pour traiter les candidatures, répondre aux demandes, gérer les inscriptions et améliorer nos services. Nous ne vendons pas vos données." },
+      "share": { "heading": "Avec qui nous les partageons", "body": "Nous ne partageons vos données qu'avec le personnel et les prestataires qui nous aident à faire fonctionner l'institut, et seulement si nécessaire. Jamais à des fins publicitaires." },
+      "retention": { "heading": "Durée de conservation", "body": "Nous conservons vos données seulement le temps nécessaire aux finalités ci-dessus ou requis par la loi, puis les supprimons ou les anonymisons." },
+      "rights": { "heading": "Vos droits", "body": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données personnelles. Contactez-nous et nous répondrons dans un délai raisonnable." },
+      "cookies": { "heading": "Cookies", "body": "Nous n'utilisons que les cookies nécessaires au fonctionnement du site et à la mémorisation de préférences de base comme votre langue. Pas de publicité tierce." },
+      "contact": { "heading": "Contact", "body": "Pour toute demande relative à la confidentialité, écrivez à contact@ecole.dz." }
+    }
+  }
+}

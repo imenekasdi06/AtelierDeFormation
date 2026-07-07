@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Isteqsiyen — École",
+    "description": "Tiririyin ɣef yisteqsiyen imezwura ɣef ujerred, ssuma, tizmilin, isragen d tutlayt n uselmed di École."
+  },
+  "hero": {
+    "eyebrow": "Isteqsiyen",
+    "title": "Isteqsiyen-nwen, tiririyin-nneɣ",
+    "subtitle": "Ayen i ɣ-steqsayen aṭas send ujerred. Mazal tcukkeḍ? Nella ɣef yiwen n yizen."
+  },
+  "groups": {
+    "enrolment": {
+      "title": "Asuter d ujerred",
+      "items": {
+        "how": { "q": "Amek ara jerrdeɣ?", "a": "Af aselmed, ldi asebter-is, sit ɣef Jerred. Ɛemmer aferdis wezzilen — isem, anermis, d tɣimit i tebɣiḍ. Yeṭṭef kra n tesdatin u tuzzna d baṭel." },
+        "account": { "q": "Sriɣ amiḍan?", "a": "Ala. Tzemreḍ ad tsutreḍ war axlaq n umiḍan. A k-nermes s yimayl neɣ tiliɣri ɣef tsurifin i d-iteddun." },
+        "who": { "q": "Anwa i yzemren ad yejerred?", "a": "Tugett n yiselmaden-nneɣ ldin i imeɣnasen war ma yella wacu n tzemmar iɛeddan. Kra n yihilen yeɛlayen ttarran tiwtilin deg usebter-nsen." }
+      }
+    },
+    "practical": {
+      "title": "Iselmaden d isragen",
+      "items": {
+        "format": { "q": "Iselmaden d wudmawanen neɣ srid?", "a": "Yetteddu ɣef uselmed. Yal asebter ittak-d tiɣimiyin-is, tizemmarin d wadeg. Aṭas seg-sen d udmawanen deg wexxam-nneɣ di Lezzayer Tamanaɣt." },
+        "language": { "q": "S tutlayt anta i d-ttunefken yiselmaden?", "a": "Ɣef leḥsab n uselmed d umselmed, aselmed d tallalt llan s taɛrabt, tafṛansist, taqbaylit neɣ taglizit. Tutlayt tettwabdar deg usebter." },
+        "certificate": { "q": "Ad awiɣ tazmilt?", "a": "Ih. Mi tfukkeḍ aselmed, ad tawiḍ tazmilt yettwaqeblen ɣer yimsexdamen di Lezzayer." }
+      }
+    },
+    "payment": {
+      "title": "Ssuma d tallalt",
+      "items": {
+        "cost": { "q": "Acḥal i tswa yiwet n tselmadt?", "a": "Ssuma tettbeddil ɣef leḥsab n uhil, tettwaskan neɣ tettwameslay deg ujerred. Asuter d baṭel dima war amtawa." },
+        "help": { "q": "Ma yella sriɣ tallalt akken ad ferneɣ?", "a": "Nermes-aɣ-d deg usebter n unermis. Ini-aɣ-d iswi-inek d wayen i txedmeḍ, a k-nawi ɣer uselmed iwatan." }
+      }
+    }
+  },
+  "cta": {
+    "title": "Mazal ɣur-k asteqsi?",
+    "subtitle": "Azen-it-id — ad ak-d-yerr umdan n tidet.",
+    "button": "Nermes-aɣ"
+  }
+}

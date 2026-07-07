@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ArrowLeft } from 'lucide-react';
 import { useGetCourseBySlugQuery } from '@/store/api/courses-api';
 import { useSubmitApplicationMutation } from '@/store/api/applications-api';
 import { submitApplicationSchema, type SubmitApplicationFormValues } from '@/lib/schemas';
@@ -94,9 +94,16 @@ export function ApplicationFormFeature({ courseSlug }: ApplicationFormFeaturePro
 
   return (
     <div className="container max-w-2xl py-12">
+      <Link
+        href={`/courses/${courseSlug}`}
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+      >
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+        {translation?.title ?? courseSlug}
+      </Link>
       <Card>
         <CardHeader>
-          <CardTitle>{t('form.title')}</CardTitle>
+          <CardTitle className="font-display">{t('form.title')}</CardTitle>
           <CardDescription>
             {t('form.subtitle', { course: translation?.title ?? courseSlug })}
           </CardDescription>

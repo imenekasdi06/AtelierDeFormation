@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit, Noto_Sans_Arabic } from 'next/font/google';
+import { Bricolage_Grotesque, Hanken_Grotesk, Noto_Sans_Arabic } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { Toaster } from 'sonner';
@@ -8,16 +8,18 @@ import { routing } from '@/i18n/routing';
 import { RTL_LOCALES } from '@/types';
 import '@/styles/globals.css';
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });
 
-const outfit = Outfit({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
+  weight: ['500', '600', '700'],
 });
 
 const notoSansArabic = Noto_Sans_Arabic({
@@ -52,7 +54,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'}>
-      <body className={`${inter.variable} ${outfit.variable} ${notoSansArabic.variable}`}>
+      <body className={`${hanken.variable} ${bricolage.variable} ${notoSansArabic.variable}`}>
         {/* Skip to main content for accessibility */}
         <a href="#main-content" className="skip-link">
           Skip to main content

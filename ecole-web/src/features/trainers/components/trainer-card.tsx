@@ -20,25 +20,25 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
   const title = translation?.title ?? '';
 
   return (
-    <Card variant="interactive" className={cn('overflow-hidden text-center', className)}>
-      <CardContent className="p-6 space-y-3">
+    <Card variant="default" className={cn('group overflow-hidden', className)}>
+      <CardContent className="flex items-start gap-4 p-6">
         {/* Avatar */}
-        <div className="mx-auto h-20 w-20 overflow-hidden rounded-full bg-muted">
+        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/10">
           {trainer.photoUrl ? (
             <Image
               src={trainer.photoUrl}
               alt={displayName}
-              width={80}
-              height={80}
+              width={64}
+              height={64}
               className="h-full w-full object-cover"
             />
           ) : (
             <ImagePlaceholder
               title="Trainer headshot"
-              purpose="Professional headshot shown on trainer cards and the trainer detail page when no photo has been uploaded yet."
-              prompt={`Professional studio headshot placeholder silhouette for a trainer${title ? ` specializing in ${title}` : ''} — neutral, warm, approachable, soft studio lighting, shoulders-up crop.`}
-              style="Soft-lit professional portrait photography"
-              colors="Warm neutral background with indigo-blue accent lighting"
+              purpose="Professional headshot shown on trainer cards when no photo has been uploaded yet."
+              prompt={`Warm, natural professional portrait of a trainer${title ? ` who works in ${title}` : ''} — approachable, mid-career, soft daylight, shoulders-up, plain warm background. Real and human, not a stock silhouette.`}
+              style="Warm natural portrait photography, soft daylight"
+              colors="Warm ivory/clay background with gentle earth tones; NOT cool studio blue"
               aspectRatio="1/1"
               icon={User}
               className="rounded-full"
@@ -46,14 +46,15 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
           )}
         </div>
 
-        <div>
-          <h2 className="font-semibold">{displayName}</h2>
-          {title && <p className="text-sm text-primary">{title}</p>}
+        <div className="min-w-0 flex-1">
+          <h2 className="font-display text-lg font-semibold leading-tight">{displayName}</h2>
+          {title && <p className="mt-0.5 text-sm font-medium text-teal">{title}</p>}
+          {translation?.bio && (
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+              {translation.bio}
+            </p>
+          )}
         </div>
-
-        {translation?.bio && (
-          <p className="line-clamp-3 text-xs text-muted-foreground">{translation.bio}</p>
-        )}
       </CardContent>
     </Card>
   );

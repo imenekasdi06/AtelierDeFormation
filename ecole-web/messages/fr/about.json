@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "À propos d'École — Qui nous sommes",
+    "description": "École est un institut de formation professionnelle ancré en Algérie, qui enseigne des compétences concrètes par des gens du métier."
+  },
+  "hero": {
+    "eyebrow": "À propos",
+    "title": "Un institut de formation bâti par des praticiens, pour ceux qui veulent de vraies compétences",
+    "subtitle": "École existe pour combler l'écart entre ce qui s'enseigne et ce que le métier exige vraiment — en Algérie, dans votre langue, avec des gens qui ont fait le travail."
+  },
+  "story": {
+    "title": "Pourquoi nous avons commencé",
+    "body1": "Trop de personnes terminent une formation sans savoir faire le métier. Nous avons créé École pour changer cela : des formations construites autour de tâches réelles, assurées par des praticiens qui amènent le terrain dans la salle.",
+    "body2": "Nous sommes fièrement locaux. Nos formateurs, nos exemples et notre accompagnement viennent du contexte algérien où vivent et travaillent nos apprenants — et nous enseignons dans la langue où chacun se sent le plus à l'aise.",
+    "imageAlt": "Formateurs et apprenants d'École travaillant ensemble dans un atelier lumineux"
+  },
+  "values": {
+    "title": "Ce que nous défendons",
+    "subtitle": "Quatre engagements qui façonnent chacune de nos formations.",
+    "items": {
+      "rooted": { "title": "Ancrés dans le terrain", "description": "Formateurs locaux, contexte local, reconnaissance locale. Nous formons pour le marché où travaillent réellement nos apprenants." },
+      "practical": { "title": "Le concret avant la théorie", "description": "Si ça ne vous aide pas à faire le métier, ça ne figure pas au programme. De vrais outils, de vrais projets, dès la première semaine." },
+      "inclusive": { "title": "Ouverts à tous", "description": "Quatre langues, des horaires flexibles et un accompagnement qui rencontre chacun là où il en est — sans barrières." },
+      "accountable": { "title": "Honnêtes sur les résultats", "description": "Nous mesurons ce qui se passe après la formation, pas seulement la présence. Votre résultat, c'est l'essentiel." }
+    }
+  },
+  "stats": {
+    "ariaLabel": "École en chiffres",
+    "founded": { "value": "2015", "label": "Nous formons depuis" },
+    "graduates": { "value": "2 000+", "label": "Diplômés" },
+    "trainers": { "value": "15+", "label": "Formateurs en activité" },
+    "fields": { "value": "12", "label": "Domaines de formation" }
+  },
+  "cta": {
+    "title": "Venez apprendre quelque chose que vous utiliserez vraiment",
+    "subtitle": "Parcourez le catalogue, ou contactez-nous et nous vous aiderons à trouver le bon point de départ.",
+    "primary": "Voir les formations",
+    "secondary": "Nous contacter"
+  }
+}

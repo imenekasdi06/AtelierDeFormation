@@ -1,32 +1,64 @@
 {
   "meta": {
-    "title": "École — Professional Training Platform",
-    "description": "Discover our professional courses and enroll online."
+    "title": "École — Professional Training in Algeria",
+    "description": "Hands-on professional courses taught by working practitioners. Build real skills, earn a recognized certificate, and apply online."
   },
   "hero": {
     "badge": "Certified professional training",
-    "title": "Invest in your professional future",
-    "subtitle": "Quality courses delivered by industry experts. Build your skills and unlock new opportunities.",
-    "cta": {
-      "courses": "Browse courses",
-      "contact": "Contact us"
-    }
+    "title": "Learn a craft you can build a career on",
+    "subtitle": "École is a professional training institute in Algeria. Practical courses, taught by people who do the work — not just teach it.",
+    "cta": { "courses": "Browse courses", "contact": "Talk to us" },
+    "trust": "Trusted by 2,000+ learners across Algeria"
   },
   "stats": {
-    "ariaLabel": "Platform statistics",
-    "courses": { "value": "50+", "label": "Courses available" },
-    "students": { "value": "2000+", "label": "Students trained" },
-    "trainers": { "value": "15+", "label": "Expert trainers" },
-    "satisfaction": { "value": "97%", "label": "Satisfaction rate" }
+    "ariaLabel": "Institute at a glance",
+    "courses": { "value": "50+", "label": "Courses across trades & tech" },
+    "students": { "value": "2,000+", "label": "Learners trained" },
+    "trainers": { "value": "15+", "label": "Working practitioners" },
+    "satisfaction": { "value": "97%", "label": "Would recommend us" }
+  },
+  "why": {
+    "title": "Why learn at École",
+    "subtitle": "We keep it practical, local, and honest about outcomes.",
+    "items": {
+      "practitioners": { "title": "Taught by practitioners", "description": "Every trainer works in the field they teach. You learn how the job is really done, from someone who does it." },
+      "handsOn": { "title": "Hands-on from day one", "description": "Projects and real tools over slideshows. You leave with work you can show, not just notes." },
+      "recognized": { "title": "A certificate that counts", "description": "Finish and earn a recognized certificate employers in Algeria understand and trust." },
+      "multilingual": { "title": "In your language", "description": "Learn and get support in Arabic, French, Kabyle or English — whatever you're most comfortable in." }
+    }
+  },
+  "how": {
+    "title": "From curious to enrolled in three steps",
+    "subtitle": "No queues, no paperwork maze. Apply online and we'll take it from there.",
+    "steps": {
+      "browse": { "title": "Find your course", "description": "Filter the catalog by field and level until you find the right fit." },
+      "apply": { "title": "Apply online", "description": "Fill a short form in a few minutes. No account or fees to start." },
+      "start": { "title": "Get a place and start", "description": "Our team reviews your application, confirms your seat, and welcomes you in." }
+    }
   },
   "featured": {
     "title": "Featured courses",
-    "subtitle": "Discover our most popular courses",
+    "subtitle": "A few programs learners are enrolling in right now.",
     "viewAll": "View all courses"
   },
+  "trainers": {
+    "title": "Meet the people who'll teach you",
+    "subtitle": "Practitioners first, teachers second — that order matters.",
+    "cta": "See all trainers"
+  },
+  "testimonials": {
+    "title": "What our learners say",
+    "subtitle": "Real people, real outcomes.",
+    "items": {
+      "one": { "quote": "I came in knowing nothing and left with a portfolio and a job offer. The trainers actually care.", "name": "Yasmine B.", "role": "Web development graduate" },
+      "two": { "quote": "Everything was hands-on. By the second week I was already working on real equipment.", "name": "Karim A.", "role": "Electrical maintenance graduate" },
+      "three": { "quote": "Being able to study in Kabyle made a real difference for me. I never felt lost.", "name": "Lydia M.", "role": "Accounting graduate" }
+    }
+  },
   "cta": {
-    "title": "Ready to launch your career?",
-    "subtitle": "Join thousands of learners who have transformed their future with our courses.",
-    "button": "Discover our courses"
+    "title": "Your next skill starts here",
+    "subtitle": "Browse the catalog and apply in minutes. A seat could be closer than you think.",
+    "button": "Discover our courses",
+    "secondary": "Ask a question"
   }
 }

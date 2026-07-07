@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "termsTitle": "Tiwtilin n useqdec — École",
+    "termsDescription": "Tiwtilin i iseyyren aseqdec-ik n usmel École d ujerred deg yiselmaden-nneɣ.",
+    "privacyTitle": "Tasertit n tbaḍnit — École",
+    "privacyDescription": "Amek i d-tett leqqeḍ École isefka-inek udmawanen, tseqdac-iten, tḥareb-iten."
+  },
+  "common": {
+    "updated": "Aleqqem aneggaru",
+    "updatedDate": "1 Yulyu 2026",
+    "disclaimer": "Wagi d amudil amatu mačči d aweccem usḍif. Ǧǧ-it ad t-iẓer umeẓli yesɛan tazmert send ad tettkeleḍ fell-as."
+  },
+  "terms": {
+    "eyebrow": "Usḍif",
+    "title": "Tiwtilin n useqdec",
+    "intro": "Tiwtilin-agi seyyrent aseqdec-ik n usmel École d ujerred-ik deg yiselmaden-nneɣ. S useqdec n usmel neɣ s usuter, tqebbleḍ-tent.",
+    "sections": {
+      "acceptance": { "heading": "Aqbal n twtilin", "body": "S ukcam ɣer usmel-agi neɣ s tuzzna n usuter, tqebbleḍ tiwtilin-agi d tsertit n tbaḍnit. Ma ur tqebbleḍ ara, ur seqdec ara asmel." },
+      "eligibility": { "heading": "Tazmert n usuter", "body": "Ilaq ad d-tefkeḍ talɣut tṣeḥḥa deg usuter. Kra n yiselmaden tt-uḥwaǧen tiwtilin iɛeddan i d-yettwabdaren deg usebter n uselmed." },
+      "enrolment": { "heading": "Isuturen d ujerred", "body": "Tuzzna n usuter ur tḍemmen ara amkan. Nettwali isuturen u nsentam ajerred s uɛeẓẓul. Imukan ɣef leḥsab n wayen yellan." },
+      "conduct": { "heading": "Aseqdec yettwaqeblen", "body": "Tqebbleḍ ad tseqdceḍ asmel s wudem usḍif, ur t-tesderɣileḍ ara, ur t-tesseɣwuḍeḍ ara, ur tḍelmeḍ ara izerfan n wiyaḍ neɣ n École." },
+      "content": { "heading": "Tigensest tafekrant", "body": "Ifecka n uselmed, iḍrisen, tizemmar d tneflit deg usmel-agi d ayla n École neɣ n imechariken-is, ur zmiren ara ad ttwaseqedcen war tsriḥt." },
+      "liability": { "heading": "Talast n usefrek", "body": "Asmel d ugbur-is ttunefken-d «akken llan». Deg tilas i yeǧǧa usaḍuf, École ur tettwassefrak ara ɣef yiɣeblan war usrid i d-yekkan seg useqdec-is." },
+      "changes": { "heading": "Abeddel n twtilin", "body": "Nezmer ad nleqqem tiwtilin-agi tikkelt ɣer tayeḍ. Akemmel n useqdec n usmel deffir ubeddel yemmal aqbal n twtilin ileqqmen." },
+      "contact": { "heading": "Anermis", "body": "Isteqsiyen ɣef twtilin-agi? Nermes-aɣ-d ɣer contact@ecole.dz." }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Usḍif",
+    "title": "Tasertit n tbaḍnit",
+    "intro": "Tasertit-agi tessefham isefka udmawanen i d-nettleqqiḍ, ayɣer, d wacu n yizerfan i tesɛiḍ fell-asen.",
+    "sections": {
+      "collect": { "heading": "Ayen i d-nettleqqiḍ", "body": "Mi tsutreḍ neɣ ternemseḍ-aɣ-d, nettleqqiḍ talɣut i d-tefkeḍ — am yisem, imayl, uṭṭun n tiliɣri, d yal izen neɣ talɣut n usuter." },
+      "use": { "heading": "Amek i ten-nseqdac", "body": "Nseqdac isefka-inek i usesfer n yisuturen, i tririt ɣef yisteqsiyen, i usefrek n ujerred, i usnerni n yimeẓla-nneɣ. Ur nzennuz ara isefka-inek." },
+      "share": { "heading": "Anwa i wumi ten-nbeṭṭu", "body": "Nbeṭṭu isefka kan d yixeddamen d yimefkiyen n imeẓla i ɣ-iɛawnen ad nseyyer aɣerbaz, u kan mi ilaq. Ur ten-nbeṭṭu ara i udellel." },
+      "retention": { "heading": "Acḥal i ten-nḥerrez", "body": "Nḥerrez isefka-inek kan akkud ilaqen i yiswan nnig-a neɣ akken i t-id-yessutur usaḍuf, syen a ten-nekkes neɣ a ten-nerr war isem." },
+      "rights": { "heading": "Izerfan-inek", "body": "Tzemreḍ ad tsutreḍ tawwurt ɣer isefka-inek udmawanen, aseɣti-nsen neɣ tukksa-nsen. Nermes-aɣ-d, a k-d-nerr deg wakud ameɛqul." },
+      "cookies": { "heading": "Inagan n tuqqna", "body": "Nseqdac kan inagan n tuqqna ilaqen i uselxef n usmel d uḥraz n kra n yismenyifen am tutlayt-ik. Ur ten-nseqdac ara i udellel wis-kraḍ." },
+      "contact": { "heading": "Anermis", "body": "I yal asuter ɣef tbaḍnit, azen imayl ɣer contact@ecole.dz." }
+    }
+  }
+}

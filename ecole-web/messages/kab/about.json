@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Ɣef École — D acu-aɣ",
+    "description": "École d aɣerbaz n uselmed ameslay yeẓẓan di Lezzayer, iselmad tizemmar tilmassin sɣur wid n wexeddim."
+  },
+  "hero": {
+    "eyebrow": "Fell-aɣ",
+    "title": "Aɣerbaz n uselmed i bnan imexdamen, i wid yebɣan tizemmar n tidet",
+    "subtitle": "École yella-d akken ad yemdel abraz gar wayen i yettwaselmaden d wayen i d-yessutur wexeddim s tidet — di Lezzayer, s tutlayt-ik, d wid ixedmen taɣawsa."
+  },
+  "story": {
+    "title": "Ayɣer i nebda",
+    "body1": "Aṭas n yemdanen fakken aselmed ur zmiren ara ad xedmen taɣawsa. Nexleq École i ubeddel n waya: iselmaden yebnan ɣef temsal n tidet, ttlemmaden-ten imexdamen i d-yettawin annar ɣer texxamt.",
+    "body2": "Nella d idigan s zzux. Imselmaden-nneɣ, imedyaten-nneɣ, d tallalt-nneɣ, akk d-usan-d seg unnar azzayri anda ttidiren u xeddmen yimeḥḍaren-nneɣ — u nselmad s tutlayt anda yeshel yal amaḥḍar.",
+    "imageAlt": "Imselmaden d yimeḥḍaren n École xeddmen s tdukli deg texxamt tafejjijt"
+  },
+  "values": {
+    "title": "Ayen i nettdafaɛ",
+    "subtitle": "Kkuẓ n limḥellqa i yesbedduyen yal aselmed i nxeddem.",
+    "items": {
+      "rooted": { "title": "Yeẓẓa deg wemkan", "description": "Imselmaden idigan, annar adigan, aqbal adigan. Nselmad i ssuq anda xeddmen s tidet yimeḥḍaren-nneɣ." },
+      "practical": { "title": "Ilmas send tigrit", "description": "Ma ur k-yettallal ara ad txedmeḍ taɣawsa, ur yettili ara deg wahil. Ifecka n tidet, isenfaren n tidet, seg dduṛt tamezwarut." },
+      "inclusive": { "title": "Ldin i medden meṛṛa", "description": "Kkuẓ n tutlayin, isragen ileqqmen, d tallalt i yemlalen yal yiwen anda yella — war tiwwura." },
+      "accountable": { "title": "Nseɛ tidet ɣef yigmaḍ", "description": "Nettektil ayen yeḍran deffir uselmed, mačči kan tili. Agmuḍ-ik d nettat i d aɣbalu." }
+    }
+  },
+  "stats": {
+    "ariaLabel": "École s wuṭṭunen",
+    "founded": { "value": "2015", "label": "Nselmad seg" },
+    "graduates": { "value": "2000+", "label": "Iselmaden" },
+    "trainers": { "value": "15+", "label": "Imselmaden n wexeddim" },
+    "fields": { "value": "12", "label": "Tiɣulin n uselmed" }
+  },
+  "cta": {
+    "title": "As-d ad telmeḍ ayen ara tesqedceḍ s tidet",
+    "subtitle": "Snirem akatalug, neɣ nermes-aɣ-d a k-nɛiwen ad tafeḍ tanila iwatan.",
+    "primary": "Snirem iselmaden",
+    "secondary": "Nermes-aɣ"
+  }
+}

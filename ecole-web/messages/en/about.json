@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "About École — Who we are",
+    "description": "École is a professional training institute rooted in Algeria, teaching practical skills through people who work in the field."
+  },
+  "hero": {
+    "eyebrow": "About us",
+    "title": "A training institute built by practitioners, for people who want real skills",
+    "subtitle": "École exists to close the gap between what's taught and what the job actually asks for — in Algeria, in your language, with people who've done the work."
+  },
+  "story": {
+    "title": "Why we started",
+    "body1": "Too many people finish a program and still can't do the job. We started École to fix that: courses shaped around real tasks, taught by practitioners who bring the field into the room.",
+    "body2": "We're proudly local. Our trainers, our examples, and our support all come from the Algerian context our learners live and work in — and we teach in the language each learner is most comfortable with.",
+    "imageAlt": "École trainers and learners working together in a bright workshop"
+  },
+  "values": {
+    "title": "What we stand for",
+    "subtitle": "Four commitments that shape every course we run.",
+    "items": {
+      "rooted": { "title": "Rooted in place", "description": "Local trainers, local context, local recognition. We teach for the market our learners actually work in." },
+      "practical": { "title": "Practical over theoretical", "description": "If it won't help you do the job, it doesn't make the syllabus. Real tools, real projects, from week one." },
+      "inclusive": { "title": "Open to everyone", "description": "Four languages, flexible schedules, and support that meets people where they are — no gatekeeping." },
+      "accountable": { "title": "Honest about outcomes", "description": "We measure what happens after the course, not just attendance. Your result is the point." }
+    }
+  },
+  "stats": {
+    "ariaLabel": "École in numbers",
+    "founded": { "value": "2015", "label": "Teaching since" },
+    "graduates": { "value": "2,000+", "label": "Graduates" },
+    "trainers": { "value": "15+", "label": "Working trainers" },
+    "fields": { "value": "12", "label": "Fields of training" }
+  },
+  "cta": {
+    "title": "Come learn something you'll actually use",
+    "subtitle": "Browse the catalog, or reach out and we'll help you find the right starting point.",
+    "primary": "Browse courses",
+    "secondary": "Contact us"
+  }
+}

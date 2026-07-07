@@ -1,16 +1,31 @@
 {
-  "tagline": "Amendad-ik deg uselmed ameslay.",
+  "tagline": "Aɣerbaz n uselmed ameslay yeẓẓan di Lezzayer — tizemmar tilmassin sɣur wid ixeddmen.",
   "linksLabel": "Iseɣwan yesɛan azal",
-  "links": {
-    "title": "Tunigin",
+  "explore": {
+    "title": "Snirem",
     "courses": "Iselmaden",
     "trainers": "Imselmaden",
-    "contact": "Anermis"
+    "about": "Fell-aɣ",
+    "faq": "Isteqsiyen"
+  },
+  "legal": {
+    "title": "Usḍif",
+    "terms": "Tiwtilin n useqdec",
+    "privacy": "Tasertit n tbaḍnit"
   },
   "contact": {
-    "title": "Anermis",
+    "title": "Nermes-aɣ",
     "address": "Lezzayer Tamanaɣt, Lezzayer",
-    "email": "contact@ecole.dz"
+    "email": "contact@ecole.dz",
+    "phone": "+213 21 00 00 00"
   },
-  "rights": "Akk izerfan ttwaḥerzen."
+  "newsletter": {
+    "title": "Qqim d amvan",
+    "description": "Ihilen imaynuten d wussan n ujerred, kra n tikkal deg useggas. War aḥbul.",
+    "placeholder": "Imayl-ik",
+    "button": "Jerred",
+    "success": "Tanemmirt — tettwajerdeḍ."
+  },
+  "rights": "Akk izerfan ttwaḥerzen.",
+  "builtIn": "Yexdem di Lezzayer"
 }

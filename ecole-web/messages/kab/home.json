@@ -1,32 +1,64 @@
 {
   "meta": {
-    "title": "École — Tasrit n uselmed ameslay",
-    "description": "Issin-d iselmaden-nneɣ imeslayen sakin jerrbeḍ srekk srid."
+    "title": "École — Aselmed ameslay di Lezzayer",
+    "description": "Iselmaden imeslayen n tmusni, ttlemmaden-ten wid ixeddmen. Awi tizemmar tilmassin, sekki tazmilt yettwaqeblen, jerred srid."
   },
   "hero": {
-    "badge": "Iselmaden imeslayen yesɛan uɣawas",
-    "title": "Sers ayla-k deg wass-ik n uzekka ameslay",
-    "subtitle": "Iselmaden n uzal sseɣtin-ten imusnawen deg wannar-nsen. Ẓiyed tazmert-ik tesɛiḍ tifrat timaynutin.",
-    "cta": {
-      "courses": "Wali iselmaden",
-      "contact": "Nermes-ed"
-    }
+    "badge": "Aselmed ameslay yettwasentmen",
+    "title": "Lmed tazmert i s-tebnuḍ amecwar",
+    "subtitle": "École d aɣerbaz n uselmed ameslay di Lezzayer. Iselmaden ilmasen, ttlemmaden-ten wid ixeddmen taɣawsa — mačči kan i ten-yeselmaden.",
+    "cta": { "courses": "Snirem iselmaden", "contact": "Mmeslay-aɣ" },
+    "trust": "Laman n wugar n 2000 n yimeḥḍaren di Lezzayer"
   },
   "stats": {
-    "ariaLabel": "Isallen n tsrit",
-    "courses": { "value": "50+", "label": "Aselmed yellan" },
-    "students": { "value": "2000+", "label": "Inelmaden yettwaselmden" },
-    "trainers": { "value": "15+", "label": "Imselmaden imusnawen" },
-    "satisfaction": { "value": "97%", "label": "Amitel n wannuz" }
+    "ariaLabel": "Aɣerbaz s tɣuri",
+    "courses": { "value": "50+", "label": "Iselmaden n tɣawsiwin d tetknulujit" },
+    "students": { "value": "2000+", "label": "Imeḥḍaren yettwaselmaden" },
+    "trainers": { "value": "15+", "label": "Imexdamen n wexeddim" },
+    "satisfaction": { "value": "97%", "label": "Welhen-aɣ-d" }
+  },
+  "why": {
+    "title": "Ayɣer ad telmeḍ di École",
+    "subtitle": "Neqqim d ilmasen, neẓẓa deg wakal, nseɛ tidet ɣef yigmaḍ.",
+    "items": {
+      "practitioners": { "title": "Yeselmed-it win ixeddmen", "description": "Yal amselmed ixeddem taɣawsa i yeselmad. Ad telmeḍ amek yettili wexeddim s tidet sɣur win i t-ixeddmen." },
+      "handsOn": { "title": "Ilmas seg wass amezwaru", "description": "Isenfaren d yifecka n tidet mačči d tugniwin. Ad teffɣeḍ s waxeddim ara teskneḍ." },
+      "recognized": { "title": "Tazmilt yesɛan azal", "description": "Fak-it tesekiḍ-d tazmilt yettwaqeblen, fehmen-tt yimsexdamen di Lezzayer." },
+      "multilingual": { "title": "S tutlayt-ik", "description": "Lmed tawiḍ tallalt s taɛrabt, tafṛansist, taqbaylit neɣ taglizit — akken i k-yeshelen." }
+    }
+  },
+  "how": {
+    "title": "Seg usismeḍ ɣer ujerred s tlata n tsurifin",
+    "subtitle": "War tiddar war afras n tkerḍa. Jerred srid, nekni a nkemmel.",
+    "steps": {
+      "browse": { "title": "Af aselmed-ik", "description": "Sizdeg akatalug s taɣult d uswir alamma tufiḍ ayen i k-iwatan." },
+      "apply": { "title": "Jerred srid", "description": "Aferdis wezzilen deg kra n tesdatin. War amiḍan war idrimen i wesentem." },
+      "start": { "title": "Awi amkan-ik tebduḍ", "description": "Tarbaɛt-nneɣ ad tessenqed asuter-ik, ad tsentem amkan-ik, ad k-tesnubget." }
+    }
   },
   "featured": {
     "title": "Iselmaden yettwafernen",
-    "subtitle": "Issin-d iselmaden-nneɣ ittwassnen aṭas",
-    "viewAll": "Wali akk iselmaden"
+    "subtitle": "Kra n yihilen i deg jerrden yimeḥḍaren-nneɣ tura.",
+    "viewAll": "Akk iselmaden"
+  },
+  "trainers": {
+    "title": "Issin wid ara k-iselmaden",
+    "subtitle": "Imexdamen d imezwura, imselmaden d wis sin — amyannaɣ yesɛa azal.",
+    "cta": "Wali akk imselmaden"
+  },
+  "testimonials": {
+    "title": "Ayen i d-qqaren yimeḥḍaren-nneɣ",
+    "subtitle": "Imdanen n tidet, igmaḍ n tidet.",
+    "items": {
+      "one": { "quote": "Kecmeɣ ur ẓriɣ acemma ffɣeɣ s uportfolyo d wesumer n uxeddim. Imselmaden ḥellin s tidet.", "name": "Yasmine B.", "role": "Taselmadt n usnefli web" },
+      "two": { "quote": "Kullec yella d ilmas. Deg dduṛt tis snat lliɣ xeddmeɣ ɣef yifecka n tidet.", "name": "Karim A.", "role": "Aselmad n usefru azemlan" },
+      "three": { "quote": "Ad ɣreɣ s teqbaylit ibeddel aṭas i nekk. Werǧin ḥusseɣ iman-iw ṛuḥeɣ.", "name": "Lydia M.", "role": "Taselmadt n tsiḍent" }
+    }
   },
   "cta": {
-    "title": "Theggiḍ ad tebduḍ tarrayt-ik?",
-    "subtitle": "Rnu ɣer waṭas n inelmaden ibeddlen assaɣen-nsen s iselmaden-nneɣ.",
-    "button": "Issin-d iselmaden-nneɣ"
+    "title": "Tazmert-ik i d-iteddun tebdu dagi",
+    "subtitle": "Snirem akatalug tjerrdeḍ deg kra n tesdatin. Amkan yezmer ad yili qṛib ugar n wayen i tɣileḍ.",
+    "button": "Snirem iselmaden-nneɣ",
+    "secondary": "Suter asteqsi"
   }
 }

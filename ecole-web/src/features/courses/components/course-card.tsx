@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { Clock, BookOpen, Users } from 'lucide-react';
+import { Clock, BookOpen, Users, ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
@@ -13,10 +13,10 @@ interface CourseCardProps {
   className?: string;
 }
 
-const LEVEL_VARIANT: Record<CourseLevel, 'info' | 'warning' | 'destructive'> = {
-  BEGINNER: 'info',
-  INTERMEDIATE: 'warning',
-  ADVANCED: 'destructive',
+const LEVEL_VARIANT: Record<CourseLevel, 'teal' | 'gold' | 'clay'> = {
+  BEGINNER: 'teal',
+  INTERMEDIATE: 'gold',
+  ADVANCED: 'clay',
 };
 
 /**
@@ -42,70 +42,71 @@ export function CourseCard({ course, className }: CourseCardProps) {
       className={cn('group flex h-full flex-col overflow-hidden', className)}
     >
       {/* Thumbnail placeholder — swap for a generated image using the brief below */}
-      <div className="relative">
-        <ImagePlaceholder
-          title="Course thumbnail"
-          purpose="Gives each course card a distinct visual anchor in the catalog grid and on the course detail hero."
-          prompt={`Abstract editorial illustration representing the "${categoryName ?? translation.title}" training subject — symbolic objects only (tools, devices, open books, charts), no text, no faces, generous negative space, subtle isometric or flat-lay composition.`}
-          style="Flat modern editorial illustration, soft duotone shading, subtle paper grain"
-          colors="Deep indigo-blue primary tones over a warm off-white neutral background"
-          aspectRatio="16/9"
-          icon={BookOpen}
-        />
+      <div className="relative overflow-hidden">
+        <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+          <ImagePlaceholder
+            title="Course thumbnail"
+            purpose="Gives each course card a distinct visual anchor in the catalog grid and on the course detail hero."
+            prompt={`Warm, tactile close-up representing the "${categoryName ?? translation.title}" trade — real tools, materials, a workbench or screen in use, hands optional, shot in a training-workshop setting. Concrete and specific to the craft, no text, no logos, generous negative space.`}
+            style="Warm documentary photography, soft natural light, shallow depth of field"
+            colors="Terracotta clay and espresso earth tones over warm ivory; occasional deep-teal accent. NOT cool blue, NOT generic stock."
+            aspectRatio="16/9"
+            icon={BookOpen}
+          />
+        </div>
         {course.level && (
           <div className="absolute start-3 top-3">
-            <Badge variant={LEVEL_VARIANT[course.level]}>
+            <Badge variant={LEVEL_VARIANT[course.level]} className="backdrop-blur-sm">
               {t(`levels.${course.level.toLowerCase()}`)}
             </Badge>
           </div>
         )}
       </div>
 
-      <CardContent className="flex flex-1 flex-col gap-3 p-4">
+      <CardContent className="flex flex-1 flex-col gap-2.5 p-5">
         {/* Category */}
         {categoryName && (
-          <p className="text-xs font-medium uppercase tracking-wide text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wide text-teal">
             {categoryName}
           </p>
         )}
 
         {/* Title */}
-        <h2 className="line-clamp-2 text-base font-semibold leading-snug group-hover:text-primary transition-colors">
+        <h2 className="line-clamp-2 font-display text-lg font-semibold leading-snug transition-colors group-hover:text-primary">
           <Link
             href={`/courses/${course.slug}`}
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:inset-0"
           >
             {translation.title}
           </Link>
         </h2>
 
         {/* Description */}
-        <p className="line-clamp-3 text-xs text-muted-foreground">
+        <p className="line-clamp-2 text-sm text-muted-foreground">
           {translation.description}
         </p>
 
         {/* Meta */}
-        <div className="mt-auto flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-xs text-muted-foreground">
           {course.durationHours && (
-            <span className="flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
               {t('detail.duration', { hours: course.durationHours })}
             </span>
           )}
-          <span className="flex items-center gap-1">
-            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="flex items-center gap-1.5">
+            <Users className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
             {t('detail.sessions', { count: course._count.sessions })}
           </span>
         </div>
       </CardContent>
 
-      <CardFooter className="border-t p-4">
-        <Button asChild variant="outline" size="sm" className="w-full">
-          <Link href={`/courses/${course.slug}`}>
-            {t('list.viewDetails')}
-            <span className="sr-only"> — {translation.title}</span>
-          </Link>
-        </Button>
+      <CardFooter className="border-t p-5">
+        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+          {t('list.viewDetails')}
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+          <span className="sr-only"> — {translation.title}</span>
+        </span>
       </CardFooter>
     </Card>
   );

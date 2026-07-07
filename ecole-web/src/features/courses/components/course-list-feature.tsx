@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Search, X } from 'lucide-react';
+import { PageHero } from '@/components/common/page-hero';
 import { useDebounce } from '@/hooks/use-debounce';
 import type { CourseLevel } from '@/types';
 
@@ -80,18 +81,10 @@ export function CourseListFeature({
   const totalPages = data?.data.totalPages ?? 0;
 
   return (
-    <section aria-labelledby="courses-heading">
-      {/* Page header */}
-      <div className="bg-grain relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background py-16">
-        <div className="container relative z-10">
-          <h1 id="courses-heading" className="text-balance font-display text-4xl font-semibold tracking-tight text-foreground">
-            {t('list.title')}
-          </h1>
-          <p className="mt-3 max-w-xl text-muted-foreground">{t('list.subtitle')}</p>
-        </div>
-      </div>
+    <section aria-label={t('list.title')}>
+      <PageHero title={t('list.title')} subtitle={t('list.subtitle')} />
 
-      <div className="container py-10">
+      <div className="container py-12">
         {/* Filters */}
         <div className="mb-8 flex flex-wrap gap-3">
           {/* Search */}

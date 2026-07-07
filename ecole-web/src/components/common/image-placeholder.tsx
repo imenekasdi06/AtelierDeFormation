@@ -58,8 +58,8 @@ export function ImagePlaceholder({
       title={brief}
       style={{ aspectRatio }}
       className={cn(
-        'bg-grain relative flex w-full items-center justify-center overflow-hidden',
-        'bg-gradient-to-br from-primary/15 via-muted/40 to-primary/5',
+        'bg-motif relative flex w-full items-center justify-center overflow-hidden',
+        'bg-linear-to-br from-primary/12 via-secondary/50 to-teal/10',
         className,
       )}
     >

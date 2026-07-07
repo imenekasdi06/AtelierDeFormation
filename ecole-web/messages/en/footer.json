@@ -1,16 +1,31 @@
 {
-  "tagline": "Your partner in professional training.",
+  "tagline": "A professional training institute rooted in Algeria — practical skills taught by people who do the work.",
   "linksLabel": "Useful links",
-  "links": {
-    "title": "Navigation",
+  "explore": {
+    "title": "Explore",
     "courses": "Courses",
     "trainers": "Trainers",
-    "contact": "Contact"
+    "about": "About us",
+    "faq": "FAQ"
+  },
+  "legal": {
+    "title": "Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "contact": {
-    "title": "Contact",
+    "title": "Get in touch",
     "address": "Algiers, Algeria",
-    "email": "contact@ecole.dz"
+    "email": "contact@ecole.dz",
+    "phone": "+213 21 00 00 00"
   },
-  "rights": "All rights reserved."
+  "newsletter": {
+    "title": "Stay in the loop",
+    "description": "New programs and enrollment dates, a few times a year. No noise.",
+    "placeholder": "Your email",
+    "button": "Subscribe",
+    "success": "Thanks — you're on the list."
+  },
+  "rights": "All rights reserved.",
+  "builtIn": "Made in Algeria"
 }

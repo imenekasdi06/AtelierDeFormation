@@ -10,6 +10,7 @@ import { useSubmitContactMutation } from '@/store/api/contact-api';
 import { contactFormSchema, type ContactFormValues } from '@/lib/schemas';
 import { extractApiError } from '@/lib/api-error';
 import { FormField } from '@/components/common/form-field';
+import { PageHero } from '@/components/common/page-hero';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -44,27 +45,19 @@ export function ContactFormFeature() {
   };
 
   return (
-    <section aria-labelledby="contact-heading">
-      {/* Header */}
-      <div className="bg-grain relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background py-16">
-        <div className="container relative z-10">
-          <h1 id="contact-heading" className="text-balance font-display text-4xl font-semibold tracking-tight">
-            {t('title')}
-          </h1>
-          <p className="mt-3 max-w-xl text-muted-foreground">{t('subtitle')}</p>
-        </div>
-      </div>
+    <section aria-label={t('title')}>
+      <PageHero title={t('title')} subtitle={t('subtitle')} />
 
-      <div className="container py-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+      <div className="container py-14">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           {/* Info */}
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-primary/10 p-3">
-                <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
+              <div className="rounded-xl bg-primary/10 p-3 text-primary">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-semibold">{t('info.address.title')}</h2>
+                <h2 className="font-display font-semibold">{t('info.address.title')}</h2>
                 <address className="not-italic mt-1 text-sm text-muted-foreground">
                   {t('info.address.value')}
                 </address>
@@ -72,18 +65,26 @@ export function ContactFormFeature() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-primary/10 p-3">
-                <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
+              <div className="rounded-xl bg-teal/12 p-3 text-teal">
+                <Mail className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-semibold">{t('info.email.title')}</h2>
+                <h2 className="font-display font-semibold">{t('info.email.title')}</h2>
                 <a
                   href={`mailto:${t('info.email.value')}`}
-                  className="mt-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="mt-1 inline-block text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {t('info.email.value')}
                 </a>
               </div>
+            </div>
+
+            {/* Decorative motif panel to fill the column on wide screens */}
+            <div className="bg-motif hidden overflow-hidden rounded-2xl border border-border bg-secondary/40 p-8 lg:block">
+              <p className="font-display text-lg font-semibold">{t('title')}</p>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                {t('subtitle')}
+              </p>
             </div>
           </div>
 

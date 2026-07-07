@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "FAQ — École",
+    "description": "Réponses aux questions fréquentes sur l'inscription, les tarifs, les certificats, les horaires et la langue d'enseignement à École."
+  },
+  "hero": {
+    "eyebrow": "FAQ",
+    "title": "Vos questions, nos réponses",
+    "subtitle": "Ce qu'on nous demande le plus avant de s'inscrire. Un doute ? On est à un message près."
+  },
+  "groups": {
+    "enrolment": {
+      "title": "Candidature & inscription",
+      "items": {
+        "how": { "q": "Comment m'inscrire ?", "a": "Choisissez une formation, ouvrez sa page et cliquez sur S'inscrire. Remplissez un court formulaire — nom, contact et la session souhaitée. Cela prend quelques minutes et l'envoi est gratuit." },
+        "account": { "q": "Dois-je créer un compte ?", "a": "Non. Vous pouvez postuler sans créer de compte. Nous vous contacterons par e-mail ou téléphone pour la suite." },
+        "who": { "q": "Qui peut s'inscrire ?", "a": "La plupart de nos formations sont ouvertes aux adultes, quel que soit leur diplôme. Quelques programmes avancés indiquent des prérequis sur leur page." }
+      }
+    },
+    "practical": {
+      "title": "Formations & horaires",
+      "items": {
+        "format": { "q": "Les formations sont-elles en présentiel ou en ligne ?", "a": "Cela dépend de la formation. Chaque page indique ses sessions, dates et lieu. Beaucoup se déroulent en présentiel dans nos locaux à Alger." },
+        "language": { "q": "Dans quelle langue sont assurées les formations ?", "a": "Selon la formation et le formateur, l'enseignement et l'accompagnement sont disponibles en arabe, français, kabyle ou anglais. La langue est précisée sur la page." },
+        "certificate": { "q": "Est-ce que j'obtiens un certificat ?", "a": "Oui. À la fin d'une formation, vous recevez un certificat reconnu par les employeurs en Algérie." }
+      }
+    },
+    "payment": {
+      "title": "Frais & accompagnement",
+      "items": {
+        "cost": { "q": "Combien coûte une formation ?", "a": "Les frais varient selon le programme et sont indiqués ou discutés lors de l'inscription. Postuler est toujours gratuit et sans engagement." },
+        "help": { "q": "Et si j'ai besoin d'aide pour choisir ?", "a": "Contactez-nous via la page contact. Dites-nous votre objectif et votre parcours, on vous orientera vers la bonne formation." }
+      }
+    }
+  },
+  "cta": {
+    "title": "Une autre question ?",
+    "subtitle": "Envoyez-la — une vraie personne vous répondra.",
+    "button": "Nous contacter"
+  }
+}
