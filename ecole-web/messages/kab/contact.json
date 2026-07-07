@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "Contactez-nous",
-    "description": "Envoyez-nous un message. Nous vous répondrons dans les plus brefs délais."
+    "title": "Nermes-ed",
+    "description": "Azen-aɣ-d izen. Ad k-nermes s wallun."
   },
-  "title": "Contactez-nous",
-  "subtitle": "Une question ? N'hésitez pas à nous contacter. Notre équipe vous répondra rapidement.",
+  "title": "Nermes-ed",
+  "subtitle": "Tesɛiḍ asteqsi? Ur ttaggad ara a d-tnermseḍ. Tarbaɛt-nneɣ ad k-d-terr s tazzla.",
   "info": {
     "address": {
-      "title": "Adresse",
-      "value": "Centre de Formation, Alger, Algérie"
+      "title": "Tansa",
+      "value": "Tanezduɣt n uselmed, Lezzayer Tamanaɣt, Lezzayer"
     },
     "email": {
-      "title": "Email",
+      "title": "Imayl",
       "value": "contact@ecole.dz"
     }
   },
   "form": {
-    "name": "Nom complet",
-    "email": "Adresse e-mail",
-    "subject": "Sujet",
-    "message": "Message",
-    "send": "Envoyer le message",
-    "sending": "Envoi en cours…",
+    "name": "Isem ummid",
+    "email": "Tansa imayl",
+    "subject": "Asentel",
+    "message": "Izen",
+    "send": "Azen izen",
+    "sending": "Askuccu…",
     "success": {
-      "title": "Message envoyé !",
-      "description": "Merci pour votre message. Nous vous répondrons dans les plus brefs délais.",
-      "again": "Envoyer un autre message"
+      "title": "Izen yettwazen!",
+      "description": "Tanemmirt ɣef yizen-ik. Ad k-nermes s wallun.",
+      "again": "Azen izen niḍen"
     }
   }
 }

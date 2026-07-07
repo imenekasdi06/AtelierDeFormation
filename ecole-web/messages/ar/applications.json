@@ -1,25 +1,25 @@
 {
   "form": {
-    "meta": { "title": "Candidature de Formation" },
-    "title": "Formulaire de Candidature",
-    "subtitle": "Candidature pour : {course}",
+    "meta": { "title": "طلب الالتحاق بالتدريب" },
+    "title": "استمارة الترشح",
+    "subtitle": "الترشح لتدريب: {course}",
     "fields": {
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "email": "Adresse e-mail",
-      "phone": "Téléphone",
-      "phoneHint": "Facultatif — ex. +213 555 123 456",
-      "message": "Message / Motivation",
-      "messageHint": "Décrivez brièvement votre motivation"
+      "firstName": "الاسم الأول",
+      "lastName": "اللقب",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "phoneHint": "اختياري — مثال: 456 123 555 213+",
+      "message": "رسالة / دوافعك",
+      "messageHint": "صف بإيجاز دوافعك للالتحاق"
     },
-    "requiredFields": "Les champs marqués d'un astérisque sont obligatoires.",
-    "submit": "Envoyer ma candidature",
-    "submitting": "Envoi en cours…",
-    "courseNotFound": "La formation demandée est introuvable ou n'est plus disponible.",
+    "requiredFields": "الحقول المميزة بنجمة إلزامية.",
+    "submit": "إرسال ترشحي",
+    "submitting": "جارٍ الإرسال…",
+    "courseNotFound": "التدريب المطلوب غير موجود أو لم يعد متاحاً.",
     "success": {
-      "title": "Candidature envoyée !",
-      "description": "Votre candidature a bien été reçue. Nous vous contacterons dans les plus brefs délais.",
-      "back": "Retour aux formations"
+      "title": "تم إرسال الترشح!",
+      "description": "تم استلام ترشحك بنجاح. سنتواصل معك في أقرب وقت ممكن.",
+      "back": "العودة إلى التدريبات"
     }
   }
 }

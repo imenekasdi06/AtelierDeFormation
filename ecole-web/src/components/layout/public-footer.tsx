@@ -15,9 +15,9 @@ export function PublicFooter() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Brand */}
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2 font-bold text-primary">
+            <Link href="/" className="flex items-center gap-2 font-display font-semibold text-primary">
               <GraduationCap className="h-5 w-5" aria-hidden="true" />
-              <span>École</span>
+              <span className="tracking-tight">École</span>
             </Link>
             <p className="text-sm text-muted-foreground">{t('tagline')}</p>
           </div>

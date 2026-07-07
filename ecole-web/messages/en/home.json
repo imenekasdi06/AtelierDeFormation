@@ -1,32 +1,32 @@
 {
   "meta": {
-    "title": "École — Plateforme de Formation Professionnelle",
-    "description": "Découvrez nos formations professionnelles et inscrivez-vous en ligne."
+    "title": "École — Professional Training Platform",
+    "description": "Discover our professional courses and enroll online."
   },
   "hero": {
-    "badge": "Formations professionnelles certifiantes",
-    "title": "Investissez dans votre avenir professionnel",
-    "subtitle": "Des formations de qualité dispensées par des experts du secteur. Développez vos compétences et accédez à de nouvelles opportunités.",
+    "badge": "Certified professional training",
+    "title": "Invest in your professional future",
+    "subtitle": "Quality courses delivered by industry experts. Build your skills and unlock new opportunities.",
     "cta": {
-      "courses": "Voir les formations",
-      "contact": "Nous contacter"
+      "courses": "Browse courses",
+      "contact": "Contact us"
     }
   },
   "stats": {
-    "ariaLabel": "Statistiques de la plateforme",
-    "courses": { "value": "50+", "label": "Formations disponibles" },
-    "students": { "value": "2000+", "label": "Étudiants formés" },
-    "trainers": { "value": "15+", "label": "Formateurs experts" },
-    "satisfaction": { "value": "97%", "label": "Taux de satisfaction" }
+    "ariaLabel": "Platform statistics",
+    "courses": { "value": "50+", "label": "Courses available" },
+    "students": { "value": "2000+", "label": "Students trained" },
+    "trainers": { "value": "15+", "label": "Expert trainers" },
+    "satisfaction": { "value": "97%", "label": "Satisfaction rate" }
   },
   "featured": {
-    "title": "Formations à la une",
-    "subtitle": "Découvrez nos formations les plus populaires",
-    "viewAll": "Voir toutes les formations"
+    "title": "Featured courses",
+    "subtitle": "Discover our most popular courses",
+    "viewAll": "View all courses"
   },
   "cta": {
-    "title": "Prêt à lancer votre carrière ?",
-    "subtitle": "Rejoignez des milliers d'apprenants qui ont transformé leur avenir avec nos formations.",
-    "button": "Découvrir nos formations"
+    "title": "Ready to launch your career?",
+    "subtitle": "Join thousands of learners who have transformed their future with our courses.",
+    "button": "Discover our courses"
   }
 }

@@ -1,324 +1,324 @@
 {
   "nav": {
-    "ariaLabel": "Barre latérale d'administration",
-    "mainNav": "Navigation principale admin",
-    "openSidebar": "Ouvrir la barre latérale",
-    "closeSidebar": "Fermer la barre latérale",
-    "dashboard": "Tableau de bord",
-    "courses": "Formations",
-    "categories": "Catégories",
-    "sessions": "Sessions",
-    "groups": "Groupes",
-    "trainers": "Formateurs",
-    "applications": "Candidatures",
-    "contact": "Messages",
-    "settings": "Paramètres",
-    "logout": "Déconnexion"
+    "ariaLabel": "الشريط الجانبي للإدارة",
+    "mainNav": "التنقل الرئيسي للإدارة",
+    "openSidebar": "فتح الشريط الجانبي",
+    "closeSidebar": "إغلاق الشريط الجانبي",
+    "dashboard": "لوحة التحكم",
+    "courses": "التدريبات",
+    "categories": "الفئات",
+    "sessions": "الدورات",
+    "groups": "المجموعات",
+    "trainers": "المدربون",
+    "applications": "الترشحات",
+    "contact": "الرسائل",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج"
   },
   "dashboard": {
-    "meta": { "title": "Tableau de bord" },
-    "title": "Tableau de bord",
-    "subtitle": "Vue d'ensemble de la plateforme",
+    "meta": { "title": "لوحة التحكم" },
+    "title": "لوحة التحكم",
+    "subtitle": "نظرة عامة على المنصة",
     "kpi": {
-      "ariaLabel": "Indicateurs clés de performance",
-      "applications": "Candidatures",
-      "courses": "Formations",
-      "upcomingSessions": "Sessions à venir",
-      "trainers": "Formateurs"
+      "ariaLabel": "مؤشرات الأداء الرئيسية",
+      "applications": "الترشحات",
+      "courses": "التدريبات",
+      "upcomingSessions": "الدورات القادمة",
+      "trainers": "المدربون"
     },
     "recentApplications": {
-      "title": "Candidatures récentes",
-      "viewAll": "Voir tout",
-      "empty": "Aucune candidature reçue.",
-      "error": "Impossible de charger les candidatures."
+      "title": "أحدث الترشحات",
+      "viewAll": "عرض الكل",
+      "empty": "لم يتم استلام أي ترشح بعد.",
+      "error": "تعذّر تحميل الترشحات."
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "قيد الانتظار",
+      "reviewed": "تمت المراجعة",
+      "accepted": "مقبول",
+      "rejected": "مرفوض"
     }
   },
   "courses": {
-    "meta": { "title": "Gestion des formations" },
-    "title": "Formations",
-    "subtitle": "Gérez le catalogue de formations",
-    "create": "Nouvelle formation",
-    "editTitle": "Modifier la formation",
-    "formSubtitle": "Renseignez les informations générales et les traductions de la formation.",
-    "created": "Formation créée.",
-    "updated": "Formation mise à jour.",
+    "meta": { "title": "إدارة التدريبات" },
+    "title": "التدريبات",
+    "subtitle": "إدارة كتالوج التدريبات",
+    "create": "تدريب جديد",
+    "editTitle": "تعديل التدريب",
+    "formSubtitle": "أدخل المعلومات العامة وترجمات التدريب.",
+    "created": "تم إنشاء التدريب.",
+    "updated": "تم تحديث التدريب.",
     "search": {
-      "placeholder": "Rechercher…",
-      "ariaLabel": "Rechercher des formations"
+      "placeholder": "بحث…",
+      "ariaLabel": "البحث في التدريبات"
     },
     "levels": {
-      "BEGINNER": "Débutant",
-      "INTERMEDIATE": "Intermédiaire",
-      "ADVANCED": "Avancé"
+      "BEGINNER": "مبتدئ",
+      "INTERMEDIATE": "متوسط",
+      "ADVANCED": "متقدم"
     },
     "form": {
-      "generalSection": "Informations générales",
-      "translationsSection": "Traductions",
-      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
-      "slug": "Slug",
-      "durationHours": "Durée (heures)",
-      "category": "Catégorie",
-      "categoryPlaceholder": "Sélectionnez une catégorie",
-      "noCategory": "Aucune catégorie",
-      "level": "Niveau",
-      "levelPlaceholder": "Sélectionnez un niveau",
-      "noLevel": "Non spécifié",
-      "isPublished": "Publiée",
+      "generalSection": "المعلومات العامة",
+      "translationsSection": "الترجمات",
+      "translationsHint": "الفرنسية مطلوبة. يمكن استكمال باقي اللغات لاحقاً.",
+      "slug": "المعرف",
+      "durationHours": "المدة (ساعات)",
+      "category": "الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "noCategory": "بدون فئة",
+      "level": "المستوى",
+      "levelPlaceholder": "اختر مستوى",
+      "noLevel": "غير محدد",
+      "isPublished": "منشور",
       "fields": {
-        "title": "Titre",
-        "description": "Description",
-        "objectives": "Objectifs",
-        "prerequisites": "Prérequis"
+        "title": "العنوان",
+        "description": "الوصف",
+        "objectives": "الأهداف",
+        "prerequisites": "المتطلبات السابقة"
       },
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…"
     },
     "columns": {
-      "title": "Titre",
-      "sessions": "Sessions",
-      "status": "Statut",
-      "actions": "Actions"
+      "title": "العنوان",
+      "sessions": "الدورات",
+      "status": "الحالة",
+      "actions": "الإجراءات"
     },
     "status": {
-      "published": "Publiée",
-      "draft": "Brouillon"
+      "published": "منشور",
+      "draft": "مسودة"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer",
-      "publish": "Publier",
-      "unpublish": "Dépublier"
+      "edit": "تعديل",
+      "delete": "حذف",
+      "publish": "نشر",
+      "unpublish": "إلغاء النشر"
     },
-    "published": "Formation \"{title}\" publiée.",
-    "unpublished": "Formation \"{title}\" dépubliée.",
-    "deleted": "Formation supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette formation ? Cette action est irréversible.",
-    "tableAriaLabel": "Tableau des formations",
+    "published": "تم نشر التدريب \"{title}\".",
+    "unpublished": "تم إلغاء نشر التدريب \"{title}\".",
+    "deleted": "تم حذف التدريب.",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا التدريب؟ لا يمكن التراجع عن هذا الإجراء.",
+    "tableAriaLabel": "جدول التدريبات",
     "empty": {
-      "title": "Aucune formation",
-      "description": "Créez votre première formation pour commencer."
+      "title": "لا يوجد أي تدريب",
+      "description": "أنشئ تدريبك الأول للبدء."
     },
-    "error": "Impossible de charger les formations."
+    "error": "تعذّر تحميل التدريبات."
   },
   "applications": {
-    "meta": { "title": "Candidatures" },
-    "title": "Candidatures",
-    "subtitle": "Gérez les demandes d'inscription",
-    "search": { "placeholder": "Rechercher par nom ou email…" },
+    "meta": { "title": "الترشحات" },
+    "title": "الترشحات",
+    "subtitle": "إدارة طلبات الالتحاق",
+    "search": { "placeholder": "البحث بالاسم أو البريد الإلكتروني…" },
     "filters": {
-      "status": "Statut",
-      "allStatuses": "Tous les statuts"
+      "status": "الحالة",
+      "allStatuses": "كل الحالات"
     },
     "columns": {
-      "applicant": "Candidat",
-      "course": "Formation",
-      "status": "Statut",
-      "date": "Date",
-      "actions": "Actions"
+      "applicant": "المترشح",
+      "course": "التدريب",
+      "status": "الحالة",
+      "date": "التاريخ",
+      "actions": "الإجراءات"
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "قيد الانتظار",
+      "reviewed": "تمت المراجعة",
+      "accepted": "مقبول",
+      "rejected": "مرفوض"
     },
     "actions": {
-      "reviewed": "Examiner",
-      "accepted": "Accepter",
-      "rejected": "Refuser",
-      "final": "Terminée"
+      "reviewed": "مراجعة",
+      "accepted": "قبول",
+      "rejected": "رفض",
+      "final": "منتهي"
     },
-    "statusUpdated": "Statut mis à jour : {status}",
-    "tableAriaLabel": "Tableau des candidatures",
+    "statusUpdated": "تم تحديث الحالة: {status}",
+    "tableAriaLabel": "جدول الترشحات",
     "empty": {
-      "title": "Aucune candidature",
-      "description": "Les candidatures apparaîtront ici."
+      "title": "لا توجد ترشحات",
+      "description": "ستظهر الترشحات هنا."
     },
-    "error": "Impossible de charger les candidatures."
+    "error": "تعذّر تحميل الترشحات."
   },
   "groups": {
-    "title": "Groupes",
-    "subtitle": "Gérez les groupes d'étudiants par session",
-    "create": "Nouveau groupe",
-    "createDescription": "Créez un groupe rattaché à une session existante.",
-    "created": "Groupe créé.",
-    "deleted": "Groupe supprimé.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce groupe ? Cette action est irréversible.",
-    "enrolled": "Candidat inscrit avec succès.",
-    "tableAriaLabel": "Tableau des groupes",
+    "title": "المجموعات",
+    "subtitle": "إدارة مجموعات المتدربين حسب الدورة",
+    "create": "مجموعة جديدة",
+    "createDescription": "أنشئ مجموعة مرتبطة بدورة موجودة.",
+    "created": "تم إنشاء المجموعة.",
+    "deleted": "تم حذف المجموعة.",
+    "deleteConfirm": "هل أنت متأكد من حذف هذه المجموعة؟ لا يمكن التراجع عن هذا الإجراء.",
+    "enrolled": "تم تسجيل المترشح بنجاح.",
+    "tableAriaLabel": "جدول المجموعات",
     "columns": {
-      "name": "Groupe",
-      "course": "Formation",
-      "session": "Session",
-      "capacity": "Effectif",
-      "actions": "Actions"
+      "name": "المجموعة",
+      "course": "التدريب",
+      "session": "الدورة",
+      "capacity": "العدد",
+      "actions": "الإجراءات"
     },
     "actions": {
-      "enroll": "Inscrire un candidat",
-      "delete": "Supprimer"
+      "enroll": "تسجيل مترشح",
+      "delete": "حذف"
     },
     "form": {
-      "session": "Session",
-      "sessionPlaceholder": "Sélectionnez une session",
-      "name": "Nom du groupe",
-      "capacity": "Capacité",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "session": "الدورة",
+      "sessionPlaceholder": "اختر دورة",
+      "name": "اسم المجموعة",
+      "capacity": "السعة",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…"
     },
-    "enrollTitle": "Inscrire dans « {name} »",
-    "enrollDescription": "Seules les candidatures acceptées et non encore inscrites sont proposées.",
+    "enrollTitle": "التسجيل في \"{name}\"",
+    "enrollDescription": "تُعرض فقط الترشحات المقبولة وغير المسجلة بعد.",
     "noEligible": {
-      "title": "Aucune candidature éligible",
-      "description": "Aucune candidature acceptée en attente d'inscription pour cette formation."
+      "title": "لا توجد ترشحات مؤهلة",
+      "description": "لا توجد ترشحات مقبولة بانتظار التسجيل لهذا التدريب."
     },
     "empty": {
-      "title": "Aucun groupe",
-      "description": "Créez votre premier groupe pour commencer."
+      "title": "لا توجد مجموعات",
+      "description": "أنشئ مجموعتك الأولى للبدء."
     },
-    "error": "Impossible de charger les groupes."
+    "error": "تعذّر تحميل المجموعات."
   },
   "categories": {
-    "title": "Catégories",
-    "subtitle": "Organisez les formations par catégorie",
-    "create": "Nouvelle catégorie",
-    "edit": "Modifier la catégorie",
-    "createDescription": "Une catégorie doit avoir un nom dans chacune des 4 langues.",
-    "created": "Catégorie créée.",
-    "updated": "Catégorie mise à jour.",
-    "deleted": "Catégorie supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette catégorie ? Cette action est irréversible.",
-    "search": { "placeholder": "Rechercher…" },
-    "tableAriaLabel": "Tableau des catégories",
+    "title": "الفئات",
+    "subtitle": "نظّم التدريبات حسب الفئة",
+    "create": "فئة جديدة",
+    "edit": "تعديل الفئة",
+    "createDescription": "يجب أن يكون للفئة اسم في كل واحدة من اللغات الأربع.",
+    "created": "تم إنشاء الفئة.",
+    "updated": "تم تحديث الفئة.",
+    "deleted": "تم حذف الفئة.",
+    "deleteConfirm": "هل أنت متأكد من حذف هذه الفئة؟ لا يمكن التراجع عن هذا الإجراء.",
+    "search": { "placeholder": "بحث…" },
+    "tableAriaLabel": "جدول الفئات",
     "columns": {
-      "name": "Nom",
-      "slug": "Slug",
-      "courses": "Formations",
-      "actions": "Actions"
+      "name": "الاسم",
+      "slug": "المعرف",
+      "courses": "التدريبات",
+      "actions": "الإجراءات"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "تعديل",
+      "delete": "حذف"
     },
     "form": {
-      "slug": "Slug",
-      "sortOrder": "Ordre d'affichage",
-      "translations": "Traductions",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "slug": "المعرف",
+      "sortOrder": "ترتيب العرض",
+      "translations": "الترجمات",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…"
     },
     "empty": {
-      "title": "Aucune catégorie",
-      "description": "Créez votre première catégorie pour commencer."
+      "title": "لا توجد فئات",
+      "description": "أنشئ فئتك الأولى للبدء."
     },
-    "error": "Impossible de charger les catégories."
+    "error": "تعذّر تحميل الفئات."
   },
   "sessions": {
-    "title": "Sessions",
-    "subtitle": "Planifiez les sessions des formations",
-    "create": "Nouvelle session",
-    "edit": "Modifier la session",
-    "createDescription": "Une session appartient à une formation et peut avoir un formateur assigné.",
-    "created": "Session créée.",
-    "updated": "Session mise à jour.",
-    "deleted": "Session supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette session ? Cette action est irréversible.",
-    "noTrainer": "Aucun formateur",
-    "tableAriaLabel": "Tableau des sessions",
+    "title": "الدورات",
+    "subtitle": "جدولة دورات التدريبات",
+    "create": "دورة جديدة",
+    "edit": "تعديل الدورة",
+    "createDescription": "تنتمي الدورة إلى تدريب واحد ويمكن أن يُسند إليها مدرب.",
+    "created": "تم إنشاء الدورة.",
+    "updated": "تم تحديث الدورة.",
+    "deleted": "تم حذف الدورة.",
+    "deleteConfirm": "هل أنت متأكد من حذف هذه الدورة؟ لا يمكن التراجع عن هذا الإجراء.",
+    "noTrainer": "بدون مدرب",
+    "tableAriaLabel": "جدول الدورات",
     "columns": {
-      "course": "Formation",
-      "trainer": "Formateur",
-      "startDate": "Début",
-      "capacity": "Capacité",
-      "status": "Statut",
-      "actions": "Actions"
+      "course": "التدريب",
+      "trainer": "المدرب",
+      "startDate": "البداية",
+      "capacity": "السعة",
+      "status": "الحالة",
+      "actions": "الإجراءات"
     },
     "status": {
-      "published": "Publiée",
-      "draft": "Brouillon"
+      "published": "منشورة",
+      "draft": "مسودة"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "تعديل",
+      "delete": "حذف"
     },
     "form": {
-      "course": "Formation",
-      "coursePlaceholder": "Sélectionnez une formation",
-      "trainer": "Formateur",
-      "trainerPlaceholder": "Sélectionnez un formateur",
-      "noTrainer": "Aucun formateur",
-      "startDate": "Date de début",
-      "endDate": "Date de fin",
-      "capacity": "Capacité",
-      "location": "Lieu",
-      "isPublished": "Publiée",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "course": "التدريب",
+      "coursePlaceholder": "اختر تدريباً",
+      "trainer": "المدرب",
+      "trainerPlaceholder": "اختر مدرباً",
+      "noTrainer": "بدون مدرب",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "capacity": "السعة",
+      "location": "المكان",
+      "isPublished": "منشورة",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…"
     },
     "empty": {
-      "title": "Aucune session",
-      "description": "Créez votre première session pour commencer."
+      "title": "لا توجد دورات",
+      "description": "أنشئ دورتك الأولى للبدء."
     },
-    "error": "Impossible de charger les sessions."
+    "error": "تعذّر تحميل الدورات."
   },
   "trainers": {
-    "title": "Formateurs",
-    "create": "Nouveau formateur",
-    "editTitle": "Modifier le formateur",
-    "formSubtitle": "Renseignez les informations du compte et les traductions du profil.",
-    "created": "Formateur créé.",
-    "updated": "Formateur mis à jour.",
-    "deleted": "Formateur supprimé.",
-    "deleteConfirm": "Confirmer la suppression du formateur ?",
+    "title": "المدربون",
+    "create": "مدرب جديد",
+    "editTitle": "تعديل المدرب",
+    "formSubtitle": "أدخل معلومات الحساب وترجمات الملف الشخصي.",
+    "created": "تم إنشاء المدرب.",
+    "updated": "تم تحديث المدرب.",
+    "deleted": "تم حذف المدرب.",
+    "deleteConfirm": "تأكيد حذف المدرب؟",
     "status": {
-      "published": "Publié",
-      "draft": "Brouillon"
+      "published": "منشور",
+      "draft": "مسودة"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "تعديل",
+      "delete": "حذف"
     },
     "photo": {
-      "upload": "Changer la photo",
-      "hint": "JPEG, PNG ou WebP, 2 Mo maximum.",
-      "uploaded": "Photo mise à jour.",
-      "invalidType": "Seuls les formats JPEG, PNG et WebP sont autorisés.",
-      "tooLarge": "Le fichier dépasse la limite de 2 Mo."
+      "upload": "تغيير الصورة",
+      "hint": "JPEG أو PNG أو WebP، بحد أقصى 2 ميغابايت.",
+      "uploaded": "تم تحديث الصورة.",
+      "invalidType": "الصيغ المسموح بها هي JPEG وPNG وWebP فقط.",
+      "tooLarge": "حجم الملف يتجاوز حد 2 ميغابايت."
     },
     "form": {
-      "accountSection": "Compte du formateur",
-      "accountHint": "Ces informations créent le compte de connexion du formateur et ne peuvent plus être modifiées après création.",
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "email": "Email",
-      "password": "Mot de passe",
-      "passwordHint": "Au moins 8 caractères, avec une majuscule et un chiffre.",
-      "profileSection": "Profil",
-      "isPublished": "Publié sur le site public",
-      "translationsSection": "Traductions",
-      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
+      "accountSection": "حساب المدرب",
+      "accountHint": "تُنشئ هذه المعلومات حساب دخول المدرب ولا يمكن تعديلها بعد الإنشاء.",
+      "firstName": "الاسم الأول",
+      "lastName": "اللقب",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "passwordHint": "8 أحرف على الأقل، مع حرف كبير ورقم واحد.",
+      "profileSection": "الملف الشخصي",
+      "isPublished": "منشور على الموقع العام",
+      "translationsSection": "الترجمات",
+      "translationsHint": "الفرنسية مطلوبة. يمكن استكمال باقي اللغات لاحقاً.",
       "fields": {
-        "displayName": "Nom affiché",
-        "title": "Titre / spécialité",
-        "bio": "Biographie"
+        "displayName": "الاسم المعروض",
+        "title": "اللقب / التخصص",
+        "bio": "السيرة الذاتية"
       },
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…"
     },
     "empty": {
-      "title": "Aucun formateur",
-      "description": "Créez votre premier formateur pour commencer."
+      "title": "لا يوجد مدربون",
+      "description": "أنشئ ملف مدربك الأول للبدء."
     },
-    "error": "Impossible de charger les formateurs."
+    "error": "تعذّر تحميل المدربين."
   }
 }

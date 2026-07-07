@@ -1,15 +1,15 @@
 {
   "list": {
     "meta": {
-      "title": "Nos Formateurs",
-      "description": "Rencontrez notre équipe de formateurs experts."
+      "title": "Imselmaden-nneɣ",
+      "description": "Issin-d tarbaɛt-nneɣ n imselmaden yesnen taẓuri-nsen."
     },
-    "title": "Nos Formateurs",
-    "subtitle": "Des experts du secteur passionnés par la transmission du savoir.",
+    "title": "Imselmaden-nneɣ",
+    "subtitle": "Imusnawen deg wannar-nsen, ttmeslayen-d s wallun ɣef tmusni-nsen.",
     "empty": {
-      "title": "Aucun formateur disponible",
-      "description": "Revenez bientôt pour découvrir notre équipe."
+      "title": "Ulac aselmad ara yilin",
+      "description": "Uɣal-d ɣer da mba3d akken ad twaliḍ tarbaɛt-nneɣ."
     },
-    "error": "Impossible de charger les formateurs."
+    "error": "Ur yezmir ara ad d-yali usali n imselmaden."
   }
 }

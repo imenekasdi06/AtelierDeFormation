@@ -28,9 +28,9 @@ export function PublicHeader() {
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-primary">
+        <Link href="/" className="flex items-center gap-2 font-display font-semibold text-primary">
           <GraduationCap className="h-6 w-6" aria-hidden="true" />
-          <span className="text-lg">École</span>
+          <span className="text-lg tracking-tight">École</span>
         </Link>
 
         {/* Desktop nav */}

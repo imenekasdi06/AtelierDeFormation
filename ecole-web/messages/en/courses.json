@@ -1,47 +1,47 @@
 {
   "list": {
     "meta": {
-      "title": "Toutes les Formations",
-      "description": "Parcourez notre catalogue de formations professionnelles."
+      "title": "All Courses",
+      "description": "Browse our catalog of professional courses."
     },
-    "title": "Nos Formations",
-    "subtitle": "Découvrez notre catalogue de formations professionnelles et développez vos compétences.",
+    "title": "Our Courses",
+    "subtitle": "Discover our catalog of professional courses and build your skills.",
     "search": {
-      "placeholder": "Rechercher une formation…",
-      "ariaLabel": "Rechercher dans les formations"
+      "placeholder": "Search for a course…",
+      "ariaLabel": "Search courses"
     },
     "filters": {
-      "category": "Catégorie",
-      "allCategories": "Toutes les catégories",
-      "level": "Niveau",
-      "allLevels": "Tous les niveaux",
-      "reset": "Réinitialiser"
+      "category": "Category",
+      "allCategories": "All categories",
+      "level": "Level",
+      "allLevels": "All levels",
+      "reset": "Reset"
     },
-    "results": "{count, plural, =0 {Aucune formation} one {# formation} other {# formations}}",
-    "viewDetails": "Voir les détails",
+    "results": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
+    "viewDetails": "View details",
     "empty": {
-      "title": "Aucune formation trouvée",
-      "description": "Essayez d'ajuster vos filtres ou d'effectuer une autre recherche."
+      "title": "No courses found",
+      "description": "Try adjusting your filters or search terms."
     },
-    "error": "Impossible de charger les formations. Veuillez réessayer."
+    "error": "Unable to load courses. Please try again."
   },
   "detail": {
-    "meta": { "title": "Détail de la formation" },
-    "duration": "{hours} heures",
-    "sessions": "{count, plural, =0 {Aucune session} one {# session} other {# sessions}}",
-    "objectives": "Objectifs",
-    "prerequisites": "Prérequis",
-    "apply": "Postuler à cette formation",
-    "upcomingSessions": "Sessions disponibles",
-    "noSessions": "Aucune session programmée pour le moment.",
-    "sessionEnd": "Au {date}",
-    "capacity": "{count} places",
-    "error": "Impossible de charger cette formation.",
-    "notFound": "Formation introuvable."
+    "meta": { "title": "Course details" },
+    "duration": "{hours} hours",
+    "sessions": "{count, plural, =0 {No sessions} one {# session} other {# sessions}}",
+    "objectives": "Objectives",
+    "prerequisites": "Prerequisites",
+    "apply": "Apply for this course",
+    "upcomingSessions": "Available sessions",
+    "noSessions": "No sessions scheduled at this time.",
+    "sessionEnd": "Until {date}",
+    "capacity": "{count} spots",
+    "error": "Unable to load this course.",
+    "notFound": "Course not found."
   },
   "levels": {
-    "beginner": "Débutant",
-    "intermediate": "Intermédiaire",
-    "advanced": "Avancé"
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   }
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Outfit, Noto_Sans_Arabic } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'sonner';
 import { ReduxProvider } from '@/components/providers/redux-provider';
 import { routing } from '@/i18n/routing';
@@ -12,6 +11,18 @@ import '@/styles/globals.css';
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ['arabic'],
+  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -40,8 +51,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const isRtl = RTL_LOCALES.includes(locale as 'ar');
 
   return (
-    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
-      <body className={inter.variable}>
+    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'}>
+      <body className={`${inter.variable} ${outfit.variable} ${notoSansArabic.variable}`}>
         {/* Skip to main content for accessibility */}
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -49,19 +60,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
         <ReduxProvider>
           <NextIntlClientProvider messages={messages}>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="light"
-              enableSystem
-              disableTransitionOnChange
-            >
-              {children}
-              <Toaster
-                position={isRtl ? 'top-left' : 'top-right'}
-                richColors
-                closeButton
-              />
-            </ThemeProvider>
+            {children}
+            <Toaster
+              position={isRtl ? 'top-left' : 'top-right'}
+              richColors
+              closeButton
+            />
           </NextIntlClientProvider>
         </ReduxProvider>
       </body>

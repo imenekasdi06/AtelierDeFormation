@@ -1,44 +1,73 @@
 {
   "courseId": {
-    "required": "Veuillez sélectionner une formation."
+    "required": "Ttxil-k fren aselmed."
   },
   "firstName": {
-    "min": "Le prénom doit contenir au moins 2 caractères."
+    "min": "Isem ilaq ad yesɛu ugar n snat n tsekkilin."
   },
   "lastName": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "Ism n twacult ilaq ad yesɛu ugar n snat n tsekkilin."
   },
   "email": {
-    "invalid": "Veuillez saisir une adresse e-mail valide."
+    "invalid": "Ttxil-k sekcem tansa n imayl tameɣtut."
   },
   "phone": {
-    "min": "Le numéro de téléphone est trop court.",
-    "pattern": "Format de numéro de téléphone invalide."
+    "min": "Uṭṭun n tilifun mecṭuḥ aṭas.",
+    "pattern": "Amasal n uṭṭun n tilifun d arameɣtu."
   },
   "message": {
-    "min": "Le message doit contenir au moins 10 caractères."
+    "min": "Izen ilaq ad yesɛu ugar n 10 n tsekkilin."
   },
   "name": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "Isem ilaq ad yesɛu ugar n snat n tsekkilin.",
+    "required": "Isem ittwasra.",
+    "max": "Isem ur ilaq ara ad yɛeddi 100 n tsekkilin."
+  },
+  "sessionId": {
+    "required": "Ttxil-k fren tiɣimit."
+  },
+  "startDate": {
+    "required": "Azemz n tazwara ittwasra."
+  },
+  "endDate": {
+    "required": "Azemz n tagara ittwasra.",
+    "afterStart": "Azemz n tagara ilaq ad yili deffir azemz n tazwara."
+  },
+  "location": {
+    "max": "Adig ɣezzif aṭas."
+  },
+  "capacity": {
+    "min": "Talast tesra ad tili xersum 1.",
+    "max": "Talast ɣezzift aṭas."
+  },
+  "categoryName": {
+    "min": "Isem n taggayt ilaq ad yesɛu ugar n snat n tsekkilin.",
+    "max": "Isem n taggayt ɣezzif aṭas."
   },
   "subject": {
-    "min": "Le sujet doit contenir au moins 3 caractères."
+    "min": "Asentel ilaq ad yesɛu ugar n 3 n tsekkilin."
   },
   "slug": {
-    "min": "Le slug doit contenir au moins 3 caractères.",
-    "max": "Le slug est trop long.",
-    "pattern": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets."
+    "min": "Aẓayer ilaq ad yesɛu ugar n 3 n tsekkilin.",
+    "max": "Aẓayer ɣezzif aṭas.",
+    "pattern": "Aẓayer yezmer kan ad yesɛu isekkilen imecṭuḥ, izwilen d yizirigen."
   },
   "title": {
-    "min": "Le titre doit contenir au moins 2 caractères."
+    "min": "Azwel ilaq ad yesɛu ugar n snat n tsekkilin.",
+    "max": "Azwel ɣezzif aṭas."
   },
   "description": {
-    "min": "La description doit contenir au moins 10 caractères."
+    "min": "Aglam ilaq ad yesɛu ugar n 10 n tsekkilin.",
+    "max": "Aglam ɣezzif aṭas."
   },
   "translations": {
-    "required": "Au moins une traduction est requise."
+    "required": "Tesriḍ xersum yiwet n tsuqilt."
   },
   "password": {
-    "required": "Le mot de passe est requis."
+    "required": "Awal uffir ittwasra.",
+    "strength": "Awal uffir ilaq ad yesɛu xersum 8 n tsekkilin, d useklu ameqqran akked yiwen wuṭṭun."
+  },
+  "bio": {
+    "max": "Tawuri tudert ɣezzfet aṭas."
   }
 }

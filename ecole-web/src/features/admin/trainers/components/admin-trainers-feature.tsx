@@ -18,6 +18,7 @@ import Image from 'next/image';
 
 export function AdminTrainersFeature() {
   const t = useTranslations('admin.trainers');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const [page, setPage] = useState(1);
 
@@ -33,14 +34,14 @@ export function AdminTrainersFeature() {
       await deleteTrainer(id).unwrap();
       toast.success(t('deleted'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
         <Button asChild>
           <Link href="/admin/trainers/new">
             <Plus className="h-4 w-4" aria-hidden="true" />

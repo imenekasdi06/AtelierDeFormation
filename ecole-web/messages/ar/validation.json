@@ -1,44 +1,73 @@
 {
   "courseId": {
-    "required": "Veuillez sélectionner une formation."
+    "required": "يرجى اختيار تدريب."
   },
   "firstName": {
-    "min": "Le prénom doit contenir au moins 2 caractères."
+    "min": "يجب أن يتكون الاسم الأول من حرفين على الأقل."
   },
   "lastName": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "يجب أن يتكون اللقب من حرفين على الأقل."
   },
   "email": {
-    "invalid": "Veuillez saisir une adresse e-mail valide."
+    "invalid": "يرجى إدخال عنوان بريد إلكتروني صالح."
   },
   "phone": {
-    "min": "Le numéro de téléphone est trop court.",
-    "pattern": "Format de numéro de téléphone invalide."
+    "min": "رقم الهاتف قصير جداً.",
+    "pattern": "صيغة رقم الهاتف غير صالحة."
   },
   "message": {
-    "min": "Le message doit contenir au moins 10 caractères."
+    "min": "يجب أن تتكون الرسالة من 10 أحرف على الأقل."
   },
   "name": {
-    "min": "Le nom doit contenir au moins 2 caractères."
+    "min": "يجب أن يتكون الاسم من حرفين على الأقل.",
+    "required": "الاسم مطلوب.",
+    "max": "يجب ألا يتجاوز الاسم 100 حرف."
+  },
+  "sessionId": {
+    "required": "يرجى اختيار دورة."
+  },
+  "startDate": {
+    "required": "تاريخ البداية مطلوب."
+  },
+  "endDate": {
+    "required": "تاريخ النهاية مطلوب.",
+    "afterStart": "يجب أن يكون تاريخ النهاية بعد تاريخ البداية."
+  },
+  "location": {
+    "max": "المكان طويل جداً."
+  },
+  "capacity": {
+    "min": "يجب أن تكون السعة 1 على الأقل.",
+    "max": "السعة مرتفعة جداً."
+  },
+  "categoryName": {
+    "min": "يجب أن يتكون اسم الفئة من حرفين على الأقل.",
+    "max": "اسم الفئة طويل جداً."
   },
   "subject": {
-    "min": "Le sujet doit contenir au moins 3 caractères."
+    "min": "يجب أن يتكون الموضوع من 3 أحرف على الأقل."
   },
   "slug": {
-    "min": "Le slug doit contenir au moins 3 caractères.",
-    "max": "Le slug est trop long.",
-    "pattern": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets."
+    "min": "يجب أن يتكون المعرف من 3 أحرف على الأقل.",
+    "max": "المعرف طويل جداً.",
+    "pattern": "لا يمكن أن يحتوي المعرف إلا على أحرف لاتينية صغيرة وأرقام وشرطات."
   },
   "title": {
-    "min": "Le titre doit contenir au moins 2 caractères."
+    "min": "يجب أن يتكون العنوان من حرفين على الأقل.",
+    "max": "العنوان طويل جداً."
   },
   "description": {
-    "min": "La description doit contenir au moins 10 caractères."
+    "min": "يجب أن يتكون الوصف من 10 أحرف على الأقل.",
+    "max": "الوصف طويل جداً."
   },
   "translations": {
-    "required": "Au moins une traduction est requise."
+    "required": "يجب توفير ترجمة واحدة على الأقل."
   },
   "password": {
-    "required": "Le mot de passe est requis."
+    "required": "كلمة المرور مطلوبة.",
+    "strength": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل، وتحتوي على حرف كبير ورقم واحد على الأقل."
+  },
+  "bio": {
+    "max": "السيرة الذاتية طويلة جداً."
   }
 }

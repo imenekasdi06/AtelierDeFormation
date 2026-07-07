@@ -1,10 +1,10 @@
 {
-  "mainLabel": "Navigation principale",
-  "mobileLabel": "Navigation mobile",
-  "openMenu": "Ouvrir le menu",
-  "closeMenu": "Fermer le menu",
-  "home": "Accueil",
-  "courses": "Formations",
-  "trainers": "Formateurs",
-  "contact": "Contact"
+  "mainLabel": "Tunigin tagejdant",
+  "mobileLabel": "Tunigin n usatal",
+  "openMenu": "Ldi umuɣ",
+  "closeMenu": "Mdel umuɣ",
+  "home": "Asebter agejdan",
+  "courses": "Iselmaden",
+  "trainers": "Imselmaden",
+  "contact": "Anermis"
 }

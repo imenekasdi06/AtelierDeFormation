@@ -1,6 +1,7 @@
 /**
  * Redux store configuration.
  * Combines all RTK Query API slices and manages middleware.
+ * Auth token/user state lives in the Zustand store (`@/store/slices/auth-store`), not here.
  */
 import { configureStore } from '@reduxjs/toolkit';
 import { authApi } from './api/auth-api';
@@ -12,33 +13,8 @@ import { trainersApi } from './api/trainers-api';
 import { applicationsApi } from './api/applications-api';
 import { contactApi } from './api/contact-api';
 
-// ─── Auth state slice (for token storage in memory) ──────────
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-
-interface AuthSliceState {
-  accessToken: string | null;
-}
-
-const authSlice = createSlice({
-  name: 'auth',
-  initialState: { accessToken: null } as AuthSliceState,
-  reducers: {
-    setAccessToken: (state, action: PayloadAction<string>) => {
-      state.accessToken = action.payload;
-    },
-    clearAccessToken: (state) => {
-      state.accessToken = null;
-    },
-  },
-});
-
-export const { setAccessToken, clearAccessToken } = authSlice.actions;
-
-// ─── Store ────────────────────────────────────────────────────
-
 export const store = configureStore({
   reducer: {
-    auth: authSlice.reducer,
     [authApi.reducerPath]: authApi.reducer,
     [categoriesApi.reducerPath]: categoriesApi.reducer,
     [coursesApi.reducerPath]: coursesApi.reducer,

@@ -1,324 +1,324 @@
 {
   "nav": {
-    "ariaLabel": "Barre latérale d'administration",
-    "mainNav": "Navigation principale admin",
-    "openSidebar": "Ouvrir la barre latérale",
-    "closeSidebar": "Fermer la barre latérale",
-    "dashboard": "Tableau de bord",
-    "courses": "Formations",
-    "categories": "Catégories",
-    "sessions": "Sessions",
-    "groups": "Groupes",
-    "trainers": "Formateurs",
-    "applications": "Candidatures",
-    "contact": "Messages",
-    "settings": "Paramètres",
-    "logout": "Déconnexion"
+    "ariaLabel": "Afeggag adisan n tedbelt",
+    "mainNav": "Tunigin tagejdant n tedbelt",
+    "openSidebar": "Ldi afeggag adisan",
+    "closeSidebar": "Mdel afeggag adisan",
+    "dashboard": "Tafelwit n usefrek",
+    "courses": "Iselmaden",
+    "categories": "Taggayin",
+    "sessions": "Tiɣimatin",
+    "groups": "Igrawen",
+    "trainers": "Imselmaden",
+    "applications": "Isutar",
+    "contact": "Iznan",
+    "settings": "Iɣewwaren",
+    "logout": "Ffeɣ"
   },
   "dashboard": {
-    "meta": { "title": "Tableau de bord" },
-    "title": "Tableau de bord",
-    "subtitle": "Vue d'ensemble de la plateforme",
+    "meta": { "title": "Tafelwit n usefrek" },
+    "title": "Tafelwit n usefrek",
+    "subtitle": "Timeẓri tamatut n tsrit",
     "kpi": {
-      "ariaLabel": "Indicateurs clés de performance",
-      "applications": "Candidatures",
-      "courses": "Formations",
-      "upcomingSessions": "Sessions à venir",
-      "trainers": "Formateurs"
+      "ariaLabel": "Isulaf igejdanen n tmella",
+      "applications": "Isutar",
+      "courses": "Iselmaden",
+      "upcomingSessions": "Tiɣimatin i d-iteddun",
+      "trainers": "Imselmaden"
     },
     "recentApplications": {
-      "title": "Candidatures récentes",
-      "viewAll": "Voir tout",
-      "empty": "Aucune candidature reçue.",
-      "error": "Impossible de charger les candidatures."
+      "title": "Isutar imaynuten",
+      "viewAll": "Wali akk",
+      "empty": "Ulac asuter i d-yewwḍen ar tura.",
+      "error": "Ur yezmir ara ad d-yali usali n isutar."
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "Yettraju",
+      "reviewed": "Yettwasenqed",
+      "accepted": "Yettwaqbel",
+      "rejected": "Yettwagi"
     }
   },
   "courses": {
-    "meta": { "title": "Gestion des formations" },
-    "title": "Formations",
-    "subtitle": "Gérez le catalogue de formations",
-    "create": "Nouvelle formation",
-    "editTitle": "Modifier la formation",
-    "formSubtitle": "Renseignez les informations générales et les traductions de la formation.",
-    "created": "Formation créée.",
-    "updated": "Formation mise à jour.",
+    "meta": { "title": "Asefrek n iselmaden" },
+    "title": "Iselmaden",
+    "subtitle": "Sefrek tafeṛmast n iselmaden",
+    "create": "Aselmed amaynut",
+    "editTitle": "Beddel aselmed",
+    "formSubtitle": "Sekcem talɣut tamatut d tsuqilin n uselmed.",
+    "created": "Aselmed yettwarna.",
+    "updated": "Aselmed yettwaleqqem.",
     "search": {
-      "placeholder": "Rechercher…",
-      "ariaLabel": "Rechercher des formations"
+      "placeholder": "Nadi…",
+      "ariaLabel": "Nadi deg iselmaden"
     },
     "levels": {
-      "BEGINNER": "Débutant",
-      "INTERMEDIATE": "Intermédiaire",
-      "ADVANCED": "Avancé"
+      "BEGINNER": "Amenzu",
+      "INTERMEDIATE": "Alemmas",
+      "ADVANCED": "Ihi"
     },
     "form": {
-      "generalSection": "Informations générales",
-      "translationsSection": "Traductions",
-      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
+      "generalSection": "Talɣut tamatut",
+      "translationsSection": "Tisuqilin",
+      "translationsHint": "Tafṛansist tettwasra. Tutlayin nniḍen zemrent ad ttwakemmlent ticki.",
       "slug": "Slug",
-      "durationHours": "Durée (heures)",
-      "category": "Catégorie",
-      "categoryPlaceholder": "Sélectionnez une catégorie",
-      "noCategory": "Aucune catégorie",
-      "level": "Niveau",
-      "levelPlaceholder": "Sélectionnez un niveau",
-      "noLevel": "Non spécifié",
-      "isPublished": "Publiée",
+      "durationHours": "Tanzagt (isragen)",
+      "category": "Taggayt",
+      "categoryPlaceholder": "Fren taggayt",
+      "noCategory": "Ulac taggayt",
+      "level": "Aswir",
+      "levelPlaceholder": "Fren aswir",
+      "noLevel": "Ur yettwabeggen ara",
+      "isPublished": "Yeffeɣ-d",
       "fields": {
-        "title": "Titre",
-        "description": "Description",
-        "objectives": "Objectifs",
-        "prerequisites": "Prérequis"
+        "title": "Azwel",
+        "description": "Aglam",
+        "objectives": "Ayen ittwarran",
+        "prerequisites": "Ayen ilaqen uqbel"
       },
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "cancel": "Eǧǧ",
+      "save": "Sekles",
+      "saving": "Askles…"
     },
     "columns": {
-      "title": "Titre",
-      "sessions": "Sessions",
-      "status": "Statut",
-      "actions": "Actions"
+      "title": "Azwel",
+      "sessions": "Tiɣimatin",
+      "status": "Addad",
+      "actions": "Igawaten"
     },
     "status": {
-      "published": "Publiée",
-      "draft": "Brouillon"
+      "published": "Yeffeɣ-d",
+      "draft": "Arewway"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer",
-      "publish": "Publier",
-      "unpublish": "Dépublier"
+      "edit": "Beddel",
+      "delete": "Kkes",
+      "publish": "Sifeɣ",
+      "unpublish": "Kkes tuffɣa"
     },
-    "published": "Formation \"{title}\" publiée.",
-    "unpublished": "Formation \"{title}\" dépubliée.",
-    "deleted": "Formation supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette formation ? Cette action est irréversible.",
-    "tableAriaLabel": "Tableau des formations",
+    "published": "Aselmed \"{title}\" yeffeɣ-d.",
+    "unpublished": "Aselmed \"{title}\" yuɣal d arewway.",
+    "deleted": "Aselmed yettwakkes.",
+    "deleteConfirm": "Tebɣiḍ s tidet ad tekkseḍ aselmed-a? Igi-a ur yezmir ara ad yuɣal ɣer deffir.",
+    "tableAriaLabel": "Tafelwit n iselmaden",
     "empty": {
-      "title": "Aucune formation",
-      "description": "Créez votre première formation pour commencer."
+      "title": "Ulac aselmed",
+      "description": "Rnu aselmed-ik amenzu akken ad tebduḍ."
     },
-    "error": "Impossible de charger les formations."
+    "error": "Ur yezmir ara ad d-yali usali n iselmaden."
   },
   "applications": {
-    "meta": { "title": "Candidatures" },
-    "title": "Candidatures",
-    "subtitle": "Gérez les demandes d'inscription",
-    "search": { "placeholder": "Rechercher par nom ou email…" },
+    "meta": { "title": "Isutar" },
+    "title": "Isutar",
+    "subtitle": "Sefrek isuteren n usekcem",
+    "search": { "placeholder": "Nadi s yisem neɣ imayl…" },
     "filters": {
-      "status": "Statut",
-      "allStatuses": "Tous les statuts"
+      "status": "Addad",
+      "allStatuses": "Akk addaden"
     },
     "columns": {
-      "applicant": "Candidat",
-      "course": "Formation",
-      "status": "Statut",
-      "date": "Date",
-      "actions": "Actions"
+      "applicant": "Amsuter",
+      "course": "Aselmed",
+      "status": "Addad",
+      "date": "Azemz",
+      "actions": "Igawaten"
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "Yettraju",
+      "reviewed": "Yettwasenqed",
+      "accepted": "Yettwaqbel",
+      "rejected": "Yettwagi"
     },
     "actions": {
-      "reviewed": "Examiner",
-      "accepted": "Accepter",
-      "rejected": "Refuser",
-      "final": "Terminée"
+      "reviewed": "Senqed",
+      "accepted": "Qbel",
+      "rejected": "Agi",
+      "final": "Ifukk"
     },
-    "statusUpdated": "Statut mis à jour : {status}",
-    "tableAriaLabel": "Tableau des candidatures",
+    "statusUpdated": "Addad yettwaleqqem: {status}",
+    "tableAriaLabel": "Tafelwit n isutar",
     "empty": {
-      "title": "Aucune candidature",
-      "description": "Les candidatures apparaîtront ici."
+      "title": "Ulac asuter",
+      "description": "Isutar ad d-banen dagi."
     },
-    "error": "Impossible de charger les candidatures."
+    "error": "Ur yezmir ara ad d-yali usali n isutar."
   },
   "groups": {
-    "title": "Groupes",
-    "subtitle": "Gérez les groupes d'étudiants par session",
-    "create": "Nouveau groupe",
-    "createDescription": "Créez un groupe rattaché à une session existante.",
-    "created": "Groupe créé.",
-    "deleted": "Groupe supprimé.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce groupe ? Cette action est irréversible.",
-    "enrolled": "Candidat inscrit avec succès.",
-    "tableAriaLabel": "Tableau des groupes",
+    "title": "Igrawen",
+    "subtitle": "Sefrek igrawen n inelmaden s tɣimit",
+    "create": "Agraw amaynut",
+    "createDescription": "Rnu agraw yeqqnen ɣer tɣimit yellan yakan.",
+    "created": "Agraw yettwarna.",
+    "deleted": "Agraw yettwakkes.",
+    "deleteConfirm": "Tebɣiḍ s tidet ad tekkseḍ agraw-a? Igi-a ur yezmir ara ad yuɣal ɣer deffir.",
+    "enrolled": "Amsuter yettwaseder akken iwata.",
+    "tableAriaLabel": "Tafelwit n igrawen",
     "columns": {
-      "name": "Groupe",
-      "course": "Formation",
-      "session": "Session",
-      "capacity": "Effectif",
-      "actions": "Actions"
+      "name": "Agraw",
+      "course": "Aselmed",
+      "session": "Tiɣimit",
+      "capacity": "Amḍan",
+      "actions": "Igawaten"
     },
     "actions": {
-      "enroll": "Inscrire un candidat",
-      "delete": "Supprimer"
+      "enroll": "Seder amsuter",
+      "delete": "Kkes"
     },
     "form": {
-      "session": "Session",
-      "sessionPlaceholder": "Sélectionnez une session",
-      "name": "Nom du groupe",
-      "capacity": "Capacité",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "session": "Tiɣimit",
+      "sessionPlaceholder": "Fren tiɣimit",
+      "name": "Isem n ugraw",
+      "capacity": "Talast",
+      "cancel": "Eǧǧ",
+      "save": "Sekles",
+      "saving": "Askles…"
     },
-    "enrollTitle": "Inscrire dans « {name} »",
-    "enrollDescription": "Seules les candidatures acceptées et non encore inscrites sont proposées.",
+    "enrollTitle": "Seder ɣer \"{name}\"",
+    "enrollDescription": "Ttwabeggnen kan isutar yettwaqeblen ur nesderi ara.",
     "noEligible": {
-      "title": "Aucune candidature éligible",
-      "description": "Aucune candidature acceptée en attente d'inscription pour cette formation."
+      "title": "Ulac asuter ilaqen",
+      "description": "Ulac asuter yettwaqeblen ittrajun aseder i uselmed-a."
     },
     "empty": {
-      "title": "Aucun groupe",
-      "description": "Créez votre premier groupe pour commencer."
+      "title": "Ulac agraw",
+      "description": "Rnu agraw-ik amenzu akken ad tebduḍ."
     },
-    "error": "Impossible de charger les groupes."
+    "error": "Ur yezmir ara ad d-yali usali n igrawen."
   },
   "categories": {
-    "title": "Catégories",
-    "subtitle": "Organisez les formations par catégorie",
-    "create": "Nouvelle catégorie",
-    "edit": "Modifier la catégorie",
-    "createDescription": "Une catégorie doit avoir un nom dans chacune des 4 langues.",
-    "created": "Catégorie créée.",
-    "updated": "Catégorie mise à jour.",
-    "deleted": "Catégorie supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette catégorie ? Cette action est irréversible.",
-    "search": { "placeholder": "Rechercher…" },
-    "tableAriaLabel": "Tableau des catégories",
+    "title": "Taggayin",
+    "subtitle": "Sizdeg iselmaden s taggayt",
+    "create": "Taggayt tamaynut",
+    "edit": "Beddel taggayt",
+    "createDescription": "Taggayt tesra isem deg mkul yiwet seg 4 n tutlayin.",
+    "created": "Taggayt tettwarna.",
+    "updated": "Taggayt tettwaleqqem.",
+    "deleted": "Taggayt tettwakkes.",
+    "deleteConfirm": "Tebɣiḍ s tidet ad tekkseḍ taggayt-a? Igi-a ur yezmir ara ad yuɣal ɣer deffir.",
+    "search": { "placeholder": "Nadi…" },
+    "tableAriaLabel": "Tafelwit n taggayin",
     "columns": {
-      "name": "Nom",
+      "name": "Isem",
       "slug": "Slug",
-      "courses": "Formations",
-      "actions": "Actions"
+      "courses": "Iselmaden",
+      "actions": "Igawaten"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "Beddel",
+      "delete": "Kkes"
     },
     "form": {
       "slug": "Slug",
-      "sortOrder": "Ordre d'affichage",
-      "translations": "Traductions",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "sortOrder": "Asegzi n uskan",
+      "translations": "Tisuqilin",
+      "cancel": "Eǧǧ",
+      "save": "Sekles",
+      "saving": "Askles…"
     },
     "empty": {
-      "title": "Aucune catégorie",
-      "description": "Créez votre première catégorie pour commencer."
+      "title": "Ulac taggayt",
+      "description": "Rnu taggayt-ik tamenzut akken ad tebduḍ."
     },
-    "error": "Impossible de charger les catégories."
+    "error": "Ur yezmir ara ad d-yali usali n taggayin."
   },
   "sessions": {
-    "title": "Sessions",
-    "subtitle": "Planifiez les sessions des formations",
-    "create": "Nouvelle session",
-    "edit": "Modifier la session",
-    "createDescription": "Une session appartient à une formation et peut avoir un formateur assigné.",
-    "created": "Session créée.",
-    "updated": "Session mise à jour.",
-    "deleted": "Session supprimée.",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette session ? Cette action est irréversible.",
-    "noTrainer": "Aucun formateur",
-    "tableAriaLabel": "Tableau des sessions",
+    "title": "Tiɣimatin",
+    "subtitle": "Sɣiwzi tiɣimatin n iselmaden",
+    "create": "Tiɣimit tamaynut",
+    "edit": "Beddel tiɣimit",
+    "createDescription": "Tiɣimit tebḍa ɣer yiwen uselmed yezmer ad as-yettwasned yiwen umselmad.",
+    "created": "Tiɣimit tettwarna.",
+    "updated": "Tiɣimit tettwaleqqem.",
+    "deleted": "Tiɣimit tettwakkes.",
+    "deleteConfirm": "Tebɣiḍ s tidet ad tekkseḍ tiɣimit-a? Igi-a ur yezmir ara ad yuɣal ɣer deffir.",
+    "noTrainer": "Ulac aselmad",
+    "tableAriaLabel": "Tafelwit n tiɣimatin",
     "columns": {
-      "course": "Formation",
-      "trainer": "Formateur",
-      "startDate": "Début",
-      "capacity": "Capacité",
-      "status": "Statut",
-      "actions": "Actions"
+      "course": "Aselmed",
+      "trainer": "Aselmad",
+      "startDate": "Tazwara",
+      "capacity": "Talast",
+      "status": "Addad",
+      "actions": "Igawaten"
     },
     "status": {
-      "published": "Publiée",
-      "draft": "Brouillon"
+      "published": "Teffeɣ-d",
+      "draft": "Arewway"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "Beddel",
+      "delete": "Kkes"
     },
     "form": {
-      "course": "Formation",
-      "coursePlaceholder": "Sélectionnez une formation",
-      "trainer": "Formateur",
-      "trainerPlaceholder": "Sélectionnez un formateur",
-      "noTrainer": "Aucun formateur",
-      "startDate": "Date de début",
-      "endDate": "Date de fin",
-      "capacity": "Capacité",
-      "location": "Lieu",
-      "isPublished": "Publiée",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "course": "Aselmed",
+      "coursePlaceholder": "Fren aselmed",
+      "trainer": "Aselmad",
+      "trainerPlaceholder": "Fren aselmad",
+      "noTrainer": "Ulac aselmad",
+      "startDate": "Azemz n tazwara",
+      "endDate": "Azemz n tagara",
+      "capacity": "Talast",
+      "location": "Adig",
+      "isPublished": "Teffeɣ-d",
+      "cancel": "Eǧǧ",
+      "save": "Sekles",
+      "saving": "Askles…"
     },
     "empty": {
-      "title": "Aucune session",
-      "description": "Créez votre première session pour commencer."
+      "title": "Ulac tiɣimit",
+      "description": "Rnu tiɣimit-ik tamenzut akken ad tebduḍ."
     },
-    "error": "Impossible de charger les sessions."
+    "error": "Ur yezmir ara ad d-yali usali n tiɣimatin."
   },
   "trainers": {
-    "title": "Formateurs",
-    "create": "Nouveau formateur",
-    "editTitle": "Modifier le formateur",
-    "formSubtitle": "Renseignez les informations du compte et les traductions du profil.",
-    "created": "Formateur créé.",
-    "updated": "Formateur mis à jour.",
-    "deleted": "Formateur supprimé.",
-    "deleteConfirm": "Confirmer la suppression du formateur ?",
+    "title": "Imselmaden",
+    "create": "Aselmad amaynut",
+    "editTitle": "Beddel aselmad",
+    "formSubtitle": "Sekcem talɣut n umiḍan d tsuqilin n umaɣnu.",
+    "created": "Aselmad yettwarna.",
+    "updated": "Aselmad yettwaleqqem.",
+    "deleted": "Aselmad yettwakkes.",
+    "deleteConfirm": "Sentem tukksa n uselmad?",
     "status": {
-      "published": "Publié",
-      "draft": "Brouillon"
+      "published": "Yeffeɣ-d",
+      "draft": "Arewway"
     },
     "actions": {
-      "edit": "Modifier",
-      "delete": "Supprimer"
+      "edit": "Beddel",
+      "delete": "Kkes"
     },
     "photo": {
-      "upload": "Changer la photo",
-      "hint": "JPEG, PNG ou WebP, 2 Mo maximum.",
-      "uploaded": "Photo mise à jour.",
-      "invalidType": "Seuls les formats JPEG, PNG et WebP sont autorisés.",
-      "tooLarge": "Le fichier dépasse la limite de 2 Mo."
+      "upload": "Beddel tawlaft",
+      "hint": "JPEG, PNG neɣ WebP, 2 Mo azal ameqqran.",
+      "uploaded": "Tawlaft tettwaleqqem.",
+      "invalidType": "Ttwaqeblen kan iɣewwaren JPEG, PNG akked WebP.",
+      "tooLarge": "Ufaylu yeɛda talast n 2 Mo."
     },
     "form": {
-      "accountSection": "Compte du formateur",
-      "accountHint": "Ces informations créent le compte de connexion du formateur et ne peuvent plus être modifiées après création.",
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "email": "Email",
-      "password": "Mot de passe",
-      "passwordHint": "Au moins 8 caractères, avec une majuscule et un chiffre.",
-      "profileSection": "Profil",
-      "isPublished": "Publié sur le site public",
-      "translationsSection": "Traductions",
-      "translationsHint": "Le français est requis. Les autres langues peuvent être complétées plus tard.",
+      "accountSection": "Amiḍan n uselmad",
+      "accountHint": "Talɣut-a tettarra amiḍan n unekcum n uselmad, ur tezmir ara ad tettwabeddel mbeɛd tarna.",
+      "firstName": "Isem",
+      "lastName": "Isem n twacult",
+      "email": "Imayl",
+      "password": "Awal uffir",
+      "passwordHint": "Xersum 8 n tsekkilin, s useklu ameqqran d yiwen wuṭṭun.",
+      "profileSection": "Amaɣnu",
+      "isPublished": "Yeffeɣ-d ɣef usmel azayez",
+      "translationsSection": "Tisuqilin",
+      "translationsHint": "Tafṛansist tettwasra. Tutlayin nniḍen zemrent ad ttwakemmlent ticki.",
       "fields": {
-        "displayName": "Nom affiché",
-        "title": "Titre / spécialité",
-        "bio": "Biographie"
+        "displayName": "Isem ittwabeggnen",
+        "title": "Azwel / Tazrawt",
+        "bio": "Tawuri tudert"
       },
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "cancel": "Eǧǧ",
+      "save": "Sekles",
+      "saving": "Askles…"
     },
     "empty": {
-      "title": "Aucun formateur",
-      "description": "Créez votre premier formateur pour commencer."
+      "title": "Ulac aselmad",
+      "description": "Rnu aselmad-ik amenzu akken ad tebduḍ."
     },
-    "error": "Impossible de charger les formateurs."
+    "error": "Ur yezmir ara ad d-yali usali n imselmaden."
   }
 }

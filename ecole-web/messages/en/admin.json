@@ -16,27 +16,27 @@
     "logout": "Log out"
   },
   "dashboard": {
-    "meta": { "title": "Tableau de bord" },
-    "title": "Tableau de bord",
-    "subtitle": "Vue d'ensemble de la plateforme",
+    "meta": { "title": "Dashboard" },
+    "title": "Dashboard",
+    "subtitle": "Platform overview",
     "kpi": {
-      "ariaLabel": "Indicateurs clés de performance",
-      "applications": "Candidatures",
-      "courses": "Formations",
-      "upcomingSessions": "Sessions à venir",
-      "trainers": "Formateurs"
+      "ariaLabel": "Key performance indicators",
+      "applications": "Applications",
+      "courses": "Courses",
+      "upcomingSessions": "Upcoming sessions",
+      "trainers": "Trainers"
     },
     "recentApplications": {
-      "title": "Candidatures récentes",
-      "viewAll": "Voir tout",
-      "empty": "Aucune candidature reçue.",
-      "error": "Impossible de charger les candidatures."
+      "title": "Recent applications",
+      "viewAll": "View all",
+      "empty": "No applications received yet.",
+      "error": "Unable to load applications."
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
     }
   },
   "courses": {
@@ -108,32 +108,32 @@
     "error": "Unable to load courses."
   },
   "applications": {
-    "meta": { "title": "Candidatures" },
-    "title": "Candidatures",
-    "subtitle": "Gérez les demandes d'inscription",
-    "search": { "placeholder": "Rechercher par nom ou email…" },
+    "meta": { "title": "Applications" },
+    "title": "Applications",
+    "subtitle": "Manage enrollment requests",
+    "search": { "placeholder": "Search by name or email…" },
     "filters": {
-      "status": "Statut",
-      "allStatuses": "Tous les statuts"
+      "status": "Status",
+      "allStatuses": "All statuses"
     },
     "columns": {
-      "applicant": "Candidat",
-      "course": "Formation",
-      "status": "Statut",
+      "applicant": "Applicant",
+      "course": "Course",
+      "status": "Status",
       "date": "Date",
       "actions": "Actions"
     },
     "status": {
-      "pending": "En attente",
-      "reviewed": "Examinée",
-      "accepted": "Acceptée",
-      "rejected": "Refusée"
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
     },
     "actions": {
-      "reviewed": "Examiner",
-      "accepted": "Accepter",
-      "rejected": "Refuser",
-      "final": "Terminée"
+      "reviewed": "Review",
+      "accepted": "Accept",
+      "rejected": "Reject",
+      "final": "Final"
     },
     "statusUpdated": "Status updated: {status}",
     "tableAriaLabel": "Applications table",

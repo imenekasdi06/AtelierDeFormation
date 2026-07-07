@@ -16,6 +16,7 @@ import { extractApiError } from '@/lib/api-error';
 
 export function AdminContactFeature() {
   const t = useTranslations('admin');
+  const tCommon = useTranslations('common');
   const [page, setPage] = useState(1);
   const [isReadFilter, setIsReadFilter] = useState<boolean | undefined>(undefined);
 
@@ -30,7 +31,7 @@ export function AdminContactFeature() {
     try {
       await markRead({ id, isRead: !isRead }).unwrap();
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -40,14 +41,14 @@ export function AdminContactFeature() {
       await deleteMessage(id).unwrap();
       toast.success('Message supprimé.');
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">{t('nav.contact')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{t('nav.contact')}</h1>
         <div className="flex gap-2">
           <Button
             variant={isReadFilter === undefined ? 'default' : 'outline'}

@@ -72,7 +72,7 @@ export function AdminDashboardFeature() {
     <div className="space-y-8">
       {/* Page title */}
       <div>
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
 
@@ -81,12 +81,12 @@ export function AdminDashboardFeature() {
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {kpis.map(({ title, value, icon: Icon, href, color, bg }) => (
             <Link key={href} href={href}>
-              <Card className="transition-shadow hover:shadow-md cursor-pointer">
+              <Card variant="interactive" className="cursor-pointer">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-muted-foreground">{title}</p>
-                      <p className="mt-1 text-3xl font-bold">{value}</p>
+                      <p className="mt-1 font-display text-3xl font-semibold tabular-nums">{value}</p>
                     </div>
                     <div className={cn('rounded-xl p-3', bg)}>
                       <Icon className={cn('h-6 w-6', color)} aria-hidden="true" />

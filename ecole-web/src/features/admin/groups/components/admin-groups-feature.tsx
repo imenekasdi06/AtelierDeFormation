@@ -42,6 +42,7 @@ import type { Group } from '@/types';
 
 export function AdminGroupsFeature() {
   const t = useTranslations('admin.groups');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const [page, setPage] = useState(1);
   const [createOpen, setCreateOpen] = useState(false);
@@ -59,7 +60,7 @@ export function AdminGroupsFeature() {
       await deleteGroup(id).unwrap();
       toast.success(t('deleted'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -67,7 +68,7 @@ export function AdminGroupsFeature() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <Button onClick={() => setCreateOpen(true)}>
@@ -175,6 +176,7 @@ export function AdminGroupsFeature() {
 function CreateGroupDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const t = useTranslations('admin.groups');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   const { data: sessionsData } = useGetSessionsQuery({ page: 1, limit: 100, locale }, { skip: !open });
@@ -199,7 +201,7 @@ function CreateGroupDialog({ open, onOpenChange }: { open: boolean; onOpenChange
       reset();
       onOpenChange(false);
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -275,6 +277,7 @@ function CreateGroupDialog({ open, onOpenChange }: { open: boolean; onOpenChange
 
 function EnrollDialog({ group, onOpenChange }: { group: Group | null; onOpenChange: (open: boolean) => void }) {
   const t = useTranslations('admin.groups');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const [selectedApplicationId, setSelectedApplicationId] = useState<string | null>(null);
 
@@ -296,7 +299,7 @@ function EnrollDialog({ group, onOpenChange }: { group: Group | null; onOpenChan
       setSelectedApplicationId(null);
       onOpenChange(false);
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 

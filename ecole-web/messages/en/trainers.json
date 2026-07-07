@@ -1,15 +1,15 @@
 {
   "list": {
     "meta": {
-      "title": "Nos Formateurs",
-      "description": "Rencontrez notre équipe de formateurs experts."
+      "title": "Our Trainers",
+      "description": "Meet our team of expert trainers."
     },
-    "title": "Nos Formateurs",
-    "subtitle": "Des experts du secteur passionnés par la transmission du savoir.",
+    "title": "Our Trainers",
+    "subtitle": "Industry experts passionate about sharing their knowledge.",
     "empty": {
-      "title": "Aucun formateur disponible",
-      "description": "Revenez bientôt pour découvrir notre équipe."
+      "title": "No trainers available",
+      "description": "Check back soon to meet our team."
     },
-    "error": "Impossible de charger les formateurs."
+    "error": "Unable to load trainers."
   }
 }

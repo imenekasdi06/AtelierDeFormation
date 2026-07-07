@@ -37,4 +37,5 @@ export const {
   useRefreshMutation,
   useLogoutMutation,
   useGetMeQuery,
+  useLazyGetMeQuery,
 } = authApi;

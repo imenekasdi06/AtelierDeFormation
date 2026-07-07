@@ -1,16 +1,16 @@
 {
-  "tagline": "Votre partenaire de formation professionnelle.",
-  "linksLabel": "Liens utiles",
+  "tagline": "Your partner in professional training.",
+  "linksLabel": "Useful links",
   "links": {
     "title": "Navigation",
-    "courses": "Formations",
-    "trainers": "Formateurs",
+    "courses": "Courses",
+    "trainers": "Trainers",
     "contact": "Contact"
   },
   "contact": {
     "title": "Contact",
-    "address": "Alger, Algérie",
+    "address": "Algiers, Algeria",
     "email": "contact@ecole.dz"
   },
-  "rights": "Tous droits réservés."
+  "rights": "All rights reserved."
 }

@@ -1,16 +1,16 @@
 {
-  "tagline": "Votre partenaire de formation professionnelle.",
-  "linksLabel": "Liens utiles",
+  "tagline": "Amendad-ik deg uselmed ameslay.",
+  "linksLabel": "Iseɣwan yesɛan azal",
   "links": {
-    "title": "Navigation",
-    "courses": "Formations",
-    "trainers": "Formateurs",
-    "contact": "Contact"
+    "title": "Tunigin",
+    "courses": "Iselmaden",
+    "trainers": "Imselmaden",
+    "contact": "Anermis"
   },
   "contact": {
-    "title": "Contact",
-    "address": "Alger, Algérie",
+    "title": "Anermis",
+    "address": "Lezzayer Tamanaɣt, Lezzayer",
     "email": "contact@ecole.dz"
   },
-  "rights": "Tous droits réservés."
+  "rights": "Akk izerfan ttwaḥerzen."
 }

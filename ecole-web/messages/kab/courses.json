@@ -1,47 +1,47 @@
 {
   "list": {
     "meta": {
-      "title": "Toutes les Formations",
-      "description": "Parcourez notre catalogue de formations professionnelles."
+      "title": "Akk Iselmaden",
+      "description": "Wali tafeṛmast n iselmaden-nneɣ imeslayen."
     },
-    "title": "Nos Formations",
-    "subtitle": "Découvrez notre catalogue de formations professionnelles et développez vos compétences.",
+    "title": "Iselmaden-nneɣ",
+    "subtitle": "Issin-d tafeṛmast n iselmaden-nneɣ imeslayen sakin ẓiyed tazmert-ik.",
     "search": {
-      "placeholder": "Rechercher une formation…",
-      "ariaLabel": "Rechercher dans les formations"
+      "placeholder": "Nadi aselmed…",
+      "ariaLabel": "Nadi deg iselmaden"
     },
     "filters": {
-      "category": "Catégorie",
-      "allCategories": "Toutes les catégories",
-      "level": "Niveau",
-      "allLevels": "Tous les niveaux",
-      "reset": "Réinitialiser"
+      "category": "Taggayt",
+      "allCategories": "Akk taggayin",
+      "level": "Aswir",
+      "allLevels": "Akk iswiren",
+      "reset": "Ales asegzi"
     },
-    "results": "{count, plural, =0 {Aucune formation} one {# formation} other {# formations}}",
-    "viewDetails": "Voir les détails",
+    "results": "{count, plural, =0 {Ulac aselmed} one {# aselmed} other {# iselmaden}}",
+    "viewDetails": "Wali talqayt",
     "empty": {
-      "title": "Aucune formation trouvée",
-      "description": "Essayez d'ajuster vos filtres ou d'effectuer une autre recherche."
+      "title": "Ulac aselmed yettwafen",
+      "description": "Ɛreḍ ad tbeddleḍ imzizdigen-ik neɣ ad tnadiḍ s wawal niḍen."
     },
-    "error": "Impossible de charger les formations. Veuillez réessayer."
+    "error": "Ur yezmir ara ad d-yali usali n iselmaden. Ɛreḍ tikkelt niḍen."
   },
   "detail": {
-    "meta": { "title": "Détail de la formation" },
-    "duration": "{hours} heures",
-    "sessions": "{count, plural, =0 {Aucune session} one {# session} other {# sessions}}",
-    "objectives": "Objectifs",
-    "prerequisites": "Prérequis",
-    "apply": "Postuler à cette formation",
-    "upcomingSessions": "Sessions disponibles",
-    "noSessions": "Aucune session programmée pour le moment.",
-    "sessionEnd": "Au {date}",
-    "capacity": "{count} places",
-    "error": "Impossible de charger cette formation.",
-    "notFound": "Formation introuvable."
+    "meta": { "title": "Talqayt n uselmed" },
+    "duration": "{hours} n yisragen",
+    "sessions": "{count, plural, =0 {Ulac tiɣimit} one {# tiɣimit} other {# tiɣimatin}}",
+    "objectives": "Ayen ittwarran",
+    "prerequisites": "Ayen ilaqen uqbel",
+    "apply": "Suter i uselmed-a",
+    "upcomingSessions": "Tiɣimatin yellan",
+    "noSessions": "Ulac tiɣimit ihegganen ar tura.",
+    "sessionEnd": "Ar {date}",
+    "capacity": "{count} imukan",
+    "error": "Ur yezmir ara ad d-yali uselmed-a.",
+    "notFound": "Aselmed ur yettwaf ara."
   },
   "levels": {
-    "beginner": "Débutant",
-    "intermediate": "Intermédiaire",
-    "advanced": "Avancé"
+    "beginner": "Amenzu",
+    "intermediate": "Alemmas",
+    "advanced": "Ihi"
   }
 }

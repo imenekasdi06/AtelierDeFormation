@@ -1,57 +1,70 @@
 @import "tailwindcss";
-@import "tailwindcss-animate";
+@config "../../tailwind.config.ts";
 
 @theme {
   /* ─── Design Tokens ─────────────────────────────── */
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
   --font-arabic: "Noto Sans Arabic", system-ui, sans-serif;
-  --radius: 0.5rem;
+  --radius: 0.625rem;
 }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    /* Warm neutral base + a single considered indigo-blue accent */
+    --background: 30 20% 99%;
+    --foreground: 20 14% 11%;
+    --card: 30 25% 100%;
+    --card-foreground: 20 14% 11%;
+    --popover: 30 25% 100%;
+    --popover-foreground: 20 14% 11%;
+    --primary: 224 64% 45%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 30 10% 95%;
+    --secondary-foreground: 20 14% 15%;
+    --muted: 30 10% 95%;
+    --muted-foreground: 20 8% 46%;
+    --accent: 30 12% 93%;
+    --accent-foreground: 20 14% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 12% 89%;
+    --input: 30 12% 89%;
+    --ring: 224 64% 45%;
+    --radius: 0.625rem;
+
+    /* Tinted shadows (keyed to the primary hue instead of flat black) */
+    --shadow-color: 224 60% 25%;
+    --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.06);
+    --shadow-md: 0 6px 16px -4px hsl(var(--shadow-color) / 0.14), 0 2px 6px -2px hsl(var(--shadow-color) / 0.08);
+    --shadow-lg: 0 16px 40px -12px hsl(var(--shadow-color) / 0.22), 0 4px 10px -4px hsl(var(--shadow-color) / 0.1);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 224 22% 8%;
+    --foreground: 30 15% 95%;
+    --card: 224 19% 11%;
+    --card-foreground: 30 15% 95%;
+    --popover: 224 19% 11%;
+    --popover-foreground: 30 15% 95%;
+    --primary: 224 76% 63%;
+    --primary-foreground: 224 30% 12%;
+    --secondary: 224 14% 17%;
+    --secondary-foreground: 30 15% 95%;
+    --muted: 224 14% 17%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 224 14% 19%;
+    --accent-foreground: 30 15% 95%;
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 224 14% 19%;
+    --input: 224 14% 19%;
+    --ring: 224 76% 63%;
+
+    --shadow-color: 224 60% 2%;
+    --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.3);
+    --shadow-md: 0 6px 16px -4px hsl(var(--shadow-color) / 0.45), 0 2px 6px -2px hsl(var(--shadow-color) / 0.3);
+    --shadow-lg: 0 16px 40px -12px hsl(var(--shadow-color) / 0.55), 0 4px 10px -4px hsl(var(--shadow-color) / 0.35);
   }
 }
 
@@ -97,7 +110,23 @@
 
   /* Skip to main content link */
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50;
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-50;
     @apply rounded-md bg-primary px-4 py-2 text-primary-foreground font-medium;
+  }
+
+  /* Subtle grain texture for hero/CTA sections so flat gradients get some depth.
+     Apply to a `relative` container; give inner content `relative z-10`. */
+  .bg-grain {
+    position: relative;
+  }
+  .bg-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

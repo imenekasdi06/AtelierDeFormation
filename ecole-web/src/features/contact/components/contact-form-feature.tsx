@@ -18,6 +18,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export function ContactFormFeature() {
   const t = useTranslations('contact');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const [submitted, setSubmitted] = useState(false);
 
   const [submitContact, { isLoading }] = useSubmitContactMutation();
@@ -38,16 +39,18 @@ export function ContactFormFeature() {
       reset();
     } catch (err) {
       const message = extractApiError(err as Parameters<typeof extractApiError>[0]);
-      toast.error(message);
+      toast.error(tCommon(message));
     }
   };
 
   return (
     <section aria-labelledby="contact-heading">
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary/10 via-background to-background py-16">
-        <div className="container">
-          <h1 id="contact-heading" className="text-4xl font-bold">{t('title')}</h1>
+      <div className="bg-grain relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background py-16">
+        <div className="container relative z-10">
+          <h1 id="contact-heading" className="text-balance font-display text-4xl font-semibold tracking-tight">
+            {t('title')}
+          </h1>
           <p className="mt-3 max-w-xl text-muted-foreground">{t('subtitle')}</p>
         </div>
       </div>
@@ -57,7 +60,7 @@ export function ContactFormFeature() {
           {/* Info */}
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="rounded-lg bg-primary/10 p-3">
+              <div className="rounded-xl bg-primary/10 p-3">
                 <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
               </div>
               <div>
@@ -69,7 +72,7 @@ export function ContactFormFeature() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="rounded-lg bg-primary/10 p-3">
+              <div className="rounded-xl bg-primary/10 p-3">
                 <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
               </div>
               <div>

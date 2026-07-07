@@ -12,9 +12,14 @@ describe('extractApiError', () => {
     expect(extractApiError(undefined)).toBe('errors.unexpected');
   });
 
-  it('extracts message from API error response', () => {
+  it('maps a known error code to its i18n key, ignoring the raw backend message', () => {
     const err = makeApiError(404, 'COURSE_NOT_FOUND', 'Course not found.');
-    expect(extractApiError(err)).toBe('Course not found.');
+    expect(extractApiError(err)).toBe('errors.courseNotFound');
+  });
+
+  it('falls back to a status-based key for an unmapped code', () => {
+    const err = makeApiError(404, 'SOME_NEW_CODE', 'Something.');
+    expect(extractApiError(err)).toBe('errors.notFound');
   });
 
   it('returns unauthorized key for 401 with no message', () => {

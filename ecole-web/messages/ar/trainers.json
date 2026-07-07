@@ -1,15 +1,15 @@
 {
   "list": {
     "meta": {
-      "title": "Nos Formateurs",
-      "description": "Rencontrez notre équipe de formateurs experts."
+      "title": "مدربونا",
+      "description": "تعرّف على فريق مدربينا الخبراء."
     },
-    "title": "Nos Formateurs",
-    "subtitle": "Des experts du secteur passionnés par la transmission du savoir.",
+    "title": "مدربونا",
+    "subtitle": "خبراء في مجالهم شغوفون بنقل المعرفة.",
     "empty": {
-      "title": "Aucun formateur disponible",
-      "description": "Revenez bientôt pour découvrir notre équipe."
+      "title": "لا يوجد مدربون متاحون",
+      "description": "عودوا قريباً لاكتشاف فريقنا."
     },
-    "error": "Impossible de charger les formateurs."
+    "error": "تعذّر تحميل قائمة المدربين."
   }
 }

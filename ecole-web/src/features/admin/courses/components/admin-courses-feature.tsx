@@ -21,6 +21,7 @@ import type { CourseListItem } from '@/types';
 
 export function AdminCoursesFeature() {
   const t = useTranslations('admin.courses');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   const [page, setPage] = useState(1);
@@ -50,7 +51,7 @@ export function AdminCoursesFeature() {
         course.isPublished ? t('unpublished', { title: course.translations[0]?.title ?? '' }) : t('published', { title: course.translations[0]?.title ?? '' }),
       );
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -60,7 +61,7 @@ export function AdminCoursesFeature() {
       await deleteCourse(id).unwrap();
       toast.success(t('deleted'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -69,7 +70,7 @@ export function AdminCoursesFeature() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <Button asChild>

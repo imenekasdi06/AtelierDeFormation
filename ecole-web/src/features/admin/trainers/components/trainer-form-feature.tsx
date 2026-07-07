@@ -42,6 +42,7 @@ interface TrainerFormFeatureProps {
 export function TrainerFormFeature({ trainerId }: TrainerFormFeatureProps) {
   const t = useTranslations('admin.trainers');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const router = useRouter();
   const isEdit = !!trainerId;
@@ -123,14 +124,14 @@ export function TrainerFormFeature({ trainerId }: TrainerFormFeatureProps) {
       }
       router.push('/admin/trainers');
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">{isEdit ? t('editTitle') : t('create')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{isEdit ? t('editTitle') : t('create')}</h1>
         <p className="text-sm text-muted-foreground">{t('formSubtitle')}</p>
       </div>
 
@@ -269,6 +270,7 @@ export function TrainerFormFeature({ trainerId }: TrainerFormFeatureProps) {
 
 function TrainerPhotoUpload({ trainer }: { trainer: Trainer }) {
   const t = useTranslations('admin.trainers');
+  const tCommon = useTranslations('common');
   const [uploadPhoto, { isLoading }] = useUploadTrainerPhotoMutation();
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -289,7 +291,7 @@ function TrainerPhotoUpload({ trainer }: { trainer: Trainer }) {
       await uploadPhoto({ id: trainer.id, file }).unwrap();
       toast.success(t('photo.uploaded'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 

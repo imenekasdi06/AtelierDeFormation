@@ -39,6 +39,7 @@ interface CourseFormFeatureProps {
 export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
   const t = useTranslations('admin.courses');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const router = useRouter();
   const isEdit = !!courseId;
@@ -125,14 +126,14 @@ export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
       }
       router.push('/admin/courses');
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">{isEdit ? t('editTitle') : t('create')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{isEdit ? t('editTitle') : t('create')}</h1>
         <p className="text-sm text-muted-foreground">{t('formSubtitle')}</p>
       </div>
 

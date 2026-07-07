@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import { User } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { ImagePlaceholder } from '@/components/common/image-placeholder';
 import type { Trainer } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +20,7 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
   const title = translation?.title ?? '';
 
   return (
-    <Card className={cn('overflow-hidden text-center', className)}>
+    <Card variant="interactive" className={cn('overflow-hidden text-center', className)}>
       <CardContent className="p-6 space-y-3">
         {/* Avatar */}
         <div className="mx-auto h-20 w-20 overflow-hidden rounded-full bg-muted">
@@ -32,9 +33,16 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <User className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
-            </div>
+            <ImagePlaceholder
+              title="Trainer headshot"
+              purpose="Professional headshot shown on trainer cards and the trainer detail page when no photo has been uploaded yet."
+              prompt={`Professional studio headshot placeholder silhouette for a trainer${title ? ` specializing in ${title}` : ''} — neutral, warm, approachable, soft studio lighting, shoulders-up crop.`}
+              style="Soft-lit professional portrait photography"
+              colors="Warm neutral background with indigo-blue accent lighting"
+              aspectRatio="1/1"
+              icon={User}
+              className="rounded-full"
+            />
           )}
         </div>
 

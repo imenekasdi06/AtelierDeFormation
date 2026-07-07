@@ -12,7 +12,41 @@
     "notFound": "المورد المطلوب غير موجود.",
     "rateLimit": "طلبات كثيرة جداً. يرجى المحاولة بعد قليل.",
     "conflict": "تم اكتشاف تعارض. يرجى التحقق من بياناتك.",
-    "serverError": "خطأ في الخادم. يرجى المحاولة لاحقاً."
+    "serverError": "خطأ في الخادم. يرجى المحاولة لاحقاً.",
+    "validationFailed": "بعض الحقول غير صالحة. يرجى التحقق من البيانات المدخلة.",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "tokenExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "tokenInvalid": "جلستك غير صالحة. يرجى تسجيل الدخول مرة أخرى.",
+    "refreshTokenInvalid": "جلستك غير صالحة. يرجى تسجيل الدخول مرة أخرى.",
+    "refreshTokenExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "accountDisabled": "تم تعطيل هذا الحساب. يرجى التواصل مع الدعم.",
+    "userNotFound": "المستخدم غير موجود.",
+    "emailAlreadyTaken": "عنوان البريد الإلكتروني هذا مستخدم بالفعل.",
+    "trainerNotFound": "المدرّب غير موجود.",
+    "trainerInactive": "هذا المدرّب غير نشط حالياً.",
+    "categoryNotFound": "الفئة غير موجودة.",
+    "categorySlugTaken": "توجد فئة بهذا المعرف بالفعل.",
+    "categoryHasCourses": "لا تزال هذه الفئة تحتوي على دورات ولا يمكن حذفها.",
+    "courseNotFound": "الدورة غير موجودة.",
+    "courseSlugTaken": "توجد دورة بهذا المعرف بالفعل.",
+    "courseNotPublished": "هذه الدورة غير منشورة.",
+    "courseMissingTranslation": "تفتقد هذه الدورة إلى ترجمة مطلوبة.",
+    "courseHasActiveSessions": "لهذه الدورة جلسات نشطة ولا يمكن حذفها.",
+    "sessionNotFound": "الجلسة غير موجودة.",
+    "sessionFull": "بلغت هذه الجلسة سعتها القصوى.",
+    "invalidSessionDates": "تواريخ الجلسة غير صالحة.",
+    "groupNotFound": "المجموعة غير موجودة.",
+    "groupFull": "بلغت هذه المجموعة سعتها القصوى.",
+    "applicationNotFound": "الطلب غير موجود.",
+    "applicationAlreadyExists": "يوجد طلب مسبق لهذه الدورة.",
+    "applicationDeadlinePassed": "انتهى الموعد النهائي لتقديم الطلب.",
+    "invalidStatusTransition": "تغيير الحالة هذا غير مسموح به.",
+    "applicationNotAccepted": "لم يتم قبول هذا الطلب.",
+    "contactNotFound": "رسالة التواصل غير موجودة.",
+    "noFileUploaded": "لم يتم رفع أي ملف.",
+    "invalidFileType": "نوع هذا الملف غير مدعوم.",
+    "fileTooLarge": "حجم الملف المرفوع كبير جداً.",
+    "imageDimensionsTooLarge": "أبعاد الصورة كبيرة جداً."
   },
   "actions": {
     "save": "حفظ",
@@ -28,5 +62,10 @@
     "loading": "جارٍ التحميل…",
     "saving": "جارٍ الحفظ…",
     "deleting": "جارٍ الحذف…"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "backHome": "العودة إلى الصفحة الرئيسية"
   }
 }

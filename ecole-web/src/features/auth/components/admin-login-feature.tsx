@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { GraduationCap } from 'lucide-react';
-import { useLoginMutation, useGetMeQuery } from '@/store/api/auth-api';
+import { useLoginMutation, useLazyGetMeQuery } from '@/store/api/auth-api';
 import { useAuthStore } from '@/store/slices/auth-store';
 import { loginSchema, type LoginFormValues } from '@/lib/schemas';
 import { extractApiError } from '@/lib/api-error';
@@ -18,10 +18,12 @@ import { useRouter } from '@/i18n/navigation';
 export function AdminLoginFeature() {
   const t = useTranslations('auth');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const router = useRouter();
 
-  const { setTokens } = useAuthStore();
+  const { setTokens, setUser } = useAuthStore();
   const [login, { isLoading }] = useLoginMutation();
+  const [fetchMe] = useLazyGetMeQuery();
 
   const {
     register,
@@ -34,14 +36,16 @@ export function AdminLoginFeature() {
   const onSubmit = async (values: LoginFormValues) => {
     try {
       const result = await login(values).unwrap();
-      setTokens(result.data.accessToken);
+      setTokens(result.data.accessToken, result.data.refreshToken);
 
-      // Persist refresh token handling in a real app would use httpOnly cookie
+      const me = await fetchMe().unwrap();
+      setUser(me.data);
+
       toast.success(t('login.success'));
       router.push('/admin/dashboard');
     } catch (err) {
       const message = extractApiError(err as Parameters<typeof extractApiError>[0]);
-      toast.error(message);
+      toast.error(tCommon(message));
     }
   };
 

@@ -23,6 +23,8 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useUIStore } from '@/store/slices/ui-store';
 import { useAuthStore } from '@/store/slices/auth-store';
+import { useLogoutMutation } from '@/store/api/auth-api';
+import { useRouter } from '@/i18n/navigation';
 
 const NAV_ITEMS = [
   { href: '/admin/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
@@ -67,9 +69,9 @@ export function AdminSidebar() {
       >
         {/* Logo */}
         <div className="flex h-16 items-center border-b px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold text-primary">
+          <Link href="/" className="flex items-center gap-2 font-display font-semibold text-primary">
             <Logo className="h-6 w-6" aria-hidden="true" />
-            <span>École Admin</span>
+            <span className="tracking-tight">École Admin</span>
           </Link>
           <Button
             variant="ghost"
@@ -92,10 +94,10 @@ export function AdminSidebar() {
                   <Link
                     href={href}
                     className={cn(
-                      'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                      'flex items-center gap-3 rounded-md border-s-2 px-3 py-2 text-sm font-medium transition-colors',
                       isActive
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+                        ? 'border-primary bg-primary/10 text-primary font-semibold'
+                        : 'border-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground',
                     )}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setSidebarOpen(false)}
@@ -121,11 +123,21 @@ export function AdminSidebar() {
 
 function AdminLogout() {
   const t = useTranslations('admin.nav');
-  const { clearAuth } = useAuthStore();
+  const router = useRouter();
+  const { refreshToken, clearAuth } = useAuthStore();
+  const [logout] = useLogoutMutation();
+
+  const handleLogout = async () => {
+    if (refreshToken) {
+      await logout({ refreshToken }).catch(() => {});
+    }
+    clearAuth();
+    router.push('/admin/login');
+  };
 
   return (
     <button
-      onClick={() => clearAuth()}
+      onClick={handleLogout}
       className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
     >
       <LogOut className="h-4 w-4" aria-hidden="true" />

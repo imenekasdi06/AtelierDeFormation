@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Contactez-nous",
-    "description": "Envoyez-nous un message. Nous vous répondrons dans les plus brefs délais."
+    "title": "Contact us",
+    "description": "Send us a message. We'll get back to you as soon as possible."
   },
-  "title": "Contactez-nous",
-  "subtitle": "Une question ? N'hésitez pas à nous contacter. Notre équipe vous répondra rapidement.",
+  "title": "Contact us",
+  "subtitle": "Have a question? Feel free to reach out. Our team will respond promptly.",
   "info": {
     "address": {
-      "title": "Adresse",
-      "value": "Centre de Formation, Alger, Algérie"
+      "title": "Address",
+      "value": "Training Center, Algiers, Algeria"
     },
     "email": {
       "title": "Email",
@@ -16,16 +16,16 @@
     }
   },
   "form": {
-    "name": "Nom complet",
-    "email": "Adresse e-mail",
-    "subject": "Sujet",
+    "name": "Full name",
+    "email": "Email address",
+    "subject": "Subject",
     "message": "Message",
-    "send": "Envoyer le message",
-    "sending": "Envoi en cours…",
+    "send": "Send message",
+    "sending": "Sending…",
     "success": {
-      "title": "Message envoyé !",
-      "description": "Merci pour votre message. Nous vous répondrons dans les plus brefs délais.",
-      "again": "Envoyer un autre message"
+      "title": "Message sent!",
+      "description": "Thank you for your message. We'll get back to you as soon as possible.",
+      "again": "Send another message"
     }
   }
 }

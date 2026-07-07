@@ -1,32 +1,32 @@
 {
   "meta": {
-    "title": "École — Plateforme de Formation Professionnelle",
-    "description": "Découvrez nos formations professionnelles et inscrivez-vous en ligne."
+    "title": "École — Tasrit n uselmed ameslay",
+    "description": "Issin-d iselmaden-nneɣ imeslayen sakin jerrbeḍ srekk srid."
   },
   "hero": {
-    "badge": "Formations professionnelles certifiantes",
-    "title": "Investissez dans votre avenir professionnel",
-    "subtitle": "Des formations de qualité dispensées par des experts du secteur. Développez vos compétences et accédez à de nouvelles opportunités.",
+    "badge": "Iselmaden imeslayen yesɛan uɣawas",
+    "title": "Sers ayla-k deg wass-ik n uzekka ameslay",
+    "subtitle": "Iselmaden n uzal sseɣtin-ten imusnawen deg wannar-nsen. Ẓiyed tazmert-ik tesɛiḍ tifrat timaynutin.",
     "cta": {
-      "courses": "Voir les formations",
-      "contact": "Nous contacter"
+      "courses": "Wali iselmaden",
+      "contact": "Nermes-ed"
     }
   },
   "stats": {
-    "ariaLabel": "Statistiques de la plateforme",
-    "courses": { "value": "50+", "label": "Formations disponibles" },
-    "students": { "value": "2000+", "label": "Étudiants formés" },
-    "trainers": { "value": "15+", "label": "Formateurs experts" },
-    "satisfaction": { "value": "97%", "label": "Taux de satisfaction" }
+    "ariaLabel": "Isallen n tsrit",
+    "courses": { "value": "50+", "label": "Aselmed yellan" },
+    "students": { "value": "2000+", "label": "Inelmaden yettwaselmden" },
+    "trainers": { "value": "15+", "label": "Imselmaden imusnawen" },
+    "satisfaction": { "value": "97%", "label": "Amitel n wannuz" }
   },
   "featured": {
-    "title": "Formations à la une",
-    "subtitle": "Découvrez nos formations les plus populaires",
-    "viewAll": "Voir toutes les formations"
+    "title": "Iselmaden yettwafernen",
+    "subtitle": "Issin-d iselmaden-nneɣ ittwassnen aṭas",
+    "viewAll": "Wali akk iselmaden"
   },
   "cta": {
-    "title": "Prêt à lancer votre carrière ?",
-    "subtitle": "Rejoignez des milliers d'apprenants qui ont transformé leur avenir avec nos formations.",
-    "button": "Découvrir nos formations"
+    "title": "Theggiḍ ad tebduḍ tarrayt-ik?",
+    "subtitle": "Rnu ɣer waṭas n inelmaden ibeddlen assaɣen-nsen s iselmaden-nneɣ.",
+    "button": "Issin-d iselmaden-nneɣ"
   }
 }

@@ -30,6 +30,7 @@ interface ApplicationFormFeatureProps {
 export function ApplicationFormFeature({ courseSlug }: ApplicationFormFeatureProps) {
   const t = useTranslations('applications');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const [submitted, setSubmitted] = useState(false);
 
@@ -69,7 +70,7 @@ export function ApplicationFormFeature({ courseSlug }: ApplicationFormFeaturePro
       setSubmitted(true);
     } catch (err) {
       const message = extractApiError(err as Parameters<typeof extractApiError>[0]);
-      toast.error(message);
+      toast.error(tCommon(message));
     }
   };
 
@@ -80,7 +81,7 @@ export function ApplicationFormFeature({ courseSlug }: ApplicationFormFeaturePro
         <Card className="text-center">
           <CardContent className="p-10 space-y-4">
             <CheckCircle2 className="mx-auto h-16 w-16 text-emerald-500" aria-hidden="true" />
-            <h1 className="text-2xl font-bold">{t('form.success.title')}</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-tight">{t('form.success.title')}</h1>
             <p className="text-muted-foreground">{t('form.success.description')}</p>
             <Button asChild variant="outline" className="mt-4">
               <Link href="/courses">{t('form.success.back')}</Link>

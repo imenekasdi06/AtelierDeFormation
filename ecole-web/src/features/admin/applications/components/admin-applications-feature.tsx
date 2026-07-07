@@ -34,6 +34,7 @@ const STATUS_TRANSITIONS: Record<ApplicationStatus, readonly EditableApplication
 
 export function AdminApplicationsFeature() {
   const t = useTranslations('admin.applications');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   const [page, setPage] = useState(1);
@@ -59,7 +60,7 @@ export function AdminApplicationsFeature() {
       await updateStatus({ id, data: { status: newStatus } }).unwrap();
       toast.success(t('statusUpdated', { status: t(`status.${newStatus.toLowerCase()}`) }));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -73,7 +74,7 @@ export function AdminApplicationsFeature() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
 

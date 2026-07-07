@@ -12,7 +12,41 @@
     "notFound": "La ressource demandée est introuvable.",
     "rateLimit": "Trop de requêtes. Veuillez réessayer dans quelques minutes.",
     "conflict": "Un conflit a été détecté. Vérifiez vos données.",
-    "serverError": "Erreur serveur. Veuillez réessayer ultérieurement."
+    "serverError": "Erreur serveur. Veuillez réessayer ultérieurement.",
+    "validationFailed": "Certains champs sont invalides. Veuillez vérifier votre saisie.",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "tokenExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "tokenInvalid": "Votre session n'est pas valide. Veuillez vous reconnecter.",
+    "refreshTokenInvalid": "Votre session n'est pas valide. Veuillez vous reconnecter.",
+    "refreshTokenExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "accountDisabled": "Ce compte a été désactivé. Veuillez contacter le support.",
+    "userNotFound": "Utilisateur introuvable.",
+    "emailAlreadyTaken": "Cette adresse e-mail est déjà utilisée.",
+    "trainerNotFound": "Formateur introuvable.",
+    "trainerInactive": "Ce formateur est actuellement inactif.",
+    "categoryNotFound": "Catégorie introuvable.",
+    "categorySlugTaken": "Une catégorie avec cet identifiant existe déjà.",
+    "categoryHasCourses": "Cette catégorie contient encore des cours et ne peut pas être supprimée.",
+    "courseNotFound": "Cours introuvable.",
+    "courseSlugTaken": "Un cours avec cet identifiant existe déjà.",
+    "courseNotPublished": "Ce cours n'est pas publié.",
+    "courseMissingTranslation": "Ce cours n'a pas toutes les traductions requises.",
+    "courseHasActiveSessions": "Ce cours a des sessions actives et ne peut pas être supprimé.",
+    "sessionNotFound": "Session introuvable.",
+    "sessionFull": "Cette session a atteint sa capacité maximale.",
+    "invalidSessionDates": "Les dates de la session ne sont pas valides.",
+    "groupNotFound": "Groupe introuvable.",
+    "groupFull": "Ce groupe a atteint sa capacité maximale.",
+    "applicationNotFound": "Candidature introuvable.",
+    "applicationAlreadyExists": "Une candidature existe déjà pour ce cours.",
+    "applicationDeadlinePassed": "La date limite de candidature est dépassée.",
+    "invalidStatusTransition": "Ce changement de statut n'est pas autorisé.",
+    "applicationNotAccepted": "Cette candidature n'a pas été acceptée.",
+    "contactNotFound": "Message de contact introuvable.",
+    "noFileUploaded": "Aucun fichier n'a été envoyé.",
+    "invalidFileType": "Ce type de fichier n'est pas pris en charge.",
+    "fileTooLarge": "Le fichier envoyé est trop volumineux.",
+    "imageDimensionsTooLarge": "Les dimensions de l'image sont trop grandes."
   },
   "actions": {
     "save": "Enregistrer",
@@ -28,5 +62,10 @@
     "loading": "Chargement…",
     "saving": "Enregistrement…",
     "deleting": "Suppression…"
+  },
+  "notFound": {
+    "title": "Asebter ur nettwaf ara",
+    "description": "Asebter i tettqellibeḍ ulac-it neɣ yettwabeddel wemkan-is.",
+    "backHome": "Uɣal ɣer usebter agejdan"
   }
 }

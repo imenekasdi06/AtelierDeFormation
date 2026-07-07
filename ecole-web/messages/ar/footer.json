@@ -1,16 +1,16 @@
 {
-  "tagline": "Votre partenaire de formation professionnelle.",
-  "linksLabel": "Liens utiles",
+  "tagline": "شريكك في التكوين المهني.",
+  "linksLabel": "روابط مفيدة",
   "links": {
-    "title": "Navigation",
-    "courses": "Formations",
-    "trainers": "Formateurs",
-    "contact": "Contact"
+    "title": "التنقل",
+    "courses": "التدريبات",
+    "trainers": "المدربون",
+    "contact": "اتصل بنا"
   },
   "contact": {
-    "title": "Contact",
-    "address": "Alger, Algérie",
+    "title": "اتصل بنا",
+    "address": "الجزائر العاصمة، الجزائر",
     "email": "contact@ecole.dz"
   },
-  "rights": "Tous droits réservés."
+  "rights": "جميع الحقوق محفوظة."
 }

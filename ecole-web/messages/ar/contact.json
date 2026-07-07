@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "Contactez-nous",
-    "description": "Envoyez-nous un message. Nous vous répondrons dans les plus brefs délais."
+    "title": "اتصل بنا",
+    "description": "أرسل لنا رسالة، وسنرد عليك في أقرب وقت ممكن."
   },
-  "title": "Contactez-nous",
-  "subtitle": "Une question ? N'hésitez pas à nous contacter. Notre équipe vous répondra rapidement.",
+  "title": "اتصل بنا",
+  "subtitle": "لديك سؤال؟ لا تتردد في التواصل معنا. سيرد عليك فريقنا بسرعة.",
   "info": {
     "address": {
-      "title": "Adresse",
-      "value": "Centre de Formation, Alger, Algérie"
+      "title": "العنوان",
+      "value": "مركز التكوين، الجزائر العاصمة، الجزائر"
     },
     "email": {
-      "title": "Email",
+      "title": "البريد الإلكتروني",
       "value": "contact@ecole.dz"
     }
   },
   "form": {
-    "name": "Nom complet",
-    "email": "Adresse e-mail",
-    "subject": "Sujet",
-    "message": "Message",
-    "send": "Envoyer le message",
-    "sending": "Envoi en cours…",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "subject": "الموضوع",
+    "message": "الرسالة",
+    "send": "إرسال الرسالة",
+    "sending": "جارٍ الإرسال…",
     "success": {
-      "title": "Message envoyé !",
-      "description": "Merci pour votre message. Nous vous répondrons dans les plus brefs délais.",
-      "again": "Envoyer un autre message"
+      "title": "تم إرسال الرسالة!",
+      "description": "شكراً لرسالتك. سنرد عليك في أقرب وقت ممكن.",
+      "again": "إرسال رسالة أخرى"
     }
   }
 }

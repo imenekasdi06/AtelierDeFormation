@@ -48,6 +48,7 @@ function toDatetimeLocal(iso: string): string {
 
 export function AdminSessionsFeature() {
   const t = useTranslations('admin.sessions');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const [page, setPage] = useState(1);
   const [dialogState, setDialogState] = useState<{ open: boolean; session: Session | null }>({
@@ -64,7 +65,7 @@ export function AdminSessionsFeature() {
 
   const handleEdit = async (sessionId: string) => {
     const result = await fetchSession(sessionId).unwrap().catch((err) => {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
       return null;
     });
     if (result) setDialogState({ open: true, session: result.data });
@@ -76,7 +77,7 @@ export function AdminSessionsFeature() {
       await deleteSession(id).unwrap();
       toast.success(t('deleted'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -84,7 +85,7 @@ export function AdminSessionsFeature() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <Button onClick={() => setDialogState({ open: true, session: null })}>
@@ -196,6 +197,7 @@ function SessionFormDialog({
 }) {
   const t = useTranslations('admin.sessions');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const isEdit = !!session;
 
@@ -265,7 +267,7 @@ function SessionFormDialog({
       }
       onOpenChange(false);
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 

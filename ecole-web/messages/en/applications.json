@@ -1,25 +1,25 @@
 {
   "form": {
-    "meta": { "title": "Candidature de Formation" },
-    "title": "Formulaire de Candidature",
-    "subtitle": "Candidature pour : {course}",
+    "meta": { "title": "Course Application" },
+    "title": "Application Form",
+    "subtitle": "Applying for: {course}",
     "fields": {
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "email": "Adresse e-mail",
-      "phone": "Téléphone",
-      "phoneHint": "Facultatif — ex. +213 555 123 456",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "phone": "Phone",
+      "phoneHint": "Optional — e.g. +213 555 123 456",
       "message": "Message / Motivation",
-      "messageHint": "Décrivez brièvement votre motivation"
+      "messageHint": "Briefly describe your motivation"
     },
-    "requiredFields": "Les champs marqués d'un astérisque sont obligatoires.",
-    "submit": "Envoyer ma candidature",
-    "submitting": "Envoi en cours…",
-    "courseNotFound": "La formation demandée est introuvable ou n'est plus disponible.",
+    "requiredFields": "Fields marked with an asterisk are required.",
+    "submit": "Submit my application",
+    "submitting": "Submitting…",
+    "courseNotFound": "The requested course could not be found or is no longer available.",
     "success": {
-      "title": "Candidature envoyée !",
-      "description": "Votre candidature a bien été reçue. Nous vous contacterons dans les plus brefs délais.",
-      "back": "Retour aux formations"
+      "title": "Application submitted!",
+      "description": "Your application has been received. We'll get back to you as soon as possible.",
+      "back": "Back to courses"
     }
   }
 }

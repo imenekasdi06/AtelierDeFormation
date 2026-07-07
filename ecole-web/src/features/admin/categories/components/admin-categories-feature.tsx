@@ -41,6 +41,7 @@ const LOCALE_LABELS: Record<Locale, string> = { fr: 'Français', ar: 'العرب
 
 export function AdminCategoriesFeature() {
   const t = useTranslations('admin.categories');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   const [page, setPage] = useState(1);
@@ -65,7 +66,7 @@ export function AdminCategoriesFeature() {
 
   const handleEdit = async (categoryId: string) => {
     const result = await fetchCategory(categoryId).unwrap().catch((err) => {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
       return null;
     });
     if (result) setDialogState({ open: true, category: result.data });
@@ -77,7 +78,7 @@ export function AdminCategoriesFeature() {
       await deleteCategory(category.id).unwrap();
       toast.success(t('deleted'));
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 
@@ -85,7 +86,7 @@ export function AdminCategoriesFeature() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <Button onClick={() => setDialogState({ open: true, category: null })}>
@@ -193,6 +194,7 @@ function CategoryFormDialog({
 }) {
   const t = useTranslations('admin.categories');
   const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
   const isEdit = !!category;
 
   const [createCategory, { isLoading: isCreating }] = useCreateCategoryMutation();
@@ -237,7 +239,7 @@ function CategoryFormDialog({
       }
       onOpenChange(false);
     } catch (err) {
-      toast.error(extractApiError(err as Parameters<typeof extractApiError>[0]));
+      toast.error(tCommon(extractApiError(err as Parameters<typeof extractApiError>[0])));
     }
   };
 

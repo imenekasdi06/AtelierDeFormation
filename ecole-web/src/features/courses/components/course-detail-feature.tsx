@@ -9,22 +9,15 @@ import { ErrorState } from '@/components/common/error-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import type { CourseLevel } from '@/types';
 import { format } from 'date-fns';
-import { fr, ar, type Locale } from 'date-fns/locale';
+import { fr, ar, enUS, type Locale } from 'date-fns/locale';
 
 interface CourseDetailFeatureProps {
   slug: string;
   locale: string;
 }
 
-const DATE_LOCALES: Record<string, Locale> = { fr, ar };
-
-const LEVEL_LABEL: Record<CourseLevel, string> = {
-  BEGINNER: 'Débutant',
-  INTERMEDIATE: 'Intermédiaire',
-  ADVANCED: 'Avancé',
-};
+const DATE_LOCALES: Record<string, Locale> = { fr, ar, en: enUS };
 
 export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) {
   const t = useTranslations('courses');
@@ -44,13 +37,15 @@ export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) 
   return (
     <article>
       {/* Hero */}
-      <div className="bg-gradient-to-br from-primary/15 via-background to-background py-16">
-        <div className="container">
+      <div className="bg-grain relative overflow-hidden bg-gradient-to-br from-primary/15 via-background to-background py-16">
+        <div className="container relative z-10">
           <div className="max-w-3xl space-y-4">
             {course.level && (
               <Badge variant="info">{t(`levels.${course.level.toLowerCase()}`)}</Badge>
             )}
-            <h1 className="text-4xl font-bold tracking-tight">{translation.title}</h1>
+            <h1 className="text-balance font-display text-4xl font-semibold tracking-tight">
+              {translation.title}
+            </h1>
             <p className="text-lg text-muted-foreground">{translation.description}</p>
 
             {/* Meta */}

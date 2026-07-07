@@ -1,10 +1,10 @@
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { Clock, BarChart3, Users } from 'lucide-react';
+import { Clock, BookOpen, Users } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ImagePlaceholder } from '@/components/common/image-placeholder';
 import { cn } from '@/lib/utils';
 import type { CourseListItem, CourseLevel } from '@/types';
 
@@ -38,18 +38,20 @@ export function CourseCard({ course, className }: CourseCardProps) {
 
   return (
     <Card
-      className={cn(
-        'group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md',
-        className,
-      )}
+      variant="interactive"
+      className={cn('group flex h-full flex-col overflow-hidden', className)}
     >
-      {/* Thumbnail placeholder */}
-      <div className="relative h-40 bg-gradient-to-br from-primary/20 to-primary/5">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-4xl font-bold text-primary/20">
-            {translation.title.charAt(0).toUpperCase()}
-          </span>
-        </div>
+      {/* Thumbnail placeholder — swap for a generated image using the brief below */}
+      <div className="relative">
+        <ImagePlaceholder
+          title="Course thumbnail"
+          purpose="Gives each course card a distinct visual anchor in the catalog grid and on the course detail hero."
+          prompt={`Abstract editorial illustration representing the "${categoryName ?? translation.title}" training subject — symbolic objects only (tools, devices, open books, charts), no text, no faces, generous negative space, subtle isometric or flat-lay composition.`}
+          style="Flat modern editorial illustration, soft duotone shading, subtle paper grain"
+          colors="Deep indigo-blue primary tones over a warm off-white neutral background"
+          aspectRatio="16/9"
+          icon={BookOpen}
+        />
         {course.level && (
           <div className="absolute start-3 top-3">
             <Badge variant={LEVEL_VARIANT[course.level]}>
