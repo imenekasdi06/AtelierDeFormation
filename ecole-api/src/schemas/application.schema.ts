@@ -5,6 +5,7 @@ import { VALIDATION, SUPPORTED_LOCALES } from '../config/validation.js';
 
 export const submitApplicationSchema = z.object({
   courseId: z.string().cuid('Invalid course ID.'),
+  sessionId: z.string().cuid('Invalid session ID.'),
   firstName: z
     .string()
     .min(VALIDATION.NAME.MIN)

@@ -56,6 +56,25 @@ export class ApplicationService {
       throw new AppError('COURSE_NOT_FOUND', 'The specified course was not found or is not available.');
     }
 
+    // The chosen session must exist, be published, belong to this course, and
+    // still be in the future (registration open).
+    const session = await this.applicationRepo.findSessionForValidation(dto.sessionId);
+    if (!session || !session.isPublished || session.courseId !== dto.courseId) {
+      throw new AppError('SESSION_NOT_FOUND', 'The selected session is not available for this course.');
+    }
+    if (session.startDate.getTime() <= Date.now()) {
+      throw new AppError(
+        'APPLICATION_DEADLINE_PASSED',
+        'Registration for the selected session has closed — it has already started.',
+      );
+    }
+
+    // Capacity: an application occupies a seat unless it was rejected.
+    const activeCount = await this.applicationRepo.countActiveBySession(dto.sessionId);
+    if (activeCount >= session.capacity) {
+      throw new AppError('SESSION_FULL', 'The selected session has reached its maximum capacity.');
+    }
+
     // AC-01: One active application per email per course
     const existing = await this.applicationRepo.findActiveByEmailAndCourse(dto.email, dto.courseId);
     if (existing) {
@@ -63,19 +82,6 @@ export class ApplicationService {
         'APPLICATION_ALREADY_EXISTS',
         'An active application for this course already exists for this email address.',
       );
-    }
-
-    // AC-02: Application deadline — must be before all sessions have started
-    const sessionCheck = await this.courseRepo.findById(dto.courseId);
-    if (sessionCheck) {
-      const hasUpcomingSessions = await this.courseRepo.hasActiveSessions(dto.courseId);
-      const sessionCount = (sessionCheck as unknown as { _count?: { sessions: number } })._count?.sessions ?? 0;
-      if (sessionCount > 0 && !hasUpcomingSessions) {
-        throw new AppError(
-          'APPLICATION_DEADLINE_PASSED',
-          'The application deadline for this course has passed. All sessions have already started.',
-        );
-      }
     }
 
     const application = await this.applicationRepo.create(dto);

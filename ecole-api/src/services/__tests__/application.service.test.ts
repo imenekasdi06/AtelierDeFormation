@@ -8,6 +8,8 @@ const mockApplicationRepo = {
   findActiveByEmailAndCourse: vi.fn(),
   create: vi.fn(),
   updateStatus: vi.fn(),
+  findSessionForValidation: vi.fn(),
+  countActiveBySession: vi.fn(),
 };
 
 const mockCourseRepo = {
@@ -40,6 +42,7 @@ describe('ApplicationService', () => {
   describe('submit', () => {
     const validDto = {
       courseId: 'course-1',
+      sessionId: 'session-1',
       firstName: 'Amira',
       lastName: 'Benali',
       email: 'amira@example.com',
@@ -62,8 +65,59 @@ describe('ApplicationService', () => {
       });
     });
 
+    it('throws SESSION_NOT_FOUND when session does not exist or belongs to another course', async () => {
+      mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true });
+      mockApplicationRepo.findSessionForValidation.mockResolvedValue(null);
+
+      await expect(service.submit(validDto)).rejects.toMatchObject({
+        code: 'SESSION_NOT_FOUND',
+        statusCode: 404,
+      });
+    });
+
+    it('throws APPLICATION_DEADLINE_PASSED when selected session has already started', async () => {
+      mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true });
+      mockApplicationRepo.findSessionForValidation.mockResolvedValue({
+        id: 'session-1',
+        courseId: 'course-1',
+        isPublished: true,
+        startDate: new Date(Date.now() - 10000), // in the past
+        capacity: 15,
+      });
+
+      await expect(service.submit(validDto)).rejects.toMatchObject({
+        code: 'APPLICATION_DEADLINE_PASSED',
+        statusCode: 422,
+      });
+    });
+
+    it('throws SESSION_FULL when capacity is reached', async () => {
+      mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true });
+      mockApplicationRepo.findSessionForValidation.mockResolvedValue({
+        id: 'session-1',
+        courseId: 'course-1',
+        isPublished: true,
+        startDate: new Date(Date.now() + 100000),
+        capacity: 15,
+      });
+      mockApplicationRepo.countActiveBySession.mockResolvedValue(15);
+
+      await expect(service.submit(validDto)).rejects.toMatchObject({
+        code: 'SESSION_FULL',
+        statusCode: 422,
+      });
+    });
+
     it('throws APPLICATION_ALREADY_EXISTS for duplicate active application (AC-01)', async () => {
       mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true });
+      mockApplicationRepo.findSessionForValidation.mockResolvedValue({
+        id: 'session-1',
+        courseId: 'course-1',
+        isPublished: true,
+        startDate: new Date(Date.now() + 100000),
+        capacity: 15,
+      });
+      mockApplicationRepo.countActiveBySession.mockResolvedValue(0);
       mockApplicationRepo.findActiveByEmailAndCourse.mockResolvedValue({
         id: 'existing-app',
         status: 'PENDING',
@@ -75,23 +129,17 @@ describe('ApplicationService', () => {
       });
     });
 
-    it('throws APPLICATION_DEADLINE_PASSED when all sessions started (AC-02)', async () => {
-      mockCourseRepo.findById
-        .mockResolvedValueOnce({ id: 'course-1', isPublished: true })
-        .mockResolvedValueOnce({ id: 'course-1', _count: { sessions: 2 } });
-      mockApplicationRepo.findActiveByEmailAndCourse.mockResolvedValue(null);
-      mockCourseRepo.hasActiveSessions.mockResolvedValue(false);
-
-      await expect(service.submit(validDto)).rejects.toMatchObject({
-        code: 'APPLICATION_DEADLINE_PASSED',
-        statusCode: 422,
-      });
-    });
-
     it('creates application successfully', async () => {
-      mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true, _count: { sessions: 0 } });
+      mockCourseRepo.findById.mockResolvedValue({ id: 'course-1', isPublished: true });
+      mockApplicationRepo.findSessionForValidation.mockResolvedValue({
+        id: 'session-1',
+        courseId: 'course-1',
+        isPublished: true,
+        startDate: new Date(Date.now() + 100000),
+        capacity: 15,
+      });
+      mockApplicationRepo.countActiveBySession.mockResolvedValue(0);
       mockApplicationRepo.findActiveByEmailAndCourse.mockResolvedValue(null);
-      mockCourseRepo.hasActiveSessions.mockResolvedValue(true);
       mockApplicationRepo.create.mockResolvedValue({
         id: 'app-1',
         status: 'PENDING',

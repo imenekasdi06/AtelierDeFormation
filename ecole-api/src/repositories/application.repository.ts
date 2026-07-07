@@ -115,11 +115,30 @@ export class ApplicationRepository {
     });
   }
 
+  /** Minimal session fields needed to validate a public application. */
+  async findSessionForValidation(sessionId: string) {
+    return this.prisma.session.findFirst({
+      where: { id: sessionId, deletedAt: null },
+      select: { id: true, courseId: true, isPublished: true, startDate: true, capacity: true },
+    });
+  }
+
+  /**
+   * Counts applications occupying a seat in a session — everything except
+   * rejected ones. Used to enforce session capacity at submit time.
+   */
+  async countActiveBySession(sessionId: string): Promise<number> {
+    return this.prisma.application.count({
+      where: { sessionId, status: { not: 'REJECTED' } },
+    });
+  }
+
   async create(data: SubmitApplicationDto, tx?: PrismaTransaction) {
     const client = toPrismaDelegateClient(tx ?? this.prisma);
     return client.application.create({
       data: {
         courseId: data.courseId,
+        sessionId: data.sessionId,
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,

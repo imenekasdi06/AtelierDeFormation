@@ -148,6 +148,9 @@ export class CourseRepository {
                 },
               },
             },
+            // Seats taken = applications not rejected. Lets clients show
+            // remaining seats and hide full sessions on the apply form.
+            _count: { select: { applications: { where: { status: { not: 'REJECTED' } } } } },
           },
           orderBy: { startDate: 'asc' },
         },

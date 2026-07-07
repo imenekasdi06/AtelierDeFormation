@@ -195,9 +195,10 @@ model Session {
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  course  Course   @relation(fields: [courseId], references: [id])
-  trainer Trainer? @relation(fields: [trainerId], references: [id])
-  groups  Group[]
+  course       Course        @relation(fields: [courseId], references: [id])
+  trainer      Trainer?      @relation(fields: [trainerId], references: [id])
+  groups       Group[]
+  applications Application[]
 
   @@index([courseId])
   @@index([trainerId])
@@ -229,6 +230,7 @@ model Group {
 model Application {
   id         String            @id @default(cuid())
   courseId   String
+  sessionId  String?
   firstName  String
   lastName   String
   email      String
@@ -241,9 +243,11 @@ model Application {
   updatedAt  DateTime          @updatedAt
 
   course     Course      @relation(fields: [courseId], references: [id])
+  session    Session?    @relation(fields: [sessionId], references: [id])
   enrollment Enrollment?
 
   @@index([courseId])
+  @@index([sessionId])
   @@index([status])
   @@index([email])
   @@index([createdAt])

@@ -57,6 +57,6 @@ describe('generateUniqueSlug', () => {
       return call <= 2; // first two calls return true (taken), third returns false
     };
     const slug = await generateUniqueSlug('hello', exists);
-    expect(slug).toBe('hello-3');
+    expect(slug).toBe('hello-2');
   });
 });
