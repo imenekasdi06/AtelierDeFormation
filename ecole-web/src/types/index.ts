@@ -135,7 +135,8 @@ export interface Session {
   };
   trainer?: TrainerSummary | null;
   groups?: Group[];
-  _count?: { groups: number };
+  /** `applications` = seats taken (non-rejected applications) on the public course detail. */
+  _count?: { groups?: number; applications?: number };
 }
 
 // ─── Group ────────────────────────────────────────────────────

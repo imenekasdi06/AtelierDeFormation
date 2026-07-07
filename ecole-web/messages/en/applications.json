@@ -1,6 +1,8 @@
 {
   "form": {
-    "meta": { "title": "Course Application" },
+    "meta": {
+      "title": "Course Application"
+    },
     "title": "Application Form",
     "subtitle": "Applying for: {course}",
     "fields": {
@@ -10,7 +12,10 @@
       "phone": "Phone",
       "phoneHint": "Optional — e.g. +213 555 123 456",
       "message": "Message / Motivation",
-      "messageHint": "Briefly describe your motivation"
+      "messageHint": "Briefly describe your motivation",
+      "session": "Session",
+      "sessionHint": "Pick the session you would like to attend.",
+      "sessionPlaceholder": "Choose a session"
     },
     "requiredFields": "Fields marked with an asterisk are required.",
     "submit": "Submit my application",
@@ -20,6 +25,11 @@
       "title": "Application submitted!",
       "description": "Your application has been received. We'll get back to you as soon as possible.",
       "back": "Back to courses"
+    },
+    "seatsLeft": "{count, plural, =1 {1 seat left} other {# seats left}}",
+    "noSessions": {
+      "title": "No open sessions right now",
+      "description": "This course has no sessions open for enrollment at the moment. Please check back later or contact us."
     }
   }
 }

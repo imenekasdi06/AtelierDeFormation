@@ -13,6 +13,7 @@ interface ApplicationFilters {
 
 interface SubmitApplicationInput {
   courseId: string;
+  sessionId: string;
   firstName: string;
   lastName: string;
   email: string;

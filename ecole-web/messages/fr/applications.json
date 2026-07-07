@@ -1,6 +1,8 @@
 {
   "form": {
-    "meta": { "title": "Candidature de Formation" },
+    "meta": {
+      "title": "Candidature de Formation"
+    },
     "title": "Formulaire de Candidature",
     "subtitle": "Candidature pour : {course}",
     "fields": {
@@ -10,7 +12,10 @@
       "phone": "Téléphone",
       "phoneHint": "Facultatif — ex. +213 555 123 456",
       "message": "Message / Motivation",
-      "messageHint": "Décrivez brièvement votre motivation"
+      "messageHint": "Décrivez brièvement votre motivation",
+      "session": "Session",
+      "sessionHint": "Choisissez la session que vous souhaitez suivre.",
+      "sessionPlaceholder": "Choisir une session"
     },
     "requiredFields": "Les champs marqués d'un astérisque sont obligatoires.",
     "submit": "Envoyer ma candidature",
@@ -20,6 +25,11 @@
       "title": "Candidature envoyée !",
       "description": "Votre candidature a bien été reçue. Nous vous contacterons dans les plus brefs délais.",
       "back": "Retour aux formations"
+    },
+    "seatsLeft": "{count, plural, =1 {1 place restante} other {# places restantes}}",
+    "noSessions": {
+      "title": "Aucune session ouverte pour le moment",
+      "description": "Ce cours n’a aucune session ouverte aux inscriptions pour l’instant. Revenez plus tard ou contactez-nous."
     }
   }
 }

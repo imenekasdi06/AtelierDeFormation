@@ -46,7 +46,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
   return (
     <Card
       variant="interactive"
-      className={cn('group flex h-full flex-col overflow-hidden', className)}
+      className={cn('relative group flex h-full flex-col overflow-hidden', className)}
     >
       {/* Thumbnail placeholder — swap for a generated image using the brief below */}
       <div className="relative overflow-hidden">

@@ -7,6 +7,7 @@ const SUPPORTED_LOCALES = ['fr', 'ar', 'kab', 'en'] as const;
 
 export const submitApplicationSchema = z.object({
   courseId: z.string().min(1, { message: 'validation.courseId.required' }),
+  sessionId: z.string().min(1, { message: 'validation.sessionId.required' }),
   firstName: z
     .string()
     .min(VALIDATION.NAME.MIN, { message: 'validation.firstName.min' })

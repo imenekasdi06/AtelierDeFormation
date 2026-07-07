@@ -12,7 +12,6 @@ import {
   GraduationCap,
   FileText,
   Mail,
-  Settings,
   GraduationCap as Logo,
   Menu,
   X,
@@ -35,7 +34,6 @@ const NAV_ITEMS = [
   { href: '/admin/trainers', icon: GraduationCap, labelKey: 'trainers' },
   { href: '/admin/applications', icon: FileText, labelKey: 'applications' },
   { href: '/admin/contact', icon: Mail, labelKey: 'contact' },
-  { href: '/admin/settings', icon: Settings, labelKey: 'settings' },
 ] as const;
 
 /**

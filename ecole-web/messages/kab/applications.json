@@ -1,6 +1,8 @@
 {
   "form": {
-    "meta": { "title": "Asuter n uselmed" },
+    "meta": {
+      "title": "Asuter n uselmed"
+    },
     "title": "Tafeṛmast n usuter",
     "subtitle": "Asuter i uselmed: {course}",
     "fields": {
@@ -10,7 +12,10 @@
       "phone": "Tilifun",
       "phoneHint": "Ur yettwasra ara — amedya +213 555 123 456",
       "message": "Izen / Sebba n usuter",
-      "messageHint": "Glem s wawal ajaziṛ sebba-inek"
+      "messageHint": "Glem s wawal ajaziṛ sebba-inek",
+      "session": "Tiɣimit",
+      "sessionHint": "Fren tiɣimit i tebɣiḍ ad tḥedreḍ.",
+      "sessionPlaceholder": "Fren tiɣimit"
     },
     "requiredFields": "Ifukan yesɛan asterreḥ (*) ttwasran.",
     "submit": "Azen asuter-iw",
@@ -20,6 +25,11 @@
       "title": "Asuter yettwazen!",
       "description": "Asuter-ik yettwarem akken iwata. Ad k-nermes s wallun.",
       "back": "Uɣal ɣer iselmaden"
+    },
+    "seatsLeft": "{count} n yimukan i d-yeqqimen",
+    "noSessions": {
+      "title": "Ulac tiɣimiyin yeldin akka tura",
+      "description": "Aselmed-agi ur yesɛi ara tiɣimiyin yeldin i ujerred akka tura. Ɛreḍ ticki neɣ nermes-aɣ-d."
     }
   }
 }
