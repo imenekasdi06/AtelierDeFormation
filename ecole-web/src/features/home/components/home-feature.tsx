@@ -121,6 +121,7 @@ export function HomeFeature() {
               aspectRatio="4/5"
               icon={GraduationCap}
               className="rounded-2xl shadow-elevation-lg"
+              src="/images/home/hero-learners.png"
             />
             {/* Floating stat chip */}
             <div className="absolute -bottom-5 start-6 rounded-xl border border-border bg-card px-4 py-3 shadow-elevation-md">

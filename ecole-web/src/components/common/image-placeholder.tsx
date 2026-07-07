@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { ComponentType } from 'react';
 import { ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,8 @@ export interface ImagePlaceholderProps {
   /** Glyph shown in the placeholder in lieu of the real image. Defaults to a generic image icon. */
   icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
   className?: string;
+  /** Optional path to a real generated image asset. If provided, renders the image instead of the placeholder. */
+  src?: string;
 }
 
 /**
@@ -27,6 +30,8 @@ export interface ImagePlaceholderProps {
  * Renders a textured, on-brand placeholder and carries the full art-direction
  * brief in its `title` attribute so the prompt is preserved for whoever
  * generates the final asset — never render `prompt`/`purpose` visibly.
+ *
+ * If a `src` is provided, it renders the actual image instead of the placeholder.
  */
 export function ImagePlaceholder({
   title,
@@ -38,9 +43,10 @@ export function ImagePlaceholder({
   brandingNotes,
   icon: Icon = ImageIcon,
   className,
+  src,
 }: ImagePlaceholderProps) {
   const brief = [
-    `${title} — placeholder`,
+    title,
     `Purpose: ${purpose}`,
     `Prompt: ${prompt}`,
     `Style: ${style}`,
@@ -51,11 +57,29 @@ export function ImagePlaceholder({
     .filter(Boolean)
     .join('\n');
 
+  if (src) {
+    return (
+      <div
+        style={{ aspectRatio }}
+        className={cn('relative w-full overflow-hidden', className)}
+      >
+        <Image
+          src={src}
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
+          priority={title.includes('Hero')}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       role="img"
       aria-label={title}
-      title={brief}
+      title={`${title} — placeholder\n${brief}`}
       style={{ aspectRatio }}
       className={cn(
         'bg-motif relative flex w-full items-center justify-center overflow-hidden',

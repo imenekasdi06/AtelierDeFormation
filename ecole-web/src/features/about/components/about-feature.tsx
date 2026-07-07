@@ -44,6 +44,7 @@ export function AboutFeature() {
               aspectRatio="4/3"
               icon={Users}
               className="rounded-2xl shadow-elevation-lg"
+              src="/images/about/story-workshop.png"
             />
           </Reveal>
         </div>

@@ -19,14 +19,16 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
   const displayName = translation?.displayName ?? `${trainer.user.firstName} ${trainer.user.lastName}`;
   const title = translation?.title ?? '';
 
+  const photoToUse = trainer.photoUrl || (trainer.user.email === 'formateur@ecole.dz' ? '/images/trainers/mohamed-benali.png' : null);
+
   return (
     <Card variant="default" className={cn('group overflow-hidden', className)}>
       <CardContent className="flex items-start gap-4 p-6">
         {/* Avatar */}
         <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/10">
-          {trainer.photoUrl ? (
+          {photoToUse ? (
             <Image
-              src={trainer.photoUrl}
+              src={photoToUse}
               alt={displayName}
               width={64}
               height={64}

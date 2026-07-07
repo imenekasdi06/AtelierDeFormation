@@ -19,6 +19,11 @@ const LEVEL_VARIANT: Record<CourseLevel, 'teal' | 'gold' | 'clay'> = {
   ADVANCED: 'clay',
 };
 
+const COURSE_IMAGES: Record<string, string> = {
+  'developpement-web-fullstack': '/images/courses/developpement-web-fullstack.png',
+  'design-ux-ui': '/images/courses/design-ux-ui.png',
+};
+
 /**
  * Displays a course card with title, category, level, duration, and session count.
  * Links to the course detail page.
@@ -36,6 +41,8 @@ export function CourseCard({ course, className }: CourseCardProps) {
 
   if (!translation) return null;
 
+  const courseImage = COURSE_IMAGES[course.slug];
+
   return (
     <Card
       variant="interactive"
@@ -52,6 +59,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
             colors="Terracotta clay and espresso earth tones over warm ivory; occasional deep-teal accent. NOT cool blue, NOT generic stock."
             aspectRatio="16/9"
             icon={BookOpen}
+            src={courseImage}
           />
         </div>
         {course.level && (
