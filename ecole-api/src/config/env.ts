@@ -63,10 +63,10 @@ export const env = {
   SMTP_SECURE: getEnvBool('SMTP_SECURE', false),
   SMTP_USER: getEnv('SMTP_USER', ''),
   SMTP_PASSWORD: getEnv('SMTP_PASSWORD', ''),
-  SMTP_FROM: getEnv('SMTP_FROM', '"École" <noreply@ecole.dz>'),
+  SMTP_FROM: getEnv('SMTP_FROM', '"Lady Academy" <noreply@ladyacademy.dz>'),
 
   // App
-  APP_NAME: getEnv('APP_NAME', 'École'),
+  APP_NAME: getEnv('APP_NAME', 'Lady Academy'),
   APP_URL: getEnv('APP_URL', 'http://localhost:3000'),
   API_URL: getEnv('API_URL', 'http://localhost:3001'),
 

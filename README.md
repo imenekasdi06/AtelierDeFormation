@@ -1,6 +1,6 @@
-# École — Professional Training Institute Platform
+# Lady Academy — Plateforme de Formation Féminine
 
-École is a premium, rooted-modern professional training institute web platform. The codebase is organized as a monorepo containing a Fastify backend API and a Next.js public/admin frontend.
+Lady Academy is a premium women-focused training academy platform for Bejaia. The codebase is organized as a monorepo containing a Fastify backend API and a Next.js public/admin frontend.
 
 ```
 ecole/
@@ -157,10 +157,10 @@ We use `next-intl` to support English (`en`), French (`fr`), Arabic (`ar`), and 
 
 ## 🎨 Theme & Design System
 
-École has a custom **rooted-modern** theme based on Maghrebi/Amazigh material culture.
+Lady Academy has a custom **Quiet Library** theme: warm cream, espresso brown, taupe, muted sage, and refined feminine ornament.
 * **Color Palette**: Tailored HSL earth tones:
-  * **Clay (Primary)**: Terracotta clay (`hsl(13 62% 44%)`)
-  * **Teal (Accent)**: Zellige cool-teal (`hsl(184 40% 28%)`)
+  * **Espresso (Primary)**: Rich espresso brown (`hsl(22 15% 29%)`)
+  * **Sage (Accent)**: Muted sage (`hsl(116 9% 40%)`)
   * **Paper (Background)**: Warm off-white (`hsl(36 33% 97%)`)
   * **Ink (Foreground)**: Deep espresso (`hsl(24 22% 13%)`)
 * **Typography**:

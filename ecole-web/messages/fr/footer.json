@@ -1,5 +1,5 @@
 {
-  "tagline": "Un institut de formation professionnelle ancré en Algérie — des compétences concrètes enseignées par des praticiens.",
+  "tagline": "Kasdi Imene imagine des ateliers créatifs pour apprendre des gestes concrets, développer ses idées et construire ses projets à Béjaïa.",
   "linksLabel": "Liens utiles",
   "explore": {
     "title": "Explorer",
@@ -15,9 +15,12 @@
   },
   "contact": {
     "title": "Nous contacter",
-    "address": "Alger, Algérie",
-    "email": "contact@ecole.dz",
-    "phone": "+213 21 00 00 00"
+    "address": "Adresse fictive · Béjaïa, Algérie",
+    "mapsUrl": "https://maps.google.com/?q=Bejaia%2C+Algeria",
+    "email": "contact@kasdi-imene.example",
+    "phone": "+213 000 00 00 00",
+    "instagram": "@atelier.kasdi.demo",
+    "instagramUrl": "https://example.com/atelier-kasdi-demo"
   },
   "newsletter": {
     "title": "Restez informé",

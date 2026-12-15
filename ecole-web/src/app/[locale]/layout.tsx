@@ -31,10 +31,10 @@ const notoSansArabic = Noto_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: {
-    template: '%s | École',
-    default: 'École — Plateforme de Formation',
+    template: '%s | Kasdi Imene',
+    default: 'Kasdi Imene — Atelier de formation créative',
   },
-  description: 'Découvrez nos formations professionnelles et inscrivez-vous en ligne.',
+  description: 'Découvrez les ateliers de formation créative de Kasdi Imene à Béjaïa.',
   robots: { index: true, follow: true },
 };
 

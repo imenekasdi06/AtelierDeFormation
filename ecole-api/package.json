@@ -1,7 +1,7 @@
 {
   "name": "ecole-api",
   "version": "1.0.0",
-  "description": "École Platform — REST API Backend",
+  "description": "Lady Academy Platform — REST API Backend",
   "private": true,
   "type": "module",
   "main": "dist/server.js",

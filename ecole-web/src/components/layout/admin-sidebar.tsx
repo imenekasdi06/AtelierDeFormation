@@ -69,7 +69,7 @@ export function AdminSidebar() {
         <div className="flex h-16 items-center border-b px-4">
           <Link href="/" className="flex items-center gap-2 font-display font-semibold text-primary">
             <Logo className="h-6 w-6" aria-hidden="true" />
-            <span className="tracking-tight">École Admin</span>
+            <span className="tracking-tight">Kasdi Imene · Admin</span>
           </Link>
           <Button
             variant="ghost"

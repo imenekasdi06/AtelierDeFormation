@@ -63,6 +63,7 @@
       "translationsHint": "الفرنسية مطلوبة. يمكن استكمال باقي اللغات لاحقاً.",
       "slug": "المعرف",
       "durationHours": "المدة (ساعات)",
+      "price": "السعر (دج)",
       "category": "الفئة",
       "categoryPlaceholder": "اختر فئة",
       "noCategory": "بدون فئة",

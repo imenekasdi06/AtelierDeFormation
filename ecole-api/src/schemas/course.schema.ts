@@ -33,6 +33,7 @@ export const createCourseSchema = z.object({
     .max(VALIDATION.DURATION_HOURS.MAX)
     .optional()
     .nullable(),
+  price: z.number().min(0).max(99999999.99).optional().nullable(),
   level: z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']).optional().nullable(),
   isPublished: z.boolean().default(false),
   translations: z.array(courseTranslationSchema).min(1, 'At least one translation is required.'),
@@ -60,7 +61,7 @@ export const courseFiltersSchema = z.object({
   level: z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']).optional(),
   isPublished: z.coerce.boolean().optional(),
   search: z.string().max(200).optional(),
-  sort: z.enum(['createdAt', 'title', 'durationHours']).default('createdAt'),
+  sort: z.enum(['createdAt', 'title', 'durationHours', 'price']).default('createdAt'),
   order: z.enum(['asc', 'desc']).default('desc'),
 });
 

@@ -1,7 +1,7 @@
 {
   "name": "ecole-web",
   "version": "1.0.0",
-  "description": "École Platform — Next.js Frontend",
+  "description": "Lady Academy Platform — Next.js Frontend",
   "private": true,
   "type": "module",
   "scripts": {

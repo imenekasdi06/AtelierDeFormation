@@ -15,7 +15,7 @@ const badgeVariants = cva(
         warning: 'border-transparent bg-amber-100 text-amber-800 dark:bg-amber-900/20 dark:text-amber-400',
         info: 'border-transparent bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400',
         /* Brand-aligned level badges */
-        teal: 'border-transparent bg-teal/12 text-teal dark:bg-teal/20 dark:text-teal',
+        sage: 'border-transparent bg-sage/12 text-sage dark:bg-sage/20 dark:text-sage',
         gold: 'border-transparent bg-gold/18 text-[hsl(30_70%_28%)] dark:bg-gold/20 dark:text-gold',
         clay: 'border-transparent bg-primary/12 text-primary dark:bg-primary/20 dark:text-primary',
       },

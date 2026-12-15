@@ -15,9 +15,12 @@
   },
   "contact": {
     "title": "Nermes-aɣ",
-    "address": "Lezzayer Tamanaɣt, Lezzayer",
-    "email": "contact@ecole.dz",
-    "phone": "+213 21 00 00 00"
+    "address": "Tansa tamekṛuḍt · Bgayet, Lezzayer",
+    "mapsUrl": "https://maps.google.com/?q=Bejaia%2C+Algeria",
+    "email": "contact@kasdi-imene.example",
+    "phone": "+213 000 00 00 00",
+    "instagram": "@atelier.kasdi.demo",
+    "instagramUrl": "https://example.com/atelier-kasdi-demo"
   },
   "newsletter": {
     "title": "Qqim d amvan",

@@ -65,6 +65,7 @@ export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
     defaultValues: {
       slug: '',
       categoryId: '',
+      price: undefined,
       isPublished: false,
       translations: LOCALES.map((loc) => ({ locale: loc, title: '', description: '', objectives: '', prerequisites: '' })),
     },
@@ -77,6 +78,7 @@ export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
         slug: course.slug,
         categoryId: course.categoryId ?? '',
         durationHours: course.durationHours ?? undefined,
+        price: course.price == null ? undefined : Number(course.price),
         level: course.level ?? undefined,
         isPublished: course.isPublished,
         translations: LOCALES.map((loc) => {
@@ -109,6 +111,7 @@ export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
         ...values,
         categoryId: values.categoryId || null,
         durationHours: values.durationHours || null,
+        price: values.price ?? null,
         level: values.level || null,
         translations: values.translations.map((tr) => ({
           ...tr,
@@ -155,6 +158,14 @@ export function CourseFormFeature({ courseId }: CourseFormFeatureProps) {
 
               <FormField id="durationHours" label={t('form.durationHours')}>
                 <Input {...register('durationHours')} type="number" min={1} />
+              </FormField>
+
+              <FormField
+                id="price"
+                label={t('form.price')}
+                error={errors.price ? tValidation(errors.price.message as string) : undefined}
+              >
+                <Input {...register('price')} type="number" min={0} step="0.01" />
               </FormField>
             </div>
 

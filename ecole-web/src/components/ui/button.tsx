@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground shadow-elevation-sm hover:bg-primary/90 hover:shadow-elevation-md',
-        teal: 'bg-teal text-teal-foreground shadow-elevation-sm hover:bg-teal/90 hover:shadow-elevation-md',
+        sage: 'bg-sage text-sage-foreground shadow-elevation-sm hover:bg-sage/90 hover:shadow-elevation-md',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',

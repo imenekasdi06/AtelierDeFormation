@@ -28,6 +28,8 @@
   "detail": {
     "meta": { "title": "Talqayt n uselmed" },
     "duration": "{hours} n yisragen",
+    "price": "{amount} DA",
+    "priceOnRequest": "Ssuma s usuter",
     "sessions": "{count, plural, =0 {Ulac tiɣimit} one {# tiɣimit} other {# tiɣimatin}}",
     "objectives": "Ayen ittwarran",
     "prerequisites": "Ayen ilaqen uqbel",

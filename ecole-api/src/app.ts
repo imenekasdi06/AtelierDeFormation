@@ -41,9 +41,9 @@ export async function buildApp() {
     return reply.send({
       success: true,
       data: {
-        name: 'École API',
+        name: 'Lady Academy API',
         version: '1.0.0',
-        description: 'Educational Management Platform API',
+        description: 'Women training academy management platform API',
         documentation: `${env.API_URL}/documentation`,
         baseUrl: `${env.API_URL}/api/v1`,
       },

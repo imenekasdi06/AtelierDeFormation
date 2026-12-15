@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
-import { User } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { ImagePlaceholder } from '@/components/common/image-placeholder';
 import type { Trainer } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +17,7 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
   const displayName = translation?.displayName ?? `${trainer.user.firstName} ${trainer.user.lastName}`;
   const title = translation?.title ?? '';
 
-  const photoToUse = trainer.photoUrl || (trainer.user.email === 'formateur@ecole.dz' ? '/images/trainers/mohamed-benali.png' : null);
+  const photoToUse = trainer.photoUrl;
 
   return (
     <Card variant="default" className={cn('group overflow-hidden', className)}>
@@ -35,22 +33,18 @@ export function TrainerCard({ trainer, className }: TrainerCardProps) {
               className="h-full w-full object-cover"
             />
           ) : (
-            <ImagePlaceholder
-              title="Trainer headshot"
-              purpose="Professional headshot shown on trainer cards when no photo has been uploaded yet."
-              prompt={`Warm, natural professional portrait of a trainer${title ? ` who works in ${title}` : ''} — approachable, mid-career, soft daylight, shoulders-up, plain warm background. Real and human, not a stock silhouette.`}
-              style="Warm natural portrait photography, soft daylight"
-              colors="Warm ivory/clay background with gentle earth tones; NOT cool studio blue"
-              aspectRatio="1/1"
-              icon={User}
-              className="rounded-full"
-            />
+            <span
+              aria-hidden="true"
+              className="flex h-full w-full items-center justify-center bg-primary/10 font-display text-lg font-semibold uppercase text-primary"
+            >
+              {displayName.split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join('')}
+            </span>
           )}
         </div>
 
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-lg font-semibold leading-tight">{displayName}</h2>
-          {title && <p className="mt-0.5 text-sm font-medium text-teal">{title}</p>}
+          {title && <p className="mt-0.5 text-sm font-medium text-sage">{title}</p>}
           {translation?.bio && (
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
               {translation.bio}

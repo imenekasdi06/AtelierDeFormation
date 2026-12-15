@@ -1,5 +1,5 @@
 {
-  "tagline": "A professional training institute rooted in Algeria — practical skills taught by people who do the work.",
+  "tagline": "Kasdi Imene creates hands-on creative workshops to build practical skills and bring new projects to life in Bejaia.",
   "linksLabel": "Useful links",
   "explore": {
     "title": "Explore",
@@ -15,9 +15,12 @@
   },
   "contact": {
     "title": "Get in touch",
-    "address": "Algiers, Algeria",
-    "email": "contact@ecole.dz",
-    "phone": "+213 21 00 00 00"
+    "address": "Fictional address · Bejaia, Algeria",
+    "mapsUrl": "https://maps.google.com/?q=Bejaia%2C+Algeria",
+    "email": "contact@kasdi-imene.example",
+    "phone": "+213 000 00 00 00",
+    "instagram": "@atelier.kasdi.demo",
+    "instagramUrl": "https://example.com/atelier-kasdi-demo"
   },
   "newsletter": {
     "title": "Stay in the loop",

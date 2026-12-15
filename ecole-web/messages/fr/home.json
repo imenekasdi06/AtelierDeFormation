@@ -1,64 +1,64 @@
 {
   "meta": {
-    "title": "École — Formation professionnelle en Algérie",
-    "description": "Des formations professionnelles pratiques, assurées par des praticiens du métier. Acquérez de vraies compétences, obtenez un certificat reconnu et inscrivez-vous en ligne."
+    "title": "Kasdi Imene — Atelier de formation créative à Béjaïa",
+    "description": "L'atelier de Kasdi Imene à Béjaïa : des formations créatives, des savoir-faire concrets et des projets qui prennent vie."
   },
   "hero": {
-    "badge": "Formation professionnelle certifiée",
-    "title": "Apprenez un métier qui construit une carrière",
-    "subtitle": "École est un institut de formation professionnelle en Algérie. Des formations concrètes, assurées par des gens qui exercent le métier — pas seulement qui l'enseignent.",
-    "cta": { "courses": "Voir les formations", "contact": "Parlez-nous" },
-    "trust": "La confiance de plus de 2 000 apprenants à travers l'Algérie"
+    "badge": "L'atelier créatif de Kasdi Imene · Béjaïa",
+    "title": "Apprendre un métier. Imaginer sa propre voie.",
+    "subtitle": "Un atelier où les idées deviennent des gestes, puis des projets. Explorez des formations concrètes en beauté, artisanat, pâtisserie et digital, imaginées par Kasdi Imene.",
+    "cta": { "courses": "Explorer l'atelier", "contact": "Rencontrer Imene" },
+    "trust": "Des savoir-faire à emporter, des projets à faire grandir"
   },
   "stats": {
-    "ariaLabel": "L'institut en un coup d'œil",
-    "courses": { "value": "50+", "label": "Formations, métiers & tech" },
-    "students": { "value": "2 000+", "label": "Apprenants formés" },
-    "trainers": { "value": "15+", "label": "Praticiens en activité" },
-    "satisfaction": { "value": "97%", "label": "Nous recommandent" }
+    "ariaLabel": "L'académie en un coup d'œil",
+    "courses": { "value": "6+", "label": "Domaines de formation" },
+    "students": { "value": "500+", "label": "Femmes formées" },
+    "trainers": { "value": "10+", "label": "Formatrices qualifiées" },
+    "satisfaction": { "value": "98%", "label": "Nous recommandent" }
   },
   "why": {
-    "title": "Pourquoi se former à École",
-    "subtitle": "On reste pratiques, ancrés localement et honnêtes sur les résultats.",
+    "title": "Un atelier pour passer à l'action",
+    "subtitle": "On apprend en faisant, on progresse ensemble, et chaque idée peut devenir un vrai projet.",
     "items": {
-      "practitioners": { "title": "Enseigné par des praticiens", "description": "Chaque formateur exerce le métier qu'il enseigne. Vous apprenez comment le travail se fait vraiment, par celui qui le fait." },
-      "handsOn": { "title": "Du concret dès le premier jour", "description": "Des projets et de vrais outils plutôt que des diapositives. Vous repartez avec des réalisations à montrer." },
-      "recognized": { "title": "Un certificat qui compte", "description": "À la fin, obtenez un certificat reconnu, compris et apprécié des employeurs en Algérie." },
-      "multilingual": { "title": "Dans votre langue", "description": "Apprenez et soyez accompagné en arabe, français, kabyle ou anglais — comme vous êtes le plus à l'aise." }
+      "practitioners": { "title": "Formations 100% pratiques", "description": "Pas de théorie interminable. Dès le premier jour, vous travaillez avec de vrais outils et de vraies techniques pour maîtriser votre métier." },
+      "handsOn": { "title": "Attestation à la fin", "description": "Chaque formation se termine par une attestation reconnue. Vous repartez avec une preuve de vos compétences." },
+      "recognized": { "title": "Ambiance féminine & bienveillante", "description": "Un cadre pensé pour les femmes, où vous apprenez en confiance, entre passionnées qui partagent les mêmes ambitions." },
+      "multilingual": { "title": "Horaires flexibles", "description": "Des sessions adaptées à votre emploi du temps. Formations en journée, le week-end ou en groupes intensifs d'été." }
     }
   },
   "how": {
-    "title": "De curieux à inscrit en trois étapes",
-    "subtitle": "Pas de files d'attente ni de paperasse. Inscrivez-vous en ligne, on s'occupe du reste.",
+    "title": "Votre prochain chapitre commence ici",
+    "subtitle": "Choisissez une envie, découvrez le programme, puis construisez la suite à votre rythme.",
     "steps": {
-      "browse": { "title": "Trouvez votre formation", "description": "Filtrez le catalogue par domaine et niveau jusqu'à trouver ce qui vous convient." },
+      "browse": { "title": "Choisissez votre formation", "description": "Parcourez notre catalogue : coiffure, esthétique, couture, pâtisserie, langues ou digital." },
       "apply": { "title": "Inscrivez-vous en ligne", "description": "Un court formulaire en quelques minutes. Sans compte ni frais pour commencer." },
-      "start": { "title": "Obtenez votre place et commencez", "description": "Notre équipe examine votre demande, confirme votre place et vous accueille." }
+      "start": { "title": "Rejoignez votre groupe", "description": "Notre équipe confirme votre place et vous accueille dans votre groupe de formation." }
     }
   },
   "featured": {
-    "title": "Formations en vedette",
-    "subtitle": "Quelques programmes que nos apprenants choisissent en ce moment.",
+    "title": "Les ateliers du moment",
+    "subtitle": "Des formations pensées autour de gestes utiles, de belles idées et de nouvelles possibilités.",
     "viewAll": "Voir toutes les formations"
   },
   "trainers": {
-    "title": "Celles et ceux qui vont vous former",
-    "subtitle": "Praticiens d'abord, formateurs ensuite — l'ordre compte.",
-    "cta": "Voir tous les formateurs"
+    "title": "Les personnes qui transmettent",
+    "subtitle": "Des professionnelles passionnées partagent leurs techniques et leur expérience.",
+    "cta": "Voir toutes les formatrices"
   },
   "testimonials": {
-    "title": "Ce que disent nos apprenants",
-    "subtitle": "De vraies personnes, de vrais résultats.",
+    "title": "Ce que disent nos apprenantes",
+    "subtitle": "De vraies femmes, de vrais résultats.",
     "items": {
-      "one": { "quote": "Je suis arrivée sans rien connaître et repartie avec un portfolio et une offre d'emploi. Les formateurs sont vraiment impliqués.", "name": "Yasmine B.", "role": "Diplômée en développement web" },
-      "two": { "quote": "Tout était pratique. Dès la deuxième semaine, je travaillais sur de vrais équipements.", "name": "Karim A.", "role": "Diplômé en maintenance électrique" },
-      "three": { "quote": "Pouvoir étudier en kabyle a fait une vraie différence pour moi. Je ne me suis jamais senti perdu.", "name": "Lydia M.", "role": "Diplômée en comptabilité" }
+      "one": { "quote": "Grâce à l'atelier de Kasdi Imene, j'ai appris la coiffure de A à Z. Aujourd'hui, j'ai mon propre salon à Bejaia !", "name": "Samira K.", "role": "Diplômée en Coiffure Dame" },
+      "two": { "quote": "La formation en pâtisserie était 100% pratique. J'ai lancé mon business de gâteaux sur commande dès la fin du stage.", "name": "Nassima R.", "role": "Diplômée en Cake Design" },
+      "three": { "quote": "L'ambiance est incroyable — entre femmes, on se motive. La formation Business & Digital m'a donné la confiance pour lancer ma boutique en ligne.", "name": "Lydia M.", "role": "Diplômée en Marketing Digital" }
     }
   },
   "cta": {
-    "title": "Votre prochaine compétence commence ici",
-    "subtitle": "Parcourez le catalogue et inscrivez-vous en quelques minutes. Une place est peut-être plus proche que vous ne le pensez.",
-    "button": "Découvrir nos formations",
-    "secondary": "Poser une question"
+    "title": "Une idée en tête ? Donnons-lui forme.",
+    "subtitle": "Découvrez les prochains ateliers de Kasdi Imene et trouvez celui qui vous donnera envie de commencer.",
+    "button": "Voir les ateliers",
+    "secondary": "Écrire à Imene"
   }
 }

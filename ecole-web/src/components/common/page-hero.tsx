@@ -20,7 +20,7 @@ export function PageHero({ title, subtitle, eyebrow, children, className }: Page
     <section className={cn('bg-motif relative overflow-hidden border-b border-border', className)}>
       <div className="container relative z-10 py-14 md:py-20">
         {eyebrow && (
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-teal">{eyebrow}</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-sage">{eyebrow}</p>
         )}
         <h1 className="max-w-3xl font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.025em]">
           {title}

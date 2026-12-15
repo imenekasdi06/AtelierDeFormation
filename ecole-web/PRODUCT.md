@@ -19,7 +19,7 @@ course that fits, and apply with confidence.
 
 ## Product Purpose
 
-École is a professional training institute. The public site exists to convert a
+Lady Academy is a women-focused training academy in Bejaia. The public site exists to convert a
 skeptical visitor into an applicant: present the catalog clearly, prove the
 institute's competence (trainers, outcomes, track record), and make applying
 frictionless. Success = an applicant who understood what they were signing up
@@ -27,7 +27,7 @@ for and trusts they'll be taught well.
 
 ## Brand Personality
 
-Rooted, confident, warm-precise. École is a *local* institution with real
+Elegant, welcoming, professional, feminine. Lady Academy is a *local* institution with real
 craft — not a faceless global e-learning brand. Voice is direct and human:
 plainspoken about outcomes, never hypey. Three words: **grounded, credible,
 generous**. The interface should feel like a well-run place with a point of
@@ -36,7 +36,7 @@ view, evoking trust and belonging rather than aspiration-by-stock-photo.
 ## Anti-references
 
 - **Generic global e-learning / SaaS** (Udemy/Coursera-clone card grids, purple
-  gradients, indigo-on-white, cartoon 3D blobs). École is a place, not a MOOC.
+  gradients, indigo-on-white, cartoon 3D blobs). Lady Academy is a place, not a MOOC.
 - **Warm-beige "AI default"** — cream/sand body + one indigo accent + tiny
   tracked eyebrows above every section. The starting point of this very repo;
   explicitly the thing to escape.
@@ -44,7 +44,7 @@ view, evoking trust and belonging rather than aspiration-by-stock-photo.
   literal tourist imagery. Cultural rooting comes from *type, geometry, palette,
   and real human/craft imagery*, never from postcard symbols.
 - **Editorial-magazine costume** — display-serif italic + drop caps + broadsheet
-  rules. Wrong lane; École isn't a magazine.
+  rules. Wrong lane; Lady Academy isn't a magazine.
 
 ## Design Principles
 
@@ -56,7 +56,7 @@ view, evoking trust and belonging rather than aspiration-by-stock-photo.
    the risk of applying. Prefer specifics (named trainers, real numbers, clear
    process) over adjectives.
 3. **Warmth with a spine.** The palette is warm, but broken up by deep espresso
-   ink and a cool zellige-teal counterpoint so it never dissolves into beige.
+   ink and a muted sage counterpoint so it never dissolves into beige.
    Committed color, not timid neutrals.
 4. **Legible in four scripts.** Latin, Arabic, and RTL are first-class. Type,
    spacing, and layout must hold up in French, Arabic, Kabyle and English — the

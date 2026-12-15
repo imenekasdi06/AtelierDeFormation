@@ -32,6 +32,7 @@ interface CreateCourseInput {
   slug: string;
   categoryId?: string | null;
   durationHours?: number | null;
+  price?: number | null;
   level?: CourseLevel | null;
   isPublished?: boolean;
   translations: CourseTranslationInput[];

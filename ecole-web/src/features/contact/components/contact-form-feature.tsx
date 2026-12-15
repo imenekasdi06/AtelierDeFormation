@@ -65,7 +65,7 @@ export function ContactFormFeature() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-teal/12 p-3 text-teal">
+              <div className="rounded-xl bg-sage/12 p-3 text-sage">
                 <Mail className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>

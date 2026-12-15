@@ -63,6 +63,7 @@
       "translationsHint": "French is required. Other languages can be completed later.",
       "slug": "Slug",
       "durationHours": "Duration (hours)",
+      "price": "Price (DA)",
       "category": "Category",
       "categoryPlaceholder": "Select a category",
       "noCategory": "No category",

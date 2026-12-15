@@ -75,6 +75,7 @@ export interface CourseListItem {
   slug: string;
   level: CourseLevel | null;
   durationHours: number | null;
+  price: number | string | null;
   isPublished: boolean;
   createdAt: string;
   updatedAt: string;

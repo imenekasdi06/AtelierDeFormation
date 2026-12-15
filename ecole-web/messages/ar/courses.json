@@ -13,6 +13,8 @@
   "detail": {
     "meta": { "title": "تفاصيل التدريب" },
     "duration": "{hours} ساعة",
+    "price": "{amount} دج",
+    "priceOnRequest": "السعر عند الطلب",
     "sessions": "{count, plural, =0 {لا دورات} one {دورة واحدة} other {# دورات}}",
     "objectives": "الأهداف",
     "prerequisites": "المتطلبات السابقة",

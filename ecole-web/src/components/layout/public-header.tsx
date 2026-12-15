@@ -49,12 +49,17 @@ export function PublicHeader() {
         {/* Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-primary transition-opacity hover:opacity-80"
-          aria-label="École — home"
+          className="flex items-center gap-3 text-primary transition-opacity hover:opacity-80"
+          aria-label="Kasdi Imene — accueil"
         >
-          <BrandMark className="h-7 w-7" />
-          <span className="font-display text-lg font-semibold tracking-tight text-foreground">
-            École
+          <BrandMark className="h-12 w-12 rounded-full border border-border bg-white p-1" />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-base font-bold uppercase tracking-[0.14em] text-foreground sm:text-lg">
+              Kasdi Imene
+            </span>
+            <span className="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Atelier · Béjaïa
+            </span>
           </span>
         </Link>
 

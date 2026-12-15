@@ -45,9 +45,9 @@ const config: Config = {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
         },
-        teal: {
-          DEFAULT: 'hsl(var(--teal))',
-          foreground: 'hsl(var(--teal-foreground))',
+        sage: {
+          DEFAULT: 'hsl(var(--sage))',
+          foreground: 'hsl(var(--sage-foreground))',
         },
         gold: {
           DEFAULT: 'hsl(var(--gold))',

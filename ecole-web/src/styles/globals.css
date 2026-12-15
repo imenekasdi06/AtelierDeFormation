@@ -2,7 +2,7 @@
 @config "../../tailwind.config.ts";
 
 @theme {
-  /* ─── Type ─────────────────────────────────────────── */
+  /* â”€â”€â”€ Type â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
   --font-arabic: "Noto Sans Arabic", system-ui, sans-serif;
@@ -11,45 +11,43 @@
 
 @layer base {
   :root {
-    /* ─── École "Kabyle-pottery earth" palette (HSL channels) ───
-       Clay + espresso ink + zellige teal on warm ivory.
-       All text pairs verified ≥ WCAG AA. */
-    --background: 36 33% 97%;   /* warm ivory paper */
-    --foreground: 24 22% 13%;   /* deep espresso ink */
-    --card: 36 42% 99%;
-    --card-foreground: 24 22% 13%;
-    --popover: 36 42% 99%;
-    --popover-foreground: 24 22% 13%;
+    /* Atelier Imene palette: ivory paper, ink, clay and zellige teal. */
+    --background: 42 38% 96%;
+    --foreground: 218 28% 16%;
+    --card: 42 45% 99%;
+    --card-foreground: 218 28% 16%;
+    --popover: 42 45% 99%;
+    --popover-foreground: 218 28% 16%;
 
-    --primary: 13 62% 44%;      /* madder clay / terracotta */
-    --primary-foreground: 40 33% 98%;
+    --primary: 16 70% 43%;
+    --primary-foreground: 42 45% 98%;
 
-    --secondary: 36 24% 92%;    /* sand */
-    --secondary-foreground: 24 20% 16%;
-    --muted: 36 24% 92%;
-    --muted-foreground: 26 12% 36%;
-    --accent: 34 22% 90%;       /* neutral hover surface (NOT the brand teal) */
-    --accent-foreground: 24 20% 16%;
+    --secondary: 184 36% 30%;
+    --secondary-foreground: 42 45% 98%;
+    --muted: 38 25% 90%;
+    --muted-foreground: 218 14% 34%;
+    --accent: 38 31% 88%;
+    --accent-foreground: 218 28% 16%;
 
-    /* Zellige teal — the cool counterpoint. Its own token, used deliberately. */
-    --teal: 184 40% 28%;
-    --teal-foreground: 40 33% 98%;
-    /* Saffron/brass — micro-accent only (stars, marks). Pair with ink text. */
-    --gold: 38 78% 48%;
-    --gold-foreground: 24 22% 13%;
+    /* Zellige teal is the cool counterpoint to clay. */
+    --sage: 184 36% 30%;
+    --sage-foreground: 42 45% 98%;
+    /* Brass gold stays a small detail accent. */
+    --gold: 39 76% 45%;
+    --gold-foreground: 218 28% 16%;
 
     --destructive: 6 68% 46%;
     --destructive-foreground: 40 33% 98%;
 
-    --border: 32 18% 87%;
-    --input: 32 18% 87%;
-    --ring: 13 62% 44%;
+    --border: 35 20% 82%;
+    --input: 35 20% 82%;
+    --ring: 16 70% 43%;
     --radius: 0.625rem;
 
     /* Tinted shadows keyed to espresso, not flat black */
-    --shadow-color: 24 40% 18%;
+    --shadow-color: 218 28% 16%;
     --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.07);
-    --shadow-md: 0 6px 20px -6px hsl(var(--shadow-color) / 0.16), 0 2px 6px -3px hsl(var(--shadow-color) / 0.10);
+    --shadow-md: 0 10px 24px -12px hsl(var(--shadow-color) / 0.16), 0 2px 6px -3px hsl(var(--shadow-color) / 0.10);
     --shadow-lg: 0 20px 48px -16px hsl(var(--shadow-color) / 0.24), 0 6px 14px -6px hsl(var(--shadow-color) / 0.12);
 
     /* Semantic easing */
@@ -58,36 +56,36 @@
   }
 
   .dark {
-    --background: 24 24% 9%;
-    --foreground: 36 30% 94%;
-    --card: 24 20% 12%;
-    --card-foreground: 36 30% 94%;
-    --popover: 24 20% 12%;
-    --popover-foreground: 36 30% 94%;
+    --background: 218 25% 10%;
+    --foreground: 42 35% 94%;
+    --card: 218 22% 14%;
+    --card-foreground: 42 35% 94%;
+    --popover: 218 22% 14%;
+    --popover-foreground: 42 35% 94%;
 
-    --primary: 16 74% 57%;
-    --primary-foreground: 24 30% 10%;
+    --primary: 16 70% 58%;
+    --primary-foreground: 218 25% 10%;
 
-    --secondary: 24 14% 18%;
-    --secondary-foreground: 36 30% 94%;
-    --muted: 24 14% 18%;
-    --muted-foreground: 32 12% 66%;
-    --accent: 24 14% 20%;
-    --accent-foreground: 36 30% 94%;
+    --secondary: 184 36% 48%;
+    --secondary-foreground: 218 25% 10%;
+    --muted: 218 17% 20%;
+    --muted-foreground: 38 15% 72%;
+    --accent: 218 17% 22%;
+    --accent-foreground: 42 35% 94%;
 
-    --teal: 176 44% 55%;
-    --teal-foreground: 24 30% 10%;
-    --gold: 40 82% 62%;
-    --gold-foreground: 24 30% 10%;
+    --sage: 184 36% 48%;
+    --sage-foreground: 218 25% 10%;
+    --gold: 39 76% 58%;
+    --gold-foreground: 218 25% 10%;
 
     --destructive: 6 60% 50%;
     --destructive-foreground: 40 33% 98%;
 
-    --border: 24 14% 20%;
-    --input: 24 14% 20%;
-    --ring: 16 74% 57%;
+    --border: 218 15% 27%;
+    --input: 218 15% 27%;
+    --ring: 16 70% 58%;
 
-    --shadow-color: 24 60% 2%;
+    --shadow-color: 218 25% 4%;
     --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.32);
     --shadow-md: 0 6px 20px -6px hsl(var(--shadow-color) / 0.5), 0 2px 6px -3px hsl(var(--shadow-color) / 0.34);
     --shadow-lg: 0 20px 48px -16px hsl(var(--shadow-color) / 0.6), 0 6px 14px -6px hsl(var(--shadow-color) / 0.4);
@@ -146,9 +144,9 @@
     @apply rounded-md bg-primary px-4 py-2 text-primary-foreground font-medium;
   }
 
-  /* ─── Zellige / Amazigh geometric motif ───────────────
+  /* â”€â”€â”€ Zellige / Amazigh geometric motif â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
      Crisp repeating diamond+chevron carpet geometry at very low opacity.
-     Deliberate cultural ornament — replaces the old feTurbulence grain.
+     Deliberate cultural ornament â€” replaces the old feTurbulence grain.
      Apply to a `relative` container; give inner content `relative z-10`. */
   .bg-motif {
     position: relative;
@@ -175,7 +173,7 @@
     background: linear-gradient(90deg, transparent, hsl(var(--border)) 15%, hsl(var(--border)) 85%, transparent);
   }
 
-  /* ─── Reveal-on-scroll primitive ──────────────────────
+  /* â”€â”€â”€ Reveal-on-scroll primitive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
      Content is fully visible by default (SSR / no-JS / headless all safe).
      The Reveal component adds `.reveal-init` *before paint* only on the client,
      then `.is-in` on intersect (with a failsafe), so content always ends visible. */

@@ -89,6 +89,10 @@ export const courseFormSchema = z.object({
     emptyToUndefined,
     z.coerce.number().int().min(VALIDATION.DURATION_HOURS.MIN).max(VALIDATION.DURATION_HOURS.MAX).optional(),
   ),
+  price: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().min(0).max(99999999.99).optional(),
+  ),
   level: z.preprocess(
     emptyToUndefined,
     z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']).optional(),

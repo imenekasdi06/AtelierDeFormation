@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/common/reveal';
 import { ImagePlaceholder } from '@/components/common/image-placeholder';
 import { Link } from '@/i18n/navigation';
+import { REAL_PHOTOS } from '@/lib/photos';
 import {
   Wrench,
   PenTool,
@@ -101,7 +102,7 @@ export function HomeFeature() {
                 {[0, 1, 2, 3].map((i) => (
                   <span
                     key={i}
-                    className="h-8 w-8 rounded-full border-2 border-background bg-gradient-to-br from-primary/30 to-teal/30"
+                    className="h-8 w-8 rounded-full border-2 border-background bg-gradient-to-br from-primary/30 to-sage/30"
                     aria-hidden="true"
                   />
                 ))}
@@ -113,15 +114,18 @@ export function HomeFeature() {
           {/* Hero visual */}
           <div className="animate-rise-in relative" style={{ animationDelay: '150ms' }}>
             <ImagePlaceholder
-              title="Hero — learners at work"
-              purpose="Anchors the homepage with a warm, concrete image of real training instead of empty space beside the headline."
-              prompt="Candid wide shot of adult learners in a bright Algerian vocational training workshop — a small group around a workbench and laptops, a trainer leaning in to help, hands engaged with real tools and screens, warm afternoon light through large windows. Natural, unposed, dignified. No visible text or logos."
-              style="Warm documentary photography, soft natural light, shallow depth of field"
-              colors="Terracotta clay and espresso earth tones, warm ivory light, occasional deep-teal accents; NOT cool blue, NOT desert/tourist clichés"
+              title={REAL_PHOTOS.workshop.alt}
+              purpose="A real workshop photograph grounds the studio in hands-on learning."
+              sceneDescription={REAL_PHOTOS.workshop.alt}
+              style="Real documentary photography"
+              colors="Natural workshop colors"
               aspectRatio="4/5"
               icon={GraduationCap}
               className="rounded-2xl shadow-elevation-lg"
-              src="/images/home/hero-learners.png"
+              src={REAL_PHOTOS.workshop.src}
+              photoCredit={REAL_PHOTOS.workshop.credit}
+              photoCreditHref={REAL_PHOTOS.workshop.creditHref}
+              priority
             />
             {/* Floating stat chip */}
             <div className="absolute -bottom-5 start-6 rounded-xl border border-border bg-card px-4 py-3 shadow-elevation-md">
@@ -133,9 +137,9 @@ export function HomeFeature() {
       </section>
 
       {/* ─── Stats band ───────────────────────────────────── */}
-      <section aria-label={t('stats.ariaLabel')} className="bg-[hsl(24_24%_11%)] text-[hsl(36_28%_90%)]">
+      <section aria-label={t('stats.ariaLabel')} className="bg-foreground text-background">
         <div className="container">
-          <dl className="grid grid-cols-2 divide-x divide-[hsl(36_20%_92%/0.1)] md:grid-cols-4 rtl:divide-x-reverse">
+          <dl className="grid grid-cols-2 divide-x divide-background/15 md:grid-cols-4 rtl:divide-x-reverse">
             {[
               { value: t('stats.courses.value'), label: t('stats.courses.label') },
               { value: t('stats.students.value'), label: t('stats.students.label') },
@@ -143,10 +147,10 @@ export function HomeFeature() {
               { value: t('stats.satisfaction.value'), label: t('stats.satisfaction.label') },
             ].map(({ value, label }) => (
               <div key={label} className="px-4 py-9 text-center">
-                <dt className="font-display text-3xl font-semibold tabular-nums text-[hsl(16_74%_62%)] md:text-4xl">
+                <dt className="font-display text-3xl font-semibold tabular-nums text-primary md:text-4xl">
                   {value}
                 </dt>
-                <dd className="mt-1.5 text-sm text-[hsl(36_16%_70%)]">{label}</dd>
+                <dd className="mt-1.5 text-sm text-background/70">{label}</dd>
               </div>
             ))}
           </dl>
@@ -287,7 +291,7 @@ export function HomeFeature() {
                   “{t(`testimonials.items.${key}.quote`)}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
-                  <span className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/30 to-teal/30" aria-hidden="true" />
+                  <span className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/30 to-sage/30" aria-hidden="true" />
                   <span>
                     <span className="block text-sm font-semibold">{t(`testimonials.items.${key}.name`)}</span>
                     <span className="block text-xs text-muted-foreground">{t(`testimonials.items.${key}.role`)}</span>

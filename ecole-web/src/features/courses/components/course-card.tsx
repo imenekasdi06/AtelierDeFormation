@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { Clock, BookOpen, Users, ArrowRight } from 'lucide-react';
+import { Clock, BookOpen, Users, ArrowRight, Wallet } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
@@ -7,21 +7,22 @@ import { Button } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/common/image-placeholder';
 import { cn } from '@/lib/utils';
 import type { CourseListItem, CourseLevel } from '@/types';
+import { REAL_PHOTOS, type RealPhoto } from '@/lib/photos';
 
 interface CourseCardProps {
   course: CourseListItem;
   className?: string;
 }
 
-const LEVEL_VARIANT: Record<CourseLevel, 'teal' | 'gold' | 'clay'> = {
-  BEGINNER: 'teal',
+const LEVEL_VARIANT: Record<CourseLevel, 'sage' | 'gold' | 'clay'> = {
+  BEGINNER: 'sage',
   INTERMEDIATE: 'gold',
   ADVANCED: 'clay',
 };
 
-const COURSE_IMAGES: Record<string, string> = {
-  'developpement-web-fullstack': '/images/courses/developpement-web-fullstack.png',
-  'design-ux-ui': '/images/courses/design-ux-ui.png',
+const COURSE_IMAGES: Record<string, RealPhoto> = {
+  'developpement-web-fullstack': REAL_PHOTOS.web,
+  'design-ux-ui': REAL_PHOTOS.design,
 };
 
 /**
@@ -41,25 +42,37 @@ export function CourseCard({ course, className }: CourseCardProps) {
 
   if (!translation) return null;
 
-  const courseImage = COURSE_IMAGES[course.slug];
+  const courseKeywords = `${course.slug} ${translation.title}`.toLowerCase();
+  const categoryKeywords = (categoryName ?? '').toLowerCase();
+  const courseImage = COURSE_IMAGES[course.slug]
+    ?? (/(coiff|hair|barber)/.test(courseKeywords) ? REAL_PHOTOS.hair : undefined)
+    ?? (/(esth|beaut|maquill|makeup)/.test(courseKeywords) ? REAL_PHOTOS.beauty : undefined)
+    ?? (/(coutur|sewing|textile|mode)/.test(courseKeywords) ? REAL_PHOTOS.sewing : undefined)
+    ?? (/(pâtiss|patiss|baking|cake|cuisine)/.test(courseKeywords) || /(pâtiss|patiss|pastry|cake)/.test(categoryKeywords) ? REAL_PHOTOS.pastry : undefined)
+    ?? (/(digital|marketing|web|design)/.test(courseKeywords) || /(digital|marketing)/.test(categoryKeywords) ? REAL_PHOTOS.web : undefined);
+  const formattedPrice = course.price == null
+    ? t('detail.priceOnRequest')
+    : t('detail.price', { amount: Number(course.price).toLocaleString(locale, { maximumFractionDigits: 0 }) });
 
   return (
     <Card
       variant="interactive"
       className={cn('relative group flex h-full flex-col overflow-hidden', className)}
     >
-      {/* Thumbnail placeholder — swap for a generated image using the brief below */}
+      {/* Real course photography, with a neutral fallback for unrepresented subjects. */}
       <div className="relative overflow-hidden">
         <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
           <ImagePlaceholder
-            title="Course thumbnail"
+            title={courseImage?.alt ?? `Photo d'illustration : ${translation.title}`}
             purpose="Gives each course card a distinct visual anchor in the catalog grid and on the course detail hero."
-            prompt={`Warm, tactile close-up representing the "${categoryName ?? translation.title}" trade — real tools, materials, a workbench or screen in use, hands optional, shot in a training-workshop setting. Concrete and specific to the craft, no text, no logos, generous negative space.`}
+            sceneDescription={`Real photo relevant to "${categoryName ?? translation.title}" training.`}
             style="Warm documentary photography, soft natural light, shallow depth of field"
-            colors="Terracotta clay and espresso earth tones over warm ivory; occasional deep-teal accent. NOT cool blue, NOT generic stock."
+            colors="Quiet Library palette: warm cream, espresso brown, taupe, and muted sage accent. NOT cool blue, NOT generic stock."
             aspectRatio="16/9"
             icon={BookOpen}
-            src={courseImage}
+            src={courseImage?.src}
+            photoCredit={courseImage?.credit}
+            photoCreditHref={courseImage?.creditHref}
           />
         </div>
         {course.level && (
@@ -74,7 +87,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
       <CardContent className="flex flex-1 flex-col gap-2.5 p-5">
         {/* Category */}
         {categoryName && (
-          <p className="text-xs font-semibold uppercase tracking-wide text-teal">
+          <p className="text-xs font-semibold uppercase tracking-wide text-sage">
             {categoryName}
           </p>
         )}
@@ -102,6 +115,10 @@ export function CourseCard({ course, className }: CourseCardProps) {
               {t('detail.duration', { hours: course.durationHours })}
             </span>
           )}
+          <span className="flex items-center gap-1.5 font-medium text-primary">
+            <Wallet className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
+            {formattedPrice}
+          </span>
           <span className="flex items-center gap-1.5">
             <Users className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
             {t('detail.sessions', { count: course._count.sessions })}

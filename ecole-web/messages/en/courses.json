@@ -28,6 +28,8 @@
   "detail": {
     "meta": { "title": "Course details" },
     "duration": "{hours} hours",
+    "price": "DA {amount}",
+    "priceOnRequest": "Price on request",
     "sessions": "{count, plural, =0 {No sessions} one {# session} other {# sessions}}",
     "objectives": "Objectives",
     "prerequisites": "Prerequisites",

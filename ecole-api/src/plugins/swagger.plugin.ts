@@ -17,12 +17,12 @@ export const swaggerPlugin = fp(async (fastify: FastifyInstance) => {
     openapi: {
       openapi: '3.0.3',
       info: {
-        title: 'École Platform API',
+        title: 'Lady Academy Platform API',
         description:
-          'REST API for the École multilingual education management platform.',
+          'REST API for the Lady Academy multilingual training management platform.',
         version: '1.0.0',
         contact: {
-          name: 'École Dev Team',
+          name: 'Lady Academy Dev Team',
         },
       },
       servers: [

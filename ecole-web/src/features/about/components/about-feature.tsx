@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { PageHero } from '@/components/common/page-hero';
 import { Reveal } from '@/components/common/reveal';
 import { ImagePlaceholder } from '@/components/common/image-placeholder';
+import { REAL_PHOTOS } from '@/lib/photos';
 
 const VALUES = [
   { key: 'rooted', icon: MapPin },
@@ -36,15 +37,17 @@ export function AboutFeature() {
           </Reveal>
           <Reveal delay={100}>
             <ImagePlaceholder
-              title="École story"
-              purpose="Grounds the about-page story in a real, warm image of the institute at work."
-              prompt={t('story.imageAlt')}
-              style="Warm documentary photography, soft natural light"
-              colors="Terracotta clay and espresso earth tones over warm ivory; deep-teal accents. NOT cool blue or generic stock."
+              title={REAL_PHOTOS.studio.alt}
+              purpose="Shows the hands-on, collaborative atmosphere of Kasdi Imene's creative training studio."
+              sceneDescription={REAL_PHOTOS.studio.alt}
+              style="Editorial documentary photography, soft natural light, candid workshop energy"
+              colors="Ivory, deep ink, clay terracotta, and zellige teal accents; avoid pink and generic stock-photo styling."
               aspectRatio="4/3"
               icon={Users}
               className="rounded-2xl shadow-elevation-lg"
-              src="/images/about/story-workshop.png"
+              src={REAL_PHOTOS.studio.src}
+              photoCredit={REAL_PHOTOS.studio.credit}
+              photoCreditHref={REAL_PHOTOS.studio.creditHref}
             />
           </Reveal>
         </div>
@@ -75,15 +78,15 @@ export function AboutFeature() {
       </section>
 
       {/* Stats */}
-      <section aria-label={t('stats.ariaLabel')} className="bg-[hsl(24_24%_11%)] text-[hsl(36_28%_90%)]">
+      <section aria-label={t('stats.ariaLabel')} className="bg-foreground text-background">
         <div className="container">
-          <dl className="grid grid-cols-2 divide-x divide-[hsl(36_20%_92%/0.1)] md:grid-cols-4 rtl:divide-x-reverse">
+          <dl className="grid grid-cols-2 divide-x divide-background/15 md:grid-cols-4 rtl:divide-x-reverse">
             {STATS.map((key) => (
               <div key={key} className="px-4 py-10 text-center">
-                <dt className="font-display text-3xl font-semibold tabular-nums text-[hsl(16_74%_62%)] md:text-4xl">
+                <dt className="font-display text-3xl font-semibold tabular-nums text-sage md:text-4xl">
                   {t(`stats.${key}.value`)}
                 </dt>
-                <dd className="mt-1.5 text-sm text-[hsl(36_16%_70%)]">{t(`stats.${key}.label`)}</dd>
+                <dd className="mt-1.5 text-sm text-background/70">{t(`stats.${key}.label`)}</dd>
               </div>
             ))}
           </dl>

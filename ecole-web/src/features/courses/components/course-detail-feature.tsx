@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Clock, BarChart3, MapPin, Calendar, Users, ArrowLeft, Check, ArrowRight } from 'lucide-react';
+import { Clock, BarChart3, MapPin, Calendar, Users, ArrowLeft, Check, ArrowRight, Wallet } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useGetCourseBySlugQuery } from '@/store/api/courses-api';
 import { PageLoader } from '@/components/common/loading-spinner';
@@ -18,8 +18,8 @@ interface CourseDetailFeatureProps {
 }
 
 const DATE_LOCALES: Record<string, Locale> = { fr, ar, en: enUS };
-const LEVEL_VARIANT: Record<CourseLevel, 'teal' | 'gold' | 'clay'> = {
-  BEGINNER: 'teal',
+const LEVEL_VARIANT: Record<CourseLevel, 'sage' | 'gold' | 'clay'> = {
+  BEGINNER: 'sage',
   INTERMEDIATE: 'gold',
   ADVANCED: 'clay',
 };
@@ -41,6 +41,9 @@ export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) 
     course.category?.translations.find((tr) => tr.locale === locale)?.name
     ?? course.category?.translations[0]?.name;
   const dateLocale = DATE_LOCALES[locale] ?? fr;
+  const formattedPrice = course.price == null
+    ? t('detail.priceOnRequest')
+    : t('detail.price', { amount: Number(course.price).toLocaleString(locale, { maximumFractionDigits: 0 }) });
 
   return (
     <article>
@@ -57,7 +60,7 @@ export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) 
           <div className="max-w-3xl space-y-5">
             <div className="flex flex-wrap items-center gap-2">
               {categoryName && (
-                <span className="text-sm font-semibold uppercase tracking-wide text-teal">
+                <span className="text-sm font-semibold uppercase tracking-wide text-sage">
                   {categoryName}
                 </span>
               )}
@@ -86,6 +89,10 @@ export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) 
                   {t(`levels.${course.level.toLowerCase()}`)}
                 </span>
               )}
+              <span className="flex items-center gap-1.5 font-medium text-primary">
+                <Wallet className="h-4 w-4 text-primary/70" aria-hidden="true" />
+                {formattedPrice}
+              </span>
             </div>
 
             {/* CTA */}
@@ -118,7 +125,7 @@ export function CourseDetailFeature({ slug, locale }: CourseDetailFeatureProps) 
                     .filter(Boolean)
                     .map((line, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal/12 text-teal">
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage/12 text-sage">
                           <Check className="h-3 w-3" aria-hidden="true" />
                         </span>
                         <span className="leading-relaxed text-muted-foreground">{line}</span>
